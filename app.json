@@ -20,10 +20,18 @@
       "bundleIdentifier": "uz.reyeltor.app",
       "infoPlist": {
         "UISupportedInterfaceOrientations": [
-          "UIInterfaceOrientationPortrait"
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
         ],
         "NSPhotoLibraryUsageDescription": "Upload photos of your property listing.",
-        "NSLocationWhenInUseUsageDescription": "Place your listing pin at your current location on the map."
+        "NSLocationWhenInUseUsageDescription": "Place your listing pin at your current location on the map.",
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationPortraitUpsideDown",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ]
       }
     },
     "android": {
