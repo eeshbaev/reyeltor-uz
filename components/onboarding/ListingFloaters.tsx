@@ -77,7 +77,9 @@ function Floater({ listing, index }: { listing: ListingWithPhotos; index: number
     );
   }, [bob, index, reduceMotion]);
 
-  const bobStyle = useAnimatedStyle(() => ({ transform: [{ translateY: bob.value }] }));
+  const tilt = `${spot.tilt}deg`;
+  // Rotation lives on the inner view: the entering animation owns the outer view's transform.
+  const bobStyle = useAnimatedStyle(() => ({ transform: [{ translateY: bob.value }, { rotate: tilt }] }));
   if (!photo) return null;
 
   const position =
@@ -88,7 +90,7 @@ function Floater({ listing, index }: { listing: ListingWithPhotos; index: number
   return (
     <Animated.View
       entering={reduceMotion ? FadeIn.duration(200) : ZoomIn.duration(420).delay(320 + index * 140)}
-      style={[styles.slot, position, { top: height * spot.top, transform: [{ rotate: `${spot.tilt}deg` }] }]}
+      style={[styles.slot, position, { top: height * spot.top }]}
     >
       <Animated.View style={[styles.card, bobStyle]}>
         <Image

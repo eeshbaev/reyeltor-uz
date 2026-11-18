@@ -233,8 +233,8 @@
         "signIn": "I already have an account"
       },
       "mapWelcome": {
-        "rent": "Homes for rent on the map: {{count}}. Tap a price to open one.",
-        "buy": "Homes for sale on the map: {{count}}. Tap a price to open one.",
+        "rent": "For rent on the map: {{count}}. Tap a price to open one.",
+        "buy": "For sale on the map: {{count}}. Tap a price to open one.",
         "investor": "Commercial property for sale: {{count}}. Tap a price to open one.",
         "browse": "Listings on the map: {{count}}. Tap a price to open one.",
         "none": "Nothing matches yet — zoom out or change the filters."

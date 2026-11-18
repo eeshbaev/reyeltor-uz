@@ -233,8 +233,8 @@
         "signIn": "Menda akkaunt bor"
       },
       "mapWelcome": {
-        "rent": "Xaritada ijaraga uylar: {{count}}. Ochish uchun narxga bosing.",
-        "buy": "Xaritada sotuvdagi uylar: {{count}}. Ochish uchun narxga bosing.",
+        "rent": "Xaritada ijaraga: {{count}}. Ochish uchun narxga bosing.",
+        "buy": "Xaritada sotuvda: {{count}}. Ochish uchun narxga bosing.",
         "investor": "Sotuvdagi tijorat mulki: {{count}}. Ochish uchun narxga bosing.",
         "browse": "Xaritadagi eʼlonlar: {{count}}. Ochish uchun narxga bosing.",
         "none": "Hozircha mos eʼlon yoʻq — xaritani uzoqlashtiring yoki filtrlarni oʻzgartiring."
@@ -415,7 +415,7 @@
       "bioHint": "Xaridorlarga oʻzingiz va tajribangiz haqida qisqacha yozing.",
       "bioPlaceholder": "masalan, Toshkentda 5+ yillik tajribaga ega agent…",
       "bioSaved": "Tarjimai Holi Saqlandi",
-      "bioCharCount": "{{count}} belgisi",
+      "bioCharCount": "{{count}} / {{max}}",
       "publicContact": "Ommaviy aloqa",
       "publicContactHint": "Xaridorlar eʼlonlaringizda koʻradigan telefon va email.",
       "identity": "Profil maʼlumotlari",
@@ -808,7 +808,7 @@
         "title": "Valyuta tarixi",
         "description": "UZS/USD kursi va mulk narxi dinamikasi",
         "currentRate": "Bugungi MB kursi",
-        "chartTitle": "Valyuta Tarix",
+        "chartTitle": "USD/UZS — {{period}}",
         "change1y": "1 yillik oʻzgarish",
         "changePeriod": "{{period}} oʻzgarish",
         "low": "12 oylik minimum",
