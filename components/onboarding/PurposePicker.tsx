@@ -26,14 +26,14 @@ interface TypeOption {
 const TYPES: Record<Deal, Omit<TypeOption, 'label'>[]> = {
   rent: [
     { key: 'apartment', icon: 'business-outline', category: 'residential', propertyType: 'apartment' },
-    { key: 'house', icon: 'home-outline', category: 'residential', propertyType: 'country_house' },
+    { key: 'house', icon: 'home-outline', category: 'residential', propertyType: 'house' },
     { key: 'office', icon: 'briefcase-outline', category: 'commercial', propertyType: 'office' },
     { key: 'shop', icon: 'storefront-outline', category: 'commercial', propertyType: 'retail' },
     { key: 'warehouse', icon: 'cube-outline', category: 'commercial', propertyType: 'warehouse' },
   ],
   buy: [
     { key: 'apartment', icon: 'business-outline', category: 'residential', propertyType: 'apartment' },
-    { key: 'house', icon: 'home-outline', category: 'residential', propertyType: 'country_house' },
+    { key: 'house', icon: 'home-outline', category: 'residential', propertyType: 'house' },
     { key: 'land', icon: 'leaf-outline', category: 'residential', propertyType: 'vacant_land' },
     { key: 'office', icon: 'briefcase-outline', category: 'commercial', propertyType: 'office' },
     { key: 'shop', icon: 'storefront-outline', category: 'commercial', propertyType: 'retail' },

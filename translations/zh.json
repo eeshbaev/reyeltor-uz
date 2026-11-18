@@ -142,7 +142,8 @@
         "townhouse": "联排别墅",
         "duplex": "双层楼房",
         "loft": "楼阁",
-        "condo": "公寓"
+        "condo": "公寓",
+        "house": "房屋"
       },
       "commercialTypes": {
         "any": "任何",

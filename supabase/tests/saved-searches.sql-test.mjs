@@ -557,6 +557,13 @@ await q(`update auth.users set email = 'tg555@telegram.reyeltor.invalid' where i
 r = await q(`select email from users where id = $1`, [T]);
 ok(r[0].email === null, 'removing the email (placeholder sign-in address) clears the profile email');
 
+console.log('\n[21] House search group');
+r = await q(`select public.property_type_matches('house','country_house') a, public.property_type_matches('house','mansion') b,
+  public.property_type_matches('house','apartment') c, public.property_type_matches('mansion','townhouse') d,
+  public.property_type_matches('condo','condo_strata') e, public.property_type_matches(null,'office') f`);
+ok(r[0].a && r[0].b && !r[0].c, 'a "house" search matches every house type, not apartments');
+ok(!r[0].d && r[0].e && r[0].f, 'exact types still match exactly; no type matches anything');
+
 console.log('\n[20] Access model + Early Member');
 r = await q(`select early_member_since, created_at from users where id = $1`, [A]);
 ok(r[0].early_member_since !== null, 'people who join during early access are Early Members');

@@ -623,6 +623,20 @@ as $$
   select case when p_value = 'condo' then 'condo_strata' else p_value end;
 $$;
 
+-- "house" is a search group (what people mean by "uy"): any house-like type matches it.
+create or replace function public.property_type_matches(p_wanted text, p_listing text)
+returns boolean
+language sql
+immutable
+as $$
+  select case
+    when p_wanted is null then true
+    when public.normalize_property_type(p_wanted) = 'house'
+      then p_listing in ('house', 'country_house', 'mansion', 'townhouse', 'duplex')
+    else p_listing is not distinct from public.normalize_property_type(p_wanted)
+  end;
+$$;
+
 create or replace function public.listing_matches_saved_search(
   f jsonb,
   l public.listings,
@@ -702,7 +716,7 @@ begin
   ));
 
   v_wanted_type := nullif(nullif(f ->> 'propertyType', ''), 'any');
-  if v_wanted_type is not null and v_listing_type is distinct from public.normalize_property_type(v_wanted_type) then
+  if v_wanted_type is not null and not public.property_type_matches(v_wanted_type, v_listing_type) then
     return false;
   end if;
 

@@ -1,3 +1,4 @@
+import { propertyTypeMatches } from '@/lib/constants/filterOptions';
 import { filterPriceToUzs } from '@/lib/exchange/cbuRate';
 import { normalizePropertyTypeKey } from '@/lib/i18n/filterLabels';
 import { getListingCategory, getListingPropertyType } from '@/lib/listing';
@@ -192,7 +193,7 @@ export function applyClientFilters(
 
       if (
         filters.propertyType &&
-        getListingPropertyType(item) !== normalizePropertyTypeKey(filters.propertyType)
+        !propertyTypeMatches(normalizePropertyTypeKey(filters.propertyType), getListingPropertyType(item))
       )
         return false;
 

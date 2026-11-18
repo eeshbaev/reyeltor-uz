@@ -51,3 +51,17 @@ export type ResidentialPropertyType = (typeof RESIDENTIAL_PROPERTY_TYPES)[number
 export type CommercialPropertyType = (typeof COMMERCIAL_PROPERTY_TYPES)[number];
 export type PropertyView = (typeof PROPERTY_VIEWS)[number];
 export type PropertyLevel = (typeof PROPERTY_LEVELS)[number];
+
+/** Search groups: one filter choice that matches several stored types ("uy" = any house). */
+export const PROPERTY_TYPE_GROUPS: Record<string, readonly string[]> = {
+  house: ['house', 'country_house', 'mansion', 'townhouse', 'duplex'],
+};
+
+/** Residential types offered in the search filter (the post form keeps the exact types). */
+export const RESIDENTIAL_FILTER_TYPES = ['any', 'apartment', 'house', ...RESIDENTIAL_PROPERTY_TYPES.filter((t) => t !== 'any' && t !== 'apartment')] as const;
+
+export function propertyTypeMatches(wanted: string, listingType: string | null): boolean {
+  const group = PROPERTY_TYPE_GROUPS[wanted];
+  if (group) return listingType !== null && group.includes(listingType);
+  return listingType === wanted;
+}

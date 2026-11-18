@@ -142,7 +142,8 @@
         "townhouse": "Таунхаус",
         "duplex": "Дуплекс",
         "loft": "Лофт",
-        "condo": "Кондо"
+        "condo": "Кондо",
+        "house": "Дом"
       },
       "commercialTypes": {
         "any": "Любой",

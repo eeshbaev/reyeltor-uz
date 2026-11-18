@@ -12,7 +12,7 @@ import {
   LISTED_SINCE_OPTIONS,
   PROPERTY_LEVELS,
   PROPERTY_VIEWS,
-  RESIDENTIAL_PROPERTY_TYPES,
+  RESIDENTIAL_FILTER_TYPES,
 } from '@/lib/constants/filterOptions';
 import { translatePropertyLevel, translatePropertyType, translatePropertyView, translateListedSince } from '@/lib/i18n/filterLabels';
 import { useTheme } from '@/lib/theme';
@@ -108,7 +108,7 @@ export function ResidentialFilterFields({ filters, onChange, usdRate }: Resident
 
       <CollapsibleFilterSection title={t('filters.propertyType')} summary={propertyTypeSummary}>
         <View style={styles.row}>
-          {RESIDENTIAL_PROPERTY_TYPES.map((type) => (
+          {RESIDENTIAL_FILTER_TYPES.map((type) => (
             <FilterChip
               key={`residential-type-${type}`}
               label={translatePropertyType(t, 'residential', type === 'any' ? null : type)}

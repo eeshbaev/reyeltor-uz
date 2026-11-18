@@ -142,7 +142,8 @@
         "townhouse": "Townhouse",
         "duplex": "Duplex",
         "loft": "Loft",
-        "condo": "Condo / Strata"
+        "condo": "Condo / Strata",
+        "house": "House"
       },
       "commercialTypes": {
         "any": "Any",

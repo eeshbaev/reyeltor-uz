@@ -142,7 +142,8 @@
         "townhouse": "Taunxaus",
         "duplex": "Dupleks",
         "loft": "Loft",
-        "condo": "Kondominium"
+        "condo": "Kondominium",
+        "house": "Uy"
       },
       "commercialTypes": {
         "any": "Har qanday",

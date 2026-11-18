@@ -142,7 +142,8 @@
         "townhouse": "Sıra ev",
         "duplex": "Çift Katlı Ev",
         "loft": "Çatı katı",
-        "condo": "Apartman"
+        "condo": "Apartman",
+        "house": "Ev"
       },
       "commercialTypes": {
         "any": "Herhangi",
