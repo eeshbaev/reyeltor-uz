@@ -11,7 +11,7 @@ Bundle ID `uz.reyeltor.app`. Version 1.5.0 (iOS build number 1; raise it for eve
 5. Fill the listing (below), pick the build, submit for review.
 
 ## Listing
-- Privacy policy URL: https://eeshbaev.github.io/Reyeltor.uz/privacy.html (check it matches your Pages URL).
+- Privacy policy URL: https://eeshbaev.github.io/reyeltor-uz/privacy.html.
 - Support URL: your Pages site or support email. Category: Lifestyle (or Business). Age rating: 4+.
 - Screenshots: 6.9" iPhone (required) and 13" iPad (the app supports tablets): onboarding, map, listing, post, favorites.
 - Export compliance: already answered in the app (`ITSAppUsesNonExemptEncryption` false; HTTPS only).
