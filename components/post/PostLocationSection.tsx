@@ -6,13 +6,15 @@ import { PostFormChip } from '@/components/post/PostFormChip';
 import { PostFormChipRow } from '@/components/post/PostFormChipRow';
 import { PostFormSection } from '@/components/post/PostFormSection';
 import { AppText } from '@/components/ui/AppText';
-import { TASHKENT_DISTRICTS } from '@/lib/constants';
+import { CITY_IDS, districtsForCity, type CityId } from '@/lib/cities';
 import { radius } from '@/lib/design/radius';
 import { spacing } from '@/lib/design/spacing';
 import type { LocationSuggestion } from '@/lib/map/locationSuggestions';
 import { useTheme } from '@/lib/theme';
 
 interface PostLocationSectionProps {
+  city: CityId;
+  onSelectCity: (city: CityId) => void;
   district: string;
   lat: number;
   lng: number;
@@ -31,6 +33,8 @@ interface PostLocationSectionProps {
 }
 
 export function PostLocationSection({
+  city,
+  onSelectCity,
   district,
   lat,
   lng,
@@ -52,6 +56,21 @@ export function PostLocationSection({
 
   return (
     <PostFormSection title={t('listing.location')} subtitle={t('listing.locationHint')}>
+      <AppText variant="caption" color="secondary" style={styles.chipsLabel}>
+        {t('cities.label')}
+      </AppText>
+      <PostFormChipRow horizontal>
+        {CITY_IDS.map((id) => (
+          <PostFormChip
+            key={id}
+            label={t(`cities.${id}`)}
+            selected={city === id}
+            activeColor={theme.colors.accent}
+            onPress={() => onSelectCity(id)}
+          />
+        ))}
+      </PostFormChipRow>
+
       <AddressSuggestionsField
         value={locationQuery}
         onChangeText={onLocationQueryChange}
@@ -82,7 +101,7 @@ export function PostLocationSection({
         {t('listing.districtChips')}
       </AppText>
       <PostFormChipRow horizontal>
-        {TASHKENT_DISTRICTS.map((name) => (
+        {districtsForCity(city).map((name) => (
           <PostFormChip
             key={name}
             label={name}

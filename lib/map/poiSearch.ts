@@ -1,5 +1,5 @@
 import type { LocationSuggestionKind } from '@/lib/map/locationSuggestions';
-import { TASHKENT_POIS, type NeighborhoodPoi } from '@/lib/neighborhood/amenities';
+import { ALL_POIS, type NeighborhoodPoi } from '@/lib/neighborhood/amenities';
 
 const MAJOR_MARKET_RE =
   /bozor|bazaar|market|mall|planet|city|korzinka|makro|baraka|compass|samarqand|next|mega|departament|supermarket/i;
@@ -27,14 +27,20 @@ export interface PoiSearchMatch {
 }
 
 /** Search curated POIs for malls and landmarks matching the query. */
-export function searchPoiSuggestions(query: string, language: string, limit = 3): PoiSearchMatch[] {
+export function searchPoiSuggestions(
+  query: string,
+  language: string,
+  limit = 3,
+  where: (lat: number, lng: number) => boolean = () => true,
+): PoiSearchMatch[] {
   const q = query.trim().toLowerCase();
   if (q.length < 3) return [];
 
   const matches: PoiSearchMatch[] = [];
 
-  for (const poi of TASHKENT_POIS) {
+  for (const poi of ALL_POIS) {
     if (poi.category !== 'market' && poi.category !== 'culture') continue;
+    if (!where(poi.lat, poi.lng)) continue;
 
     const label = poiLabel(poi, language);
     const haystack = `${poi.name} ${poi.nameUz}`.toLowerCase();

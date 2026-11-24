@@ -56,8 +56,8 @@ const MESSAGES: Record<PushMessageKey, Record<PushLocale, PushCopy>> = {
       body: 'A listing you saved has a new price. Tap to view.',
     },
     uz: {
-      title: 'Sevimlidagi narx o\'zgardi',
-      body: 'Saqlagan e\'loningiz narxi yangilandi. Ko\'rish uchun bosing.',
+      title: 'Sevimlidagi narx oʻzgardi',
+      body: 'Saqlagan eʼloningiz narxi yangilandi. Koʻrish uchun bosing.',
     },
     ru: {
       title: 'Изменилась цена в избранном',
@@ -80,15 +80,15 @@ const MESSAGES: Record<PushMessageKey, Record<PushLocale, PushCopy>> = {
   },
   reengagement: {
     en: {
-      title: 'New listings in Tashkent',
+      title: 'New listings on the map',
       body: "See what's new on the map.",
     },
     uz: {
-      title: 'Toshkentda yangi e\'lonlar',
-      body: 'Xaritada yangiliklarni ko\'ring.',
+      title: 'Xaritada yangi eʼlonlar',
+      body: 'Xaritada yangiliklarni koʻring.',
     },
     ru: {
-      title: 'Новые объявления в Ташкенте',
+      title: 'Новые объявления на карте',
       body: 'Посмотрите новинки на карте.',
     },
   },

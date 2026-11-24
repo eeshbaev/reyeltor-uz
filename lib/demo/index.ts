@@ -4,6 +4,7 @@ import { ALL_DEMO_LISTINGS } from './commercialListings';
 import { selectDemoListings } from './config';
 import { generateDemoListings } from './generated';
 import type { DemoListing } from './listings';
+import { CITY_IDS, cityForDistrict } from '@/lib/cities';
 import { enrichListing } from '@/lib/listing';
 import type { PriceHistoryEntry, User } from '@/types';
 
@@ -55,7 +56,13 @@ function allDemoListings(): DemoListing[] {
     // "Featured" is a real-seller placement; a demo must never be promoted above real listings.
     const all = [...ALL_DEMO_LISTINGS, ...generated].map((listing) => enrichListing({ ...listing, is_featured: false }));
     // The listings that can appear in normal use (see config.ts) each get their own photos.
-    const photos = assignUniqueDemoPhotos(selectDemoListings([], all, 'auto'));
+    // Photos are unique within a city (the map shows one city at a time); cities may share photos.
+    const shown = selectDemoListings([], all, 'auto');
+    const photos = new Map<string, DemoListing['listing_photos']>();
+    for (const city of CITY_IDS) {
+      const inCity = shown.filter((listing) => cityForDistrict(listing.district) === city);
+      for (const [id, list] of assignUniqueDemoPhotos(inCity)) photos.set(id, list);
+    }
     demoCache = all.map((listing) => {
       const own = photos.get(listing.id);
       return own ? { ...listing, listing_photos: own } : listing;

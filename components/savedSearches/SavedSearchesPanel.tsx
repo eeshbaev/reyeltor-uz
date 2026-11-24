@@ -27,18 +27,20 @@ export function SavedSearchesPanel({ header, bottomPadding }: SavedSearchesPanel
   const { t } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
-  const { filters: mapFilters, setFilters } = useListingsCache();
+  const { filters: mapFilters, setFilters, setCity } = useListingsCache();
   const { userId, searches, lastSearch, loading, refetch, update, remove, keepLast, markSeen } = useSavedSearches();
   const [renaming, setRenaming] = useState<SavedSearch | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
   const showOnMap = useCallback(
     (search: SavedSearch) => {
+      // City first: switching city clears the area, then the search's own filters apply.
+      setCity(search.filters.city);
       setFilters(search.filters);
       if (search.newMatches > 0) markSeen.mutate(search.id);
       router.push('/(tabs)/map');
     },
-    [markSeen, router, setFilters],
+    [markSeen, router, setCity, setFilters],
   );
 
   const toggleNotify = useCallback(

@@ -1,0 +1,136 @@
+{
+  "tashkent": {
+    "city": [
+      "Bektemir",
+      "Chilanzar",
+      "Mirobod",
+      "Mirzo Ulugbek",
+      "Olmazor",
+      "Sergeli",
+      "Shaykhontohur",
+      "Uchtepa",
+      "Yakkasaroy",
+      "Yashnobod",
+      "Yunusobod",
+      "Yangihayot",
+      "Yangi Toshkent"
+    ],
+    "region": [
+      "Angren",
+      "Bekobod",
+      "Boʻka",
+      "Chinoz",
+      "Qibray",
+      "Ohangaron",
+      "Oqqoʻrgʻon",
+      "Parkent",
+      "Piskent",
+      "Quyichirchiq",
+      "Toshkent tumani",
+      "Yangiyoʻl",
+      "Zangiota"
+    ]
+  },
+  "samarkand": {
+    "city": [
+      "Samarqand"
+    ],
+    "region": [
+      "Bulungʻur",
+      "Ishtixon",
+      "Jomboy",
+      "Kattaqoʻrgʻon",
+      "Narpay",
+      "Nurobod",
+      "Oqdaryo",
+      "Pastdargʻom",
+      "Paxtachi",
+      "Payariq",
+      "Qoʻshrabot",
+      "Samarqand tumani",
+      "Toyloq",
+      "Urgut"
+    ]
+  },
+  "bukhara": {
+    "city": [
+      "Buxoro"
+    ],
+    "region": [
+      "Buxoro tumani",
+      "Gʻijduvon",
+      "Jondor",
+      "Kogon",
+      "Olot",
+      "Peshku",
+      "Qorakoʻl",
+      "Qorovulbozor",
+      "Romitan",
+      "Shofirkon",
+      "Vobkent"
+    ]
+  },
+  "namangan": {
+    "city": [
+      "Namangan"
+    ],
+    "region": [
+      "Chortoq",
+      "Chust",
+      "Kosonsoy",
+      "Mingbuloq",
+      "Namangan tumani",
+      "Norin",
+      "Pop",
+      "Toʻraqoʻrgʻon",
+      "Uchqoʻrgʻon",
+      "Uychi",
+      "Yangiqoʻrgʻon"
+    ]
+  },
+  "andijan": {
+    "city": [
+      "Andijon"
+    ],
+    "region": [
+      "Andijon tumani",
+      "Asaka",
+      "Baliqchi",
+      "Boʻz",
+      "Buloqboshi",
+      "Izboskan",
+      "Jalaquduq",
+      "Marhamat",
+      "Oltinkoʻl",
+      "Paxtaobod",
+      "Qoʻrgʻontepa",
+      "Shahrixon",
+      "Ulugʻnor",
+      "Xoʻjaobod"
+    ]
+  },
+  "fergana": {
+    "city": [
+      "Fargʻona"
+    ],
+    "region": [
+      "Bagʻdod",
+      "Beshariq",
+      "Buvayda",
+      "Dangʻara",
+      "Fargʻona tumani",
+      "Furqat",
+      "Margʻilon",
+      "Oltiariq",
+      "Oʻzbekiston",
+      "Qoʻqon",
+      "Qoʻshtepa",
+      "Quva",
+      "Rishton",
+      "Soʻx",
+      "Toshloq",
+      "Uchkoʻprik",
+      "Yozyovon"
+    ]
+  }
+}

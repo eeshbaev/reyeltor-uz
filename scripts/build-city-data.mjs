@@ -1,0 +1,343 @@
+#!/usr/bin/env node
+/**
+ * Downloads OpenStreetMap data for the newer cities, the same way Tashkent's was built:
+ *   - district boundaries: the city itself + the region's districts (tumanlar)
+ *     -> lib/cities/boundaries/<city>.json
+ *   - places (schools, clinics, parks, markets, museums...)
+ *     -> lib/neighborhood/pois/<city>.ts
+ *
+ * Run on your Mac (needs internet; takes a few minutes, the free servers are slow):
+ *   node scripts/build-city-data.mjs            # all five cities
+ *   node scripts/build-city-data.mjs samarkand  # one city
+ *
+ * Names are matched to lib/cities/cityDistricts.json. Anything that doesn't match is printed at
+ * the end: check those lines, then commit the generated files.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LISTS = JSON.parse(readFileSync(join(ROOT, 'lib/cities/cityDistricts.json'), 'utf8'));
+
+/** ISO 3166-2 region codes (stable OSM tags) and the city area for places. bbox: south,west,north,east */
+const CITIES = {
+  samarkand: { iso: 'UZ-SA', bbox: '39.55,66.80,39.76,67.10' },
+  bukhara: { iso: 'UZ-BU', bbox: '39.69,64.30,39.86,64.56' },
+  namangan: { iso: 'UZ-NG', bbox: '40.92,71.54,41.09,71.79' },
+  andijan: { iso: 'UZ-AN', bbox: '40.70,72.24,40.86,72.45' },
+  fergana: { iso: 'UZ-FA', bbox: '40.31,71.69,40.46,71.89' },
+};
+
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+];
+const UA = 'ReyeltorApp/1.0 (city data build script)';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function overpass(query, label) {
+  for (let attempt = 0; attempt < OVERPASS.length * 2; attempt += 1) {
+    const server = OVERPASS[attempt % OVERPASS.length];
+    try {
+      const res = await fetch(server, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA },
+        body: `data=${encodeURIComponent(query)}`,
+        signal: AbortSignal.timeout(150_000),
+      });
+      const text = await res.text();
+      if (res.ok && text.trimStart().startsWith('{')) {
+        const data = JSON.parse(text);
+        console.log(`  ${label}: ${data.elements?.length ?? 0} (${new URL(server).host})`);
+        return data.elements ?? [];
+      }
+      console.warn(`  ${label}: ${new URL(server).host} busy (HTTP ${res.status}), trying another server...`);
+    } catch (error) {
+      console.warn(`  ${label}: ${new URL(server).host} failed (${error.message}), trying another server...`);
+    }
+    await sleep(3000 * (attempt + 1));
+  }
+  throw new Error(`All Overpass servers failed for "${label}". Try again in a few minutes.`);
+}
+
+/** Polygons by relation id, from Nominatim (it assembles the rings for us). */
+async function nominatimPolygons(ids) {
+  const out = new Map();
+  for (let i = 0; i < ids.length; i += 40) {
+    const batch = ids.slice(i, i + 40);
+    const url = `https://nominatim.openstreetmap.org/lookup?osm_ids=${batch.map((id) => `R${id}`).join(',')}&format=json&polygon_geojson=1&polygon_threshold=0.0001`;
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(120_000) });
+    if (!res.ok) throw new Error(`Nominatim HTTP ${res.status}`);
+    for (const item of await res.json()) {
+      if (item.osm_type === 'relation' && item.geojson) out.set(Number(item.osm_id), item.geojson);
+    }
+    await sleep(1500); // Nominatim allows about one request per second
+  }
+  return out;
+}
+
+// ---------- names ----------
+
+/** Lowercase, apostrophes and suffixes removed: "Samarqand shahri" -> { base: "samarqand", kind: "city" } */
+function parseName(raw) {
+  let s = String(raw).toLowerCase().normalize('NFC').replace(/[ʻʼ'‘’`´]/g, '').replace(/\s+/g, ' ').trim();
+  let kind = null;
+  const rules = [
+    [/ (tumani|tuman|district|rayon|район|тумани)$/, 'tuman'],
+    [/^(район|тумани) /, 'tuman'],
+    [/ (shahri|shahar|city|город|шаҳри|шахри)$/, 'city'],
+    [/^(город|г\.) ?/, 'city'],
+  ];
+  for (const [re, k] of rules) {
+    if (re.test(s)) {
+      s = s.replace(re, '').trim();
+      kind = k;
+    }
+  }
+  return { base: s, kind };
+}
+
+function namesOf(tags) {
+  return ['name:uz', 'name:uz-Latn', 'name', 'int_name', 'name:en', 'official_name', 'name:ru']
+    .map((k) => tags[k])
+    .filter(Boolean);
+}
+
+/** App name -> what to look for. "Samarqand tumani" wants a tuman, a main city wants a city. */
+function wanted(appName, isMainCity) {
+  const { base, kind } = parseName(appName);
+  return { base, kind: kind ?? (isMainCity ? 'city' : null) };
+}
+
+function matches(want, tags) {
+  return namesOf(tags).some((n) => {
+    const got = parseName(n);
+    if (got.base !== want.base) return false;
+    if (want.kind && got.kind && want.kind !== got.kind) return false;
+    return true;
+  });
+}
+
+// ---------- geometry (same simplification as Tashkent: scripts/rebuild-all-boundaries.mjs) ----------
+
+function ringArea(ring) {
+  let area = 0;
+  for (let i = 0; i < ring.length - 1; i += 1) area += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+  return Math.abs(area / 2);
+}
+function perpDist([x, y], [x1, y1], [x2, y2]) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  if (dx === 0 && dy === 0) return Math.hypot(x - x1, y - y1);
+  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);
+  return Math.hypot(x - (x1 + t * dx), y - (y1 + t * dy));
+}
+function douglasPeucker(ring, tol) {
+  if (ring.length <= 2) return ring;
+  let max = 0;
+  let idx = 0;
+  const end = ring.length - 1;
+  for (let i = 1; i < end; i += 1) {
+    const d = perpDist(ring[i], ring[0], ring[end]);
+    if (d > max) {
+      max = d;
+      idx = i;
+    }
+  }
+  if (max > tol) return [...douglasPeucker(ring.slice(0, idx + 1), tol).slice(0, -1), ...douglasPeucker(ring.slice(idx), tol)];
+  return [ring[0], ring[end]];
+}
+function simplify(ring, maxPoints, tol) {
+  const open = ring.filter((p, i) => i === 0 || p[0] !== ring[i - 1][0] || p[1] !== ring[i - 1][1]);
+  let out = douglasPeucker(open, tol);
+  if (out.length > maxPoints) out = douglasPeucker(open, tol * 2);
+  if (out.length > maxPoints) {
+    const step = Math.ceil(out.length / maxPoints);
+    out = out.filter((_, i) => i % step === 0);
+  }
+  const first = out[0];
+  const last = out[out.length - 1];
+  if (first[0] !== last[0] || first[1] !== last[1]) out.push(first);
+  return out.map(([x, y]) => [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5]);
+}
+function largestRing(geojson) {
+  const rings = geojson.type === 'Polygon' ? [geojson.coordinates[0]] : geojson.type === 'MultiPolygon' ? geojson.coordinates.map((p) => p[0]) : [];
+  return rings.sort((a, b) => ringArea(b) - ringArea(a))[0] ?? null;
+}
+
+// ---------- boundaries ----------
+
+async function buildBoundaries(cityId) {
+  const { iso } = CITIES[cityId];
+  const list = LISTS[cityId];
+  console.log(`\n${cityId}: boundaries`);
+  const rels = await overpass(
+    `[out:json][timeout:120];area["ISO3166-2"="${iso}"]["boundary"="administrative"]->.r;` +
+      `rel(area.r)["boundary"="administrative"]["admin_level"~"^(5|6|7)$"];out tags;`,
+    'districts',
+  );
+  const entries = [
+    ...list.city.map((name) => ({ name, tier: 'city', want: wanted(name, true) })),
+    ...list.region.map((name) => ({ name, tier: 'region', want: wanted(name, false) })),
+  ];
+  const chosen = new Map();
+  const unmatched = [];
+  for (const entry of entries) {
+    const hits = rels.filter((r) => matches(entry.want, r.tags ?? {}));
+    // Prefer the exact kind (city vs tuman), then the lower admin level (bigger unit).
+    hits.sort((a, b) => {
+      const ka = parseName(namesOf(a.tags)[0] ?? '').kind === entry.want.kind ? 0 : 1;
+      const kb = parseName(namesOf(b.tags)[0] ?? '').kind === entry.want.kind ? 0 : 1;
+      return ka - kb || Number(a.tags.admin_level) - Number(b.tags.admin_level);
+    });
+    if (hits[0]) chosen.set(entry.name, { ...entry, id: hits[0].id, osmName: hits[0].tags.name });
+    else unmatched.push(entry.name);
+  }
+  const used = new Set([...chosen.values()].map((c) => c.id));
+  const extraOsm = rels.filter((r) => !used.has(r.id)).map((r) => `${r.tags.name} (R${r.id}, level ${r.tags.admin_level})`);
+
+  const polygons = await nominatimPolygons([...used]);
+  const features = [];
+  for (const entry of chosen.values()) {
+    const geo = polygons.get(entry.id);
+    const ring = geo ? largestRing(geo) : null;
+    if (!ring) {
+      unmatched.push(`${entry.name} (no polygon for R${entry.id})`);
+      continue;
+    }
+    features.push({
+      type: 'Feature',
+      properties: { name: entry.name, tier: entry.tier },
+      geometry: { type: 'Polygon', coordinates: [simplify(ring, entry.tier === 'city' ? 240 : 300, 0.00008)] },
+    });
+    console.log(`  ${entry.name} <- ${entry.osmName} (R${entry.id})`);
+  }
+  features.sort((a, b) => a.properties.name.localeCompare(b.properties.name));
+  writeFileSync(join(ROOT, `lib/cities/boundaries/${cityId}.json`), JSON.stringify({ type: 'FeatureCollection', features }));
+  console.log(`  wrote ${features.length}/${entries.length} boundaries`);
+  return { unmatched, extraOsm };
+}
+
+// ---------- places (same queries and format as scripts/build-tashkent-pois.mjs) ----------
+
+function kindOf(tags) {
+  const { amenity = '', shop = '', leisure = '', tourism = '' } = tags;
+  if (['hospital', 'clinic', 'doctors', 'pharmacy', 'university', 'college', 'kindergarten', 'school', 'marketplace', 'library', 'theatre', 'place_of_worship'].includes(amenity)) return amenity;
+  if (['supermarket', 'mall', 'department_store'].includes(shop)) return shop === 'department_store' ? 'mall' : shop;
+  if (['park', 'garden', 'sports_centre', 'stadium', 'water_park'].includes(leisure)) return leisure;
+  if (['museum', 'attraction', 'zoo', 'theme_park'].includes(tourism)) return tourism;
+  return null;
+}
+function categorize(tags) {
+  const { amenity = '', shop = '', leisure = '', tourism = '' } = tags;
+  if (['park', 'garden', 'sports_centre', 'stadium', 'water_park'].includes(leisure)) return 'park';
+  if (['zoo', 'theme_park'].includes(tourism)) return 'park';
+  if (['school', 'kindergarten', 'college', 'university'].includes(amenity)) return 'school';
+  if (['hospital', 'clinic', 'doctors', 'pharmacy'].includes(amenity)) return 'health';
+  if (amenity === 'marketplace' || ['supermarket', 'mall', 'department_store'].includes(shop)) return 'market';
+  if (['museum', 'attraction'].includes(tourism)) return 'culture';
+  if (['library', 'theatre', 'place_of_worship'].includes(amenity)) return 'culture';
+  return null;
+}
+function pickName(tags) {
+  for (const key of ['name:uz', 'name:en', 'name:ru', 'name', 'name:latin']) {
+    const v = tags[key];
+    if (v && v.trim().length >= 2) return v.trim();
+  }
+  return null;
+}
+const esc = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+async function buildPois(cityId) {
+  const B = CITIES[cityId].bbox;
+  console.log(`\n${cityId}: places`);
+  const queries = [
+    `nwr["amenity"~"^(school|kindergarten|college|university)$"](${B});`,
+    `nwr["amenity"~"^(hospital|clinic|doctors|pharmacy)$"](${B});`,
+    `nwr["amenity"~"^(marketplace|library|theatre|place_of_worship)$"](${B});
+     nwr["shop"~"^(supermarket|mall|department_store)$"](${B});`,
+    `nwr["leisure"~"^(park|garden|sports_centre|stadium|water_park)$"](${B});
+     nwr["tourism"~"^(museum|attraction|zoo|theme_park)$"](${B});`,
+  ].map((body) => `[out:json][timeout:90];(${body});out center tags;`);
+  const elements = [];
+  for (const [i, q] of queries.entries()) {
+    elements.push(...(await overpass(q, `group ${i + 1}/${queries.length}`)));
+    await sleep(1500);
+  }
+  const seen = new Set();
+  const pois = [];
+  for (const el of elements) {
+    const point = el.type === 'node' ? { lat: el.lat, lon: el.lon } : el.center;
+    if (!point || !Number.isFinite(point.lat) || !Number.isFinite(point.lon)) continue;
+    const tags = el.tags ?? {};
+    const category = categorize(tags);
+    const name = pickName(tags);
+    if (!category || !name) continue;
+    const lat = Math.round(point.lat * 1e5) / 1e5;
+    const lng = Math.round(point.lon * 1e5) / 1e5;
+    const key = `${category}:${name.toLowerCase()}:${Math.round(lat * 1000)}:${Math.round(lng * 1000)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    pois.push({
+      id: `osm-${el.type[0]}${el.id}`,
+      kind: kindOf(tags),
+      name: (tags['name:en'] || tags.name || name).slice(0, 80),
+      nameUz: (tags['name:uz'] || tags.name || name).slice(0, 80),
+      category,
+      lat,
+      lng,
+    });
+  }
+  pois.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+  const rows = pois.map((p) => `  ['${p.id}', '${esc(p.name)}', '${esc(p.nameUz)}', '${p.category}', '${p.kind ?? ''}', ${p.lat}, ${p.lng}],`);
+  writeFileSync(
+    join(ROOT, `lib/neighborhood/pois/${cityId}.ts`),
+    `import type { AmenityCategory, NeighborhoodPoi } from '@/lib/neighborhood/amenities';
+
+/** OpenStreetMap places in and around the city (generated — run node scripts/build-city-data.mjs ${cityId}). */
+type PoiRow = [id: string, name: string, nameUz: string, category: AmenityCategory, kind: string, lat: number, lng: number];
+
+const ROWS: PoiRow[] = [
+${rows.join('\n')}
+];
+
+export const POIS: NeighborhoodPoi[] = ROWS.map(([id, name, nameUz, category, kind, lat, lng]) => ({
+  id,
+  name,
+  nameUz,
+  category,
+  kind: kind || undefined,
+  lat,
+  lng,
+}));
+`,
+  );
+  console.log(`  wrote ${pois.length} places`);
+}
+
+async function main() {
+  const arg = process.argv[2];
+  const ids = arg ? [arg] : Object.keys(CITIES);
+  for (const id of ids) {
+    if (!CITIES[id]) throw new Error(`Unknown city "${id}". Use one of: ${Object.keys(CITIES).join(', ')}`);
+  }
+  const report = [];
+  for (const id of ids) {
+    const { unmatched, extraOsm } = await buildBoundaries(id);
+    await buildPois(id);
+    report.push({ id, unmatched, extraOsm });
+  }
+  console.log('\n==== Check these ====');
+  for (const { id, unmatched, extraOsm } of report) {
+    console.log(`${id}: ${unmatched.length ? `NOT FOUND in OpenStreetMap: ${unmatched.join(', ')}` : 'all districts found'}`);
+    if (extraOsm.length) console.log(`  OSM areas not in the app's list (maybe new or renamed districts): ${extraOsm.join('; ')}`);
+  }
+  console.log('\nDone. Run npm run check, then commit lib/cities/boundaries and lib/neighborhood/pois.');
+}
+
+main().catch((error) => {
+  console.error(error.message ?? error);
+  process.exit(1);
+});

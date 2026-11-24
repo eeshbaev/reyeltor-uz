@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next';
+import { isCityId } from '@/lib/cities';
 import { translatePropertyType } from '@/lib/i18n/filterLabels';
 import { serverErrorCode } from '@/lib/serverErrors';
 import { supabase } from '@/lib/supabase';
@@ -29,7 +30,9 @@ interface SavedSearchRow extends Omit<SavedSearch, 'filters' | 'newMatches' | 'k
 
 /** Saved filters are the map filters, minus "listed since" (alerts are only about new listings). */
 export function normalizeSavedFilters(filters: Partial<ListingFilters> | null | undefined): ListingFilters {
-  return { ...DEFAULT_FILTERS, ...(filters ?? {}), listedSinceDays: null };
+  const merged = { ...DEFAULT_FILTERS, ...(filters ?? {}), listedSinceDays: null };
+  // Searches saved before cities existed are Tashkent searches.
+  return isCityId(merged.city) ? merged : { ...merged, city: DEFAULT_FILTERS.city };
 }
 
 /** Normalized filters with sorted lists, as stored in the database (so equal searches compare equal). */
@@ -186,7 +189,7 @@ function transactionLabel(t: TFunction, filters: ListingFilters): string | null 
 
 /** Short human-readable pieces describing a saved search (used for chips and default names). */
 export function describeSavedSearch(t: TFunction, filters: ListingFilters): string[] {
-  const parts: string[] = [];
+  const parts: string[] = [t(`cities.${filters.city}`)];
   parts.push(
     filters.propertyType && filters.propertyType !== 'any'
       ? translatePropertyType(t, filters.category, filters.propertyType)

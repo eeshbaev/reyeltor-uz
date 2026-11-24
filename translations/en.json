@@ -215,10 +215,10 @@
       "start": "Start exploring",
       "greeting": "Welcome, {{name}}.",
       "welcomeBackGreeting": "Welcome back, {{name}}.",
-      "welcomeBackSubtitle": "Ready to explore Tashkent again?",
+      "welcomeBackSubtitle": "Ready to explore again?",
       "continueCta": "Continue →",
       "coinsLabel": "free coins to get started",
-      "exploreCta": "Explore Tashkent →",
+      "exploreCta": "Explore the map →",
       "earlyMember": "You're one of our early members. Everything in Reyeltor-uz is yours to use — free.",
       "freeAccess": "Everything in Reyeltor-uz is yours to use — free."
     },
@@ -227,7 +227,7 @@
         "note": "Premium experience. Free access."
       },
       "promise": {
-        "heading": "Find your place in Tashkent.",
+        "heading": "Find your place.",
         "subtitle": "Homes, offices and shops with real prices. Follow a search and we'll tell you what's new.",
         "body": "Rent, buy or list a home, office or shop. See where it is and what it costs, before you call.",
         "cta": "Start",
@@ -309,8 +309,8 @@
       "gpsDisabledMessage": "Turn on location services in your device settings.",
       "gpsDeniedTitle": "Location permission needed",
       "gpsDeniedMessage": "Allow location access to place the pin where you are.",
-      "gpsOutsideTitle": "Outside Tashkent",
-      "gpsOutsideMessage": "Reyeltor listings must be inside Tashkent city limits.",
+      "gpsOutsideTitle": "Outside our cities",
+      "gpsOutsideMessage": "Listings must be in Tashkent, Samarkand, Bukhara, Namangan, Andijan or Fergana, or their regions.",
       "gpsErrorTitle": "Could not get location",
       "gpsErrorMessage": "Try again or place the pin manually on the map.",
       "openSettings": "Open settings",
@@ -453,7 +453,7 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "intro": "Reyeltor-uz helps people find and list property in Tashkent. This policy explains what information we collect and how we use it.",
+      "intro": "Reyeltor-uz helps people find and list property in Uzbekistan’s cities. This policy explains what information we collect and how we use it.",
       "collectTitle": "What we collect",
       "collectIntro": "When you use the app, we may collect and store:",
       "collectPhone": "Phone number — to create your account and let buyers reach you",
@@ -547,7 +547,7 @@
       "delete10Body": "Your archived listing disappears in 10 days. Reactivate it or it's gone.",
       "checkinTitle": "Check-in available",
       "checkinBody": "Today is a check-in day. Earn a free coin.",
-      "reengagementTitle": "New listings in Tashkent",
+      "reengagementTitle": "New listings on the map",
       "reengagementBody": "See what's new on the map.",
       "permissionTitle": "Enable notifications",
       "permissionListings": "Get reminders before your listing expires.",
@@ -578,7 +578,7 @@
       "priceDropLine": "📉 Price dropped {{percent}}%",
       "savedByCount": "❤️ Saved by {{count}} people",
       "savedShort": "{{count}} saved",
-      "referralIntro": "Reyeltor — Tashkent property on the map\n\nI use this app. Sign up and we both earn coins:",
+      "referralIntro": "Reyeltor — property in Uzbekistan on the map\n\nI use this app. Sign up and we both earn coins:",
       "referralCodeLine": "Referral code: {{code}}",
       "referralCodeLabel": "Referral code (optional)",
       "referralCodePlaceholder": "e.g. ERKIN42",
@@ -1059,7 +1059,7 @@
     },
     "access": {
       "aboutTitle": "About Reyeltor-uz",
-      "tagline": "Tashkent property on a live map — homes and commercial space, with real prices.",
+      "tagline": "Property in Tashkent, Samarkand, Bukhara and the Fergana Valley on a live map, with real prices.",
       "version": "Version {{version}}",
       "earlyMemberSince": "Early Member · since {{date}}",
       "accessTitle": "Premium experience. Free access.",
@@ -1156,6 +1156,20 @@
       "removePhoto": "Remove photo",
       "openListing": "Open listing",
       "showOnMap": "Show on the map"
+    },
+    "cities": {
+      "tashkent": "Tashkent",
+      "samarkand": "Samarkand",
+      "bukhara": "Bukhara",
+      "namangan": "Namangan",
+      "andijan": "Andijan",
+      "fergana": "Fergana",
+      "title": "Choose a city",
+      "question": "Which city are you looking in?",
+      "label": "City",
+      "change": "City: {{city}}. Tap to change",
+      "emptyCity": "No listings in {{city}} yet. Be the first to post — it’s free.",
+      "postFirst": "Post a listing"
     }
   }
 }

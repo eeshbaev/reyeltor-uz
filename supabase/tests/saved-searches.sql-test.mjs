@@ -47,6 +47,8 @@ async function expectError(fn, needle, msg) {
 
 await db.exec(stubs);
 await db.exec(fs.readFileSync(`${ROOT}/schema.sql`, 'utf8'));
+await db.exec(fs.readFileSync(`${ROOT}/patch-cities-v1.sql`, 'utf8'));
+await db.exec(fs.readFileSync(`${ROOT}/patch-cities-v1.sql`, 'utf8'));
 await db.exec(fs.readFileSync(`${ROOT}/patch-saved-searches-v1.sql`, 'utf8'));
 await db.exec(fs.readFileSync(`${ROOT}/patch-listing-integrity-v1.sql`, 'utf8'));
 await db.exec(fs.readFileSync(`${ROOT}/patch-seller-tools-v1.sql`, 'utf8'));
@@ -556,6 +558,41 @@ ok(r[0].t === 'owner@x.uz' && r[0].d === null, 'the confirmed owner of an addres
 await q(`update auth.users set email = 'tg555@telegram.reyeltor.invalid' where id = $1`, [T]);
 r = await q(`select email from users where id = $1`, [T]);
 ok(r[0].email === null, 'removing the email (placeholder sign-in address) clears the profile email');
+
+console.log('\n[22] Cities');
+{
+  const lists = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'lib/cities/cityDistricts.json'), 'utf8'));
+  let mismatches = [];
+  for (const [city, tiers] of Object.entries(lists)) {
+    for (const district of [...tiers.city, ...tiers.region]) {
+      const row = await q(`select public.city_for_listing($1, 0, 0) c`, [district]);
+      if (row[0].c !== city) mismatches.push(`${district}: ${row[0].c} (expected ${city})`);
+    }
+  }
+  ok(mismatches.length === 0, `every district in lib/cities/cityDistricts.json maps to its city in SQL ${mismatches.slice(0, 3).join('; ')}`);
+  const all = Object.values(lists).flatMap((t) => [...t.city, ...t.region]);
+  ok(new Set(all).size === all.length, 'district names are unique across cities');
+  r = await q(`select public.city_for_listing('Unknown', 39.66, 66.97) s, public.city_for_listing('Unknown', 40.99, 71.67) n,
+    public.city_for_listing('Unknown', 40.39, 71.78) f, public.city_for_listing('Unknown', 10, 10) far`);
+  ok(r[0].s === 'samarkand' && r[0].n === 'namangan' && r[0].f === 'fergana' && r[0].far === 'tashkent',
+    'unknown district: city from the location (nearest centre in overlapping Fergana Valley regions), else Tashkent');
+
+  // A fresh poster with coins.
+  const P = '77777777-7777-7777-7777-777777777777';
+  await q(`insert into auth.users (id, email, raw_user_meta_data) values ($1, 'p@x.uz', $2)`, [P, JSON.stringify({ full_name: 'Poster', phone: '+998907777777' })]);
+  const sam = await asUser(P, () => postListing(P, { district: 'Samarqand', lat: 39.655, lng: 66.96, type: 'rent', category: 'residential', property_type: 'apartment', price: 4_000_000, rooms: 2 }));
+  ok(sam.city === 'samarkand', 'a listing in Samarqand gets city samarkand from the server');
+  const spoof = await asUser(P, () => q(`update listings set city = 'tashkent' where id = $1 returning city`, [sam.id]));
+  ok((spoof[0]?.city ?? (await q(`select city from listings where id = $1`, [sam.id]))[0].city) === 'samarkand', 'the app cannot set a wrong city');
+  r = await q(`select city from listings where district = 'Mirobod' limit 1`);
+  ok(r[0].city === 'tashkent', 'existing Tashkent listings are tashkent');
+
+  const anyRent = { category: 'residential', residentialTransaction: 'rent', priceCurrency: 'UZS', views: [], districts: [] };
+  r = await q(`select public.listing_matches_saved_search($1::jsonb, l, 12017) a, public.listing_matches_saved_search($2::jsonb, l, 12017) b,
+    public.listing_matches_saved_search($3::jsonb, l, 12017) c from listings l where id = $4`,
+    [JSON.stringify({ ...anyRent, city: 'samarkand' }), JSON.stringify({ ...anyRent, city: 'tashkent' }), JSON.stringify(anyRent), sam.id]);
+  ok(r[0].a === true && r[0].b === false && r[0].c === false, 'alerts stay in their city (old searches without a city are Tashkent)');
+}
 
 console.log('\n[21] House search group');
 r = await q(`select public.property_type_matches('house','country_house') a, public.property_type_matches('house','mansion') b,

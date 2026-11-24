@@ -1,3 +1,5 @@
+import type { CityId } from '@/lib/cities';
+
 export type ListingType = 'rent' | 'buy' | 'lease';
 export type ListingCategory = 'residential' | 'commercial';
 export type PriceCurrency = 'UZS' | 'USD';
@@ -61,6 +63,8 @@ export interface Listing {
   floor: number | null;
   total_floors: number | null;
   district: string;
+  /** Set by the database from the district (older rows: Tashkent). */
+  city?: string | null;
   lat: number;
   lng: number;
   description: string | null;
@@ -184,6 +188,8 @@ export interface MapAreaCircle {
 }
 
 export interface ListingFilters {
+  /** Selected city (lib/cities). Saved searches keep it, so alerts stay in one city. */
+  city: CityId;
   category: ListingCategory;
   residentialTransaction: 'rent' | 'sale' | null;
   commercialTransaction: 'sale' | 'lease' | null;
@@ -206,6 +212,7 @@ export interface ListingFilters {
 }
 
 export const DEFAULT_FILTERS: ListingFilters = {
+  city: 'tashkent',
   category: 'residential',
   residentialTransaction: null,
   commercialTransaction: null,

@@ -19,7 +19,7 @@ const COPY: Record<SearchPushLocale, Record<'single' | 'multiple' | 'digest', (v
       body: `Saqlangan qidiruvingizga ${v.count} ta yangi eʼlon mos keldi.`,
     }),
     digest: (v) => ({
-      title: 'Bugungi yangi mos e\'lonlar',
+      title: 'Bugungi yangi mos eʼlonlar',
       body: `Saqlangan qidiruvlaringizga yana ${v.count} ta eʼlon mos keldi.`,
     }),
   },
@@ -84,8 +84,8 @@ const COPY: Record<SearchPushLocale, Record<'single' | 'multiple' | 'digest', (v
 /** Alerts for the user's most recent map search (not explicitly saved). */
 const LAST_COPY: Record<SearchPushLocale, Record<'single' | 'multiple', (v: Vars) => SearchPushCopy>> = {
   uz: {
-    single: (v) => ({ title: 'Oxirgi qidiruvingiz bo\'yicha yangi e\'lon', body: `${v.district}: ${v.name}. Koʻrish uchun bosing.` }),
-    multiple: (v) => ({ title: 'Oxirgi qidiruvingiz bo\'yicha yangi e\'lonlar', body: `${v.name}: ${v.count} ta yangi eʼlon.` }),
+    single: (v) => ({ title: 'Oxirgi qidiruvingiz boʻyicha yangi eʼlon', body: `${v.district}: ${v.name}. Koʻrish uchun bosing.` }),
+    multiple: (v) => ({ title: 'Oxirgi qidiruvingiz boʻyicha yangi eʼlonlar', body: `${v.name}: ${v.count} ta yangi eʼlon.` }),
   },
   ru: {
     single: (v) => ({ title: 'Новое по вашему последнему поиску', body: `${v.district}: ${v.name}. Нажмите, чтобы открыть.` }),

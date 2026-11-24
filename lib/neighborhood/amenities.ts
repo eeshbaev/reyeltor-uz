@@ -3,7 +3,7 @@ import {
   POI_MAP_OVERLAY_MAX,
   POI_MAP_OVERLAY_RADIUS_M,
 } from '@/lib/neighborhood/poiMapConstants';
-import { TASHKENT_POIS } from '@/lib/neighborhood/tashkentPois';
+import { ALL_POIS } from '@/lib/neighborhood/pois';
 
 export type AmenityCategory = 'park' | 'market' | 'school' | 'health' | 'transport' | 'culture';
 
@@ -18,10 +18,10 @@ export interface NeighborhoodPoi {
   lng: number;
 }
 
-export { TASHKENT_POIS };
+export { ALL_POIS };
 
 /** OSM POIs excluding mislabeled bus stops (transport category). */
-export const TASHKENT_POIS_MAP = TASHKENT_POIS.filter((poi) => poi.category !== 'transport');
+export const ALL_POIS_MAP = ALL_POIS.filter((poi) => poi.category !== 'transport');
 
 const EARTH_RADIUS_M = 6_371_000;
 
@@ -59,7 +59,7 @@ function isMajorMapPoi(poi: NeighborhoodPoi): boolean {
 
 /** Full nearby list for the neighborhood sheet (includes pharmacies and smaller shops). */
 export function getNearbyAmenitiesForSheet(lat: number, lng: number): NearbyPoi[] {
-  return TASHKENT_POIS_MAP.map((poi) => ({
+  return ALL_POIS_MAP.map((poi) => ({
     ...poi,
     distanceM: Math.round(haversineMeters(lat, lng, poi.lat, poi.lng)),
   }))
@@ -70,7 +70,7 @@ export function getNearbyAmenitiesForSheet(lat: number, lng: number): NearbyPoi[
 
 /** A small, curated set of nearby places when one listing is focused on the map. */
 export function getMapContextPois(lat: number, lng: number): NearbyPoi[] {
-  const nearby = TASHKENT_POIS_MAP.map((poi) => ({
+  const nearby = ALL_POIS_MAP.map((poi) => ({
     ...poi,
     distanceM: Math.round(haversineMeters(lat, lng, poi.lat, poi.lng)),
   }))

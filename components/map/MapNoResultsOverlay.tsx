@@ -21,6 +21,8 @@ interface MapNoResultsOverlayProps {
   bottomOffset: number;
   onResetFilters: () => void;
   onResetArea: () => void;
+  /** Shown when the selected city has no listings yet. */
+  onPostListing?: () => void;
 }
 
 export function MapNoResultsOverlay({
@@ -30,6 +32,7 @@ export function MapNoResultsOverlay({
   bottomOffset,
   onResetFilters,
   onResetArea,
+  onPostListing,
 }: MapNoResultsOverlayProps) {
   const { t } = useTranslation();
 
@@ -40,9 +43,12 @@ export function MapNoResultsOverlay({
 
   if (reason === 'none') return null;
 
-  const title = messageForReason(reason, t);
-  const showResetFilters = hasSearchFiltersActive(filters);
-  const showResetArea = hasAreaSearch(filters);
+  const cityEmpty = reason === 'cityEmpty';
+  const title = cityEmpty
+    ? t('cities.emptyCity', { city: t(`cities.${filters.city}`) })
+    : messageForReason(reason, t);
+  const showResetFilters = !cityEmpty && hasSearchFiltersActive(filters);
+  const showResetArea = !cityEmpty && hasAreaSearch(filters);
 
   return (
     <View style={[styles.wrap, { bottom: bottomOffset }]} pointerEvents="box-none">
@@ -50,6 +56,9 @@ export function MapNoResultsOverlay({
         <AppText variant="body" color="secondary" style={styles.title}>
           {title}
         </AppText>
+        {cityEmpty && onPostListing ? (
+          <Button label={t('cities.postFirst')} onPress={onPostListing} style={styles.btn} />
+        ) : null}
         {showResetFilters ? (
           <Button label={t('map.resetFilters')} onPress={onResetFilters} style={styles.btn} />
         ) : null}

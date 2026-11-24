@@ -215,10 +215,10 @@
       "start": "Keşfetmeye başla",
       "greeting": "Hoş geldiniz, {{name}}.",
       "welcomeBackGreeting": "Tekrar hoş geldiniz, {{name}}.",
-      "welcomeBackSubtitle": "Tashkent'i yeniden keşfetmeye hazır mısınız?",
+      "welcomeBackSubtitle": "Aramaya devam etmeye hazır mısınız?",
       "continueCta": "Devam et →",
       "coinsLabel": "başlangıç için ücretsiz coin",
-      "exploreCta": "Tashkent'i keşfet →",
+      "exploreCta": "Haritayı aç →",
       "earlyMember": "İlk üyelerimizden birisiniz. Reyeltor-uz’daki her şey sizin için ücretsiz.",
       "freeAccess": "Reyeltor-uz’daki her şey sizin için ücretsiz."
     },
@@ -227,7 +227,7 @@
         "note": "Premium deneyim. Ücretsiz erişim."
       },
       "promise": {
-        "heading": "Taşkent'te yuvanızı bulun.",
+        "heading": "Yerinizi bulun.",
         "subtitle": "Konutlar, ofisler ve dükkanlar gerçek fiyatlarla. Bir aramayı takip edin, yenileri size haber verelim.",
         "body": "Ev, ofis ya da dükkânı kiralayın, satın alın veya ilan verin. Nerede olduğunu ve ne kadar ettiğini aramadan önce görün.",
         "cta": "Başla",
@@ -309,8 +309,8 @@
       "gpsDisabledMessage": "Cihaz ayarlarından konum servislerini açın.",
       "gpsDeniedTitle": "Konum izni gerekli",
       "gpsDeniedMessage": "Bulunduğunuz yere pin koymak için konum erişimine izin verin.",
-      "gpsOutsideTitle": "Tashkent dışında",
-      "gpsOutsideMessage": "Reyeltor ilanları Tashkent şehir sınırları içinde olmalıdır.",
+      "gpsOutsideTitle": "Şehirlerimizin dışında",
+      "gpsOutsideMessage": "İlanlar Taşkent, Semerkant, Buhara, Namangan, Andican veya Fergana ya da bunların bölgelerinde olmalıdır.",
       "gpsErrorTitle": "Konum alınamadı",
       "gpsErrorMessage": "Tekrar deneyin veya pini haritada elle yerleştirin.",
       "openSettings": "Ayarları aç",
@@ -453,7 +453,7 @@
     },
     "privacy": {
       "title": "Gizlilik Politikası",
-      "intro": "Reyeltor-uz, insanların Tashkent'te emlak bulmasına ve ilan vermesine yardımcı olur. Bu politika hangi bilgileri topladığımızı ve nasıl kullandığımızı açıklar.",
+      "intro": "Reyeltor-uz, Özbekistan şehirlerinde emlak bulmaya ve ilan vermeye yardımcı olur. Bu politika hangi bilgileri topladığımızı ve nasıl kullandığımızı açıklar.",
       "collectTitle": "Ne topluyoruz",
       "collectIntro": "Uygulamayı kullandığınızda şunları toplayabilir ve saklayabiliriz:",
       "collectPhone": "Telefon numarası — hesap oluşturmak ve alıcıların size ulaşması için",
@@ -547,7 +547,7 @@
       "delete10Body": "Arşivlenen ilanınız 10 gün içinde silinir. Yeniden etkinleştirin yoksa gider.",
       "checkinTitle": "Check-in mevcut",
       "checkinBody": "Bugün check-in günü. Ücretsiz coin kazanın.",
-      "reengagementTitle": "Tashkent'te yeni ilanlar",
+      "reengagementTitle": "Haritada yeni ilanlar",
       "reengagementBody": "Haritada yeniliklere göz atın.",
       "permissionTitle": "Bildirimleri etkinleştir",
       "permissionListings": "İlanınız sona ermeden önce hatırlatma alın.",
@@ -578,7 +578,7 @@
       "priceDropLine": "📉 Fiyat %{{percent}} düştü",
       "savedByCount": "{{count}} kez Kaydedildi",
       "savedShort": "{{count}} kayıtlı",
-      "referralIntro": "Reyeltor — Tashkent'te haritada emlak\n\nBu uygulamayı kullanıyorum. Kaydolun, ikiniz de coin kazanın:",
+      "referralIntro": "Reyeltor — Özbekistan emlakı haritada\n\nBu uygulamayı kullanıyorum. Kaydolun, ikimiz de jeton kazanalım:",
       "referralCodeLine": "Referans kodu: {{code}}",
       "referralCodeLabel": "Referral Kodu",
       "referralCodePlaceholder": "Kodu Girin",
@@ -1059,7 +1059,7 @@
     },
     "access": {
       "aboutTitle": "Reyeltor-uz hakkında",
-      "tagline": "Taşkent emlakı canlı haritada — konut ve ticari alanlar, gerçek fiyatlarla.",
+      "tagline": "Taşkent, Semerkant, Buhara ve Fergana Vadisi emlakı canlı haritada, gerçek fiyatlarla.",
       "version": "Sürüm {{version}}",
       "earlyMemberSince": "Erken Üye · {{date}} tarihinden beri",
       "accessTitle": "Premium deneyim. Ücretsiz erişim.",
@@ -1156,6 +1156,20 @@
       "removePhoto": "Fotoğrafı kaldır",
       "openListing": "İlanı aç",
       "showOnMap": "Haritada göster"
+    },
+    "cities": {
+      "tashkent": "Taşkent",
+      "samarkand": "Semerkant",
+      "bukhara": "Buhara",
+      "namangan": "Namangan",
+      "andijan": "Andican",
+      "fergana": "Fergana",
+      "title": "Şehir seçin",
+      "question": "Hangi şehirde arıyorsunuz?",
+      "label": "Şehir",
+      "change": "Şehir: {{city}}. Değiştirmek için dokunun",
+      "emptyCity": "{{city}} şehrinde henüz ilan yok. İlk ilanı ücretsiz siz verin.",
+      "postFirst": "İlan ver"
     }
   }
 }

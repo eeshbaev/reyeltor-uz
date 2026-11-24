@@ -45,8 +45,8 @@ export const MAP_COVERAGE_BOUNDS = {
   region: [68.70, 40.75, 70.20, 41.70] as [number, number, number, number],
 };
 
-/** Keep the map focused on greater Tashkent. [west, south, east, north] */
-export const TASHKENT_MAP_MAX_BOUNDS: [number, number, number, number] = [68.55, 40.65, 70.35, 41.80];
+/** Web map limits: all covered cities (Bukhara in the west to Andijan in the east). [west, south, east, north] */
+export const TASHKENT_MAP_MAX_BOUNDS: [number, number, number, number] = [61.5, 38.5, 73.5, 42.0];
 
 /** Street-level zoom when opening a listing from detail screens. */
 export const LISTING_MAP_FOCUS_ZOOM = 15;

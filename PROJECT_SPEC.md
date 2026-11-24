@@ -23,6 +23,8 @@ Sellers: When I have a property to rent or sell, I want to publish it on the map
 - Mortgage applications / payments in the app.
 - Public user ratings of sellers (abuse risk) — only factual stats.
 
+**Cities (v1.5).** Tashkent, Samarkand, Bukhara, Namangan, Andijan, Fergana (`lib/cities`). The database files each listing under a city from its district (`patch-cities-v1.sql`); saved searches and alerts stay in one city. Boundaries and places for the newer cities come from OpenStreetMap (`node scripts/build-city-data.mjs`); district lists need a local check.
+
 ## 2. Visual identity (PR-13)
 
 - Personality: **calm, precise, warm.** Art direction: golden-hour map; the price is always the hero.

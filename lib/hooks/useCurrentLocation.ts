@@ -2,13 +2,7 @@ import { useCallback, useState } from 'react';
 import * as Location from 'expo-location';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Platform } from 'react-native';
-import { MAP_COVERAGE_BOUNDS } from '@/lib/constants';
-
-const [WEST, SOUTH, EAST, NORTH] = MAP_COVERAGE_BOUNDS.city;
-
-function inTashkentCity(lat: number, lng: number): boolean {
-  return lng >= WEST && lng <= EAST && lat >= SOUTH && lat <= NORTH;
-}
+import { cityAtPoint } from '@/lib/cities';
 
 export function useCurrentLocation() {
   const { t } = useTranslation();
@@ -52,7 +46,7 @@ export function useCurrentLocation() {
       const lat = position.coords.latitude;
       const lng = position.coords.longitude;
 
-      if (!inTashkentCity(lat, lng)) {
+      if (!cityAtPoint(lat, lng)) {
         Alert.alert(t('listing.gpsOutsideTitle'), t('listing.gpsOutsideMessage'));
         return null;
       }

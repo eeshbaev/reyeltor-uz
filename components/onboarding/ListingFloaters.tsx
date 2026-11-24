@@ -115,8 +115,9 @@ function Floater({ listing, index }: { listing: ListingWithPhotos; index: number
  * actual places (homes, offices, shops) with prices. Look-only; renders nothing until photos load.
  */
 export function ListingFloaters() {
-  const { allListings } = useListingsCache();
-  const picked = useMemo(() => pickDiverse(allListings), [allListings]);
+  // Listings of the selected city only (the map behind shows that city).
+  const { filteredListings } = useListingsCache();
+  const picked = useMemo(() => pickDiverse(filteredListings), [filteredListings]);
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">

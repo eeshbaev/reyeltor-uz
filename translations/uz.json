@@ -215,10 +215,10 @@
       "start": "Koʻrib chiqishni boshlash",
       "greeting": "Xush kelibsiz, {{name}}.",
       "welcomeBackGreeting": "Yana xush kelibsiz, {{name}}.",
-      "welcomeBackSubtitle": "Toshkentni yana koʻrishga tayyormisiz?",
+      "welcomeBackSubtitle": "Yana qidirishga tayyormisiz?",
       "continueCta": "Davom etish →",
       "coinsLabel": "boshlash uchun bepul tangalar",
-      "exploreCta": "Tashkentni tadqiq eting →",
+      "exploreCta": "Xaritani ochish →",
       "earlyMember": "Siz ilk aʼzolarimizdan birisiz. Reyeltor-uzʼdagi hamma narsadan bepul foydalaning.",
       "freeAccess": "Reyeltor-uzʼdagi hamma narsadan bepul foydalaning."
     },
@@ -227,7 +227,7 @@
         "note": "Premium tajriba. Bepul foydalanish."
       },
       "promise": {
-        "heading": "Toshkentda oʻz maskaningizni toping.",
+        "heading": "Oʻz maskaningizni toping.",
         "subtitle": "Uylar, ofislar va doʻkonlar haqiqiy narxlar bilan. Qidiruvni kuzatib boring — yangilarini sizga xabar qilamiz.",
         "body": "Uy, ofis yoki doʻkonni ijaraga oling, sotib oling yoki eʼlon qiling. Qayerdaligi va narxini qoʻngʻiroqdan oldin koʻring.",
         "cta": "Boshlash",
@@ -309,8 +309,8 @@
       "gpsDisabledMessage": "Qurilma sozlamalarida joylashuv xizmatlarini yoqing.",
       "gpsDeniedTitle": "Joylashuv ruxsati kerak",
       "gpsDeniedMessage": "Pinni hozir turgan joyingizga qoʻyish uchun joylashuvga ruxsat bering.",
-      "gpsOutsideTitle": "Toshkentdan tashqarida",
-      "gpsOutsideMessage": "Reyeltor eʼlonlari faqat Toshkent shahar chegarasida boʻlishi kerak.",
+      "gpsOutsideTitle": "Shaharlarimizdan tashqarida",
+      "gpsOutsideMessage": "Eʼlonlar Toshkent, Samarqand, Buxoro, Namangan, Andijon yoki Fargʻona va ularning viloyatlarida boʻlishi kerak.",
       "gpsErrorTitle": "Joylashuv olinmadi",
       "gpsErrorMessage": "Qayta urinib koʻring yoki pinni xaritada qoʻlda qoʻying.",
       "openSettings": "Sozlamalarni ochish",
@@ -453,7 +453,7 @@
     },
     "privacy": {
       "title": "Maxfiylik siyosati",
-      "intro": "Reyeltor-uz Toshkentda uy-joy topish va eʼlon joylash uchun xizmat koʻrsatadi. Ushbu hujjat qanday maʼlumotlar toʻplanishi va qanday ishlatilishini tushuntiradi.",
+      "intro": "Reyeltor-uz Oʻzbekiston shaharlarida koʻchmas mulk topish va eʼlon qilishga yordam beradi. Ushbu siyosat qanday maʼlumot yigʻishimiz va undan qanday foydalanishimizni tushuntiradi.",
       "collectTitle": "Nimalarni toʻplaymiz",
       "collectIntro": "Ilovadan foydalanganda quyidagi maʼlumotlar toʻplanishi va saqlanishi mumkin:",
       "collectPhone": "Telefon raqami — akkaunt yaratish va xaridorlar bilan bogʻlanish uchun",
@@ -547,7 +547,7 @@
       "delete10Body": "Arxivdagi eʼlon 10 kundan keyin yoʻqoladi. Qayta faollashtiring.",
       "checkinTitle": "Davomat vaqti",
       "checkinBody": "Bugun davomat qiling va bepul tanga oling.",
-      "reengagementTitle": "Toshkentda yangi eʼlonlar",
+      "reengagementTitle": "Xaritada yangi eʼlonlar",
       "reengagementBody": "Xaritada yangiliklarni koʻring.",
       "permissionTitle": "Bildirishnomalarni yoqish",
       "permissionListings": "Eʼlon muddati tugashidan oldin eslatmalar oling.",
@@ -578,7 +578,7 @@
       "priceDropLine": "📉 Narx tushdi {{percent}}%",
       "savedByCount": "❤️ {{count}} kishi saqladi",
       "savedShort": "{{count}} saqladi",
-      "referralIntro": "Reyeltor — Toshkent kvartiralari xaritada\n\nMen shu ilovadan foydalanaman. Roʻyxatdan oʻting, ikkalamiz tanga olamiz:",
+      "referralIntro": "Reyeltor — Oʻzbekiston koʻchmas mulki xaritada\n\nMen bu ilovadan foydalanaman. Roʻyxatdan oʻting — ikkalamiz ham tanga olamiz:",
       "referralCodeLine": "Taklif kodi: {{code}}",
       "referralCodeLabel": "Taklif kodi (ixtiyoriy)",
       "referralCodePlaceholder": "Masalan: ERKIN42",
@@ -1059,7 +1059,7 @@
     },
     "access": {
       "aboutTitle": "Reyeltor-uz haqida",
-      "tagline": "Toshkent koʻchmas mulki jonli xaritada — uylar va tijorat binolari, haqiqiy narxlar bilan.",
+      "tagline": "Toshkent, Samarqand, Buxoro va Fargʻona vodiysi koʻchmas mulki jonli xaritada, haqiqiy narxlar bilan.",
       "version": "Versiya {{version}}",
       "earlyMemberSince": "Ilk aʼzo · {{date}} dan",
       "accessTitle": "Premium tajriba. Bepul foydalanish.",
@@ -1156,6 +1156,20 @@
       "removePhoto": "Rasmni olib tashlash",
       "openListing": "Eʼlonni ochish",
       "showOnMap": "Xaritada koʻrsatish"
+    },
+    "cities": {
+      "tashkent": "Toshkent",
+      "samarkand": "Samarqand",
+      "bukhara": "Buxoro",
+      "namangan": "Namangan",
+      "andijan": "Andijon",
+      "fergana": "Fargʻona",
+      "title": "Shaharni tanlang",
+      "question": "Qaysi shaharda qidiryapsiz?",
+      "label": "Shahar",
+      "change": "Shahar: {{city}}. Oʻzgartirish uchun bosing",
+      "emptyCity": "{{city}}da hozircha eʼlonlar yoʻq. Birinchi boʻlib eʼlon bering — bepul.",
+      "postFirst": "Eʼlon berish"
     }
   }
 }

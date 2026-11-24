@@ -11,6 +11,7 @@
  * Demo listings are bundled in the app and never stored in Supabase, so they can never
  * trigger saved-search alerts, coin charges, seller statistics or reviews.
  */
+import cityDistricts from '@/lib/cities/cityDistricts.json';
 import type { ListingWithPhotos } from '@/types';
 
 export type DemoInventoryMode = 'auto' | 'on' | 'off';
@@ -27,6 +28,23 @@ export const DEMO_TARGET_PER_DISTRICT = 5;
 /** Demo listings shown citywide while there is no real supply (spread evenly over districts). */
 export const DEMO_TOTAL_TARGET = 60;
 
+/** Per city: how many demo listings to show while it has no real supply. */
+export const DEMO_CITY_TOTALS: Record<string, number> = {
+  tashkent: DEMO_TOTAL_TARGET,
+  samarkand: 15,
+  bukhara: 12,
+  namangan: 12,
+  andijan: 12,
+  fergana: 12,
+};
+
+const CITY_OF_DISTRICT = new Map<string, string>(
+  Object.entries(cityDistricts as Record<string, { city: string[]; region: string[] }>).flatMap(([city, tiers]) =>
+    [...tiers.city, ...tiers.region].map((district) => [district, city] as [string, string]),
+  ),
+);
+const cityOf = (district: string) => CITY_OF_DISTRICT.get(district) ?? 'tashkent';
+
 function parseMode(value: string | undefined): DemoInventoryMode {
   const normalized = value?.trim().toLowerCase();
   return normalized === 'on' || normalized === 'off' ? normalized : 'auto';
@@ -38,7 +56,9 @@ export const DEMO_INVENTORY_MODE: DemoInventoryMode = parseMode(process.env.EXPO
  * Picks which demo listings to show next to the real ones.
  * In 'auto' mode, a district keeps its demos only while its real supply is thin.
  */
-export function selectDemoListings<T extends Pick<ListingWithPhotos, 'district'> & Partial<Pick<ListingWithPhotos, 'category' | 'type' | 'property_type'>>>(
+type DemoLike = Pick<ListingWithPhotos, 'district'> & Partial<Pick<ListingWithPhotos, 'category' | 'type' | 'property_type'>>;
+
+export function selectDemoListings<T extends DemoLike>(
   real: Array<Pick<ListingWithPhotos, 'district'>>,
   demos: T[],
   mode: DemoInventoryMode = DEMO_INVENTORY_MODE,
@@ -47,6 +67,30 @@ export function selectDemoListings<T extends Pick<ListingWithPhotos, 'district'>
 ): T[] {
   if (mode === 'off') return [];
   if (mode === 'on') return demos;
+
+  // Every city is topped up on its own, so a new city never takes demos away from Tashkent.
+  const demosByCity = new Map<string, T[]>();
+  for (const demo of demos) {
+    const city = cityOf(demo.district);
+    demosByCity.set(city, [...(demosByCity.get(city) ?? []), demo]);
+  }
+  const kept: T[] = [];
+  for (const [city, cityDemos] of demosByCity) {
+    const cityReal = real.filter((listing) => cityOf(listing.district) === city);
+    kept.push(
+      ...selectForCity(cityReal, cityDemos, DEMO_CITY_TOTALS[city] ?? 12, minRealPerDistrict, targetPerDistrict),
+    );
+  }
+  return kept;
+}
+
+function selectForCity<T extends DemoLike>(
+  real: Array<Pick<ListingWithPhotos, 'district'>>,
+  demos: T[],
+  cityTotal: number,
+  minRealPerDistrict: number,
+  targetPerDistrict?: number,
+): T[] {
 
   const realPerDistrict = new Map<string, number>();
   for (const listing of real) {
@@ -63,12 +107,15 @@ export function selectDemoListings<T extends Pick<ListingWithPhotos, 'district'>
     byDistrict.set(demo.district, kinds);
   }
 
-  // 60 demos over N districts: every district gets floor(60 / N), the first ones one more.
+  // cityTotal demos over N districts: every district gets floor(total / N), the first ones one more.
   const allDistricts = [...byDistrict.keys()].sort((a, b) => a.localeCompare(b));
-  const base = Math.floor(DEMO_TOTAL_TARGET / Math.max(1, allDistricts.length));
-  const extra = DEMO_TOTAL_TARGET % Math.max(1, allDistricts.length);
+  const count = Math.max(1, allDistricts.length);
+  const base = Math.floor(cityTotal / count);
+  const extra = cityTotal % count;
+  // A city whose demos sit in one district (the newer cities) shows them all there.
+  const cap = Math.max(DEMO_TARGET_PER_DISTRICT, Math.ceil(cityTotal / count));
   const targetFor = (district: string) =>
-    targetPerDistrict ?? Math.min(DEMO_TARGET_PER_DISTRICT, base + (allDistricts.indexOf(district) < extra ? 1 : 0));
+    targetPerDistrict ?? Math.min(cap, base + (allDistricts.indexOf(district) < extra ? 1 : 0));
 
   const kept: T[] = [];
   let districtIndex = 0;

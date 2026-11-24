@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
-import { MapView } from '@/components/map/MapView';
-import { MAP_COVERAGE_CENTER } from '@/lib/constants';
+import { MapView, type MapViewRef } from '@/components/map/MapView';
+import { CITIES } from '@/lib/cities';
 import { useListingsCache } from '@/lib/context/ListingsContext';
 import { fixedColors } from '@/lib/design/colors';
 
@@ -20,19 +20,29 @@ interface OnboardingBackdropProps {
  */
 export function OnboardingBackdrop({ dim = false }: OnboardingBackdropProps) {
   const { width, height } = useWindowDimensions();
-  const { mapPoints, filters, loadListingsIfNeeded } = useListingsCache();
+  const { mapPoints, filters, loadListingsIfNeeded, city } = useListingsCache();
+  const mapRef = useRef<MapViewRef>(null);
+  const firstCity = useRef(city);
 
   useEffect(() => {
     void loadListingsIfNeeded();
   }, [loadListingsIfNeeded]);
 
+  // After the city question, the map behind moves to that city.
+  useEffect(() => {
+    if (city === firstCity.current) return;
+    firstCity.current = city;
+    mapRef.current?.flyToCoverage({ ...CITIES[city].center, zoom: 12.5 });
+  }, [city]);
+
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <MapView
+        ref={mapRef}
         listings={mapPoints}
         listingCategory={filters.category}
         onListingPress={noop}
-        initialCenter={{ ...MAP_COVERAGE_CENTER.city, zoom: 12.5 }}
+        initialCenter={{ ...CITIES[city].center, zoom: 12.5 }}
         showMarkers
       />
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>

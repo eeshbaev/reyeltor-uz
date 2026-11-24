@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState, type AppStateStatus } from 'react-native';
 import { attachListingPhotos } from '@/lib/attachListingPhotos';
 import { listingCache } from '@/lib/cache/listingMemoryCache';
+import { DEFAULT_CITY, isCityId, type CityId } from '@/lib/cities';
 import { getDemoListings, isDemoId } from '@/lib/demo';
 import { DEMO_INVENTORY_MODE, selectDemoListings } from '@/lib/demo/config';
 import { fetchCbuUsdRate } from '@/lib/exchange/cbuRate';
@@ -23,8 +25,15 @@ interface ListingsContextValue {
   filteredListings: ListingWithPhotos[];
   mapPoints: MapListingPoint[];
   loading: boolean;
+  /** Map filters; `filters.city` is always the selected city. */
   filters: ListingFilters;
+  /** Changes everything except the city (use setCity for that). */
   setFilters: (filters: ListingFilters) => void;
+  city: CityId;
+  /** Selected city: remembered on the device. */
+  setCity: (city: CityId) => void;
+  /** True once the remembered city has been read (avoids flying the map from Tashkent). */
+  cityReady: boolean;
   resetFilters: () => void;
   refetch: () => Promise<void>;
   loadListingsIfNeeded: () => Promise<void>;
@@ -62,6 +71,7 @@ function runAfterFirstFrames(task: () => void): { cancel: () => void } {
 }
 
 const LISTINGS_FETCH_TIMEOUT_MS = 20_000;
+const CITY_KEY = '@reyeltor/city';
 const MARKET_DATA_SYNC_INTERVAL = 5 * 60 * 1000; // 5 minutes
 
 export function ListingsProvider({ children }: { children: ReactNode }) {
@@ -69,7 +79,32 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
   // Start empty — populated in fetchListings (demo first, then live data when available).
   const [allListings, setAllListings] = useState<ListingWithPhotos[]>([]);
   const [loading, setLoading] = useState(false);
-  const [filters, setFilters] = useState<ListingFilters>(DEFAULT_FILTERS);
+  const [rawFilters, setRawFilters] = useState<ListingFilters>(DEFAULT_FILTERS);
+  const [city, setCityState] = useState<CityId>(DEFAULT_CITY);
+  const [cityReady, setCityReady] = useState(false);
+  const filters = useMemo<ListingFilters>(() => ({ ...rawFilters, city }), [rawFilters, city]);
+  const setFilters = useCallback((next: ListingFilters) => setRawFilters({ ...next, city: DEFAULT_CITY }), []);
+  const setCity = useCallback((next: CityId) => {
+    setCityState(next);
+    // A drawn area or district choice belongs to the old city.
+    setRawFilters((prev) => ({ ...prev, mapArea: null, districts: [] }));
+    void AsyncStorage.setItem(CITY_KEY, next).catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    AsyncStorage.getItem(CITY_KEY)
+      .then((stored) => {
+        if (alive && isCityId(stored)) setCityState(stored);
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (alive) setCityReady(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [usdRate, setUsdRate] = useState(12_017);
   // Startup sync reads the latest rate without re-running when the rate changes.
   const usdRateRef = useRef(usdRate);
@@ -317,7 +352,10 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
       loading,
       filters,
       setFilters,
-      resetFilters: () => setFilters(DEFAULT_FILTERS),
+      city,
+      setCity,
+      cityReady,
+      resetFilters: () => setRawFilters(DEFAULT_FILTERS),
       refetch: fetchListings,
       loadListingsIfNeeded,
       upsertListing,
@@ -325,7 +363,7 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
       liveFetchFailed,
       usdRate,
     }),
-    [allListings, filteredListings, mapPoints, loading, filters, fetchListings, useDemo, usdRate, loadListingsIfNeeded, upsertListing, liveFetchFailed],
+    [allListings, filteredListings, mapPoints, loading, filters, setFilters, city, setCity, cityReady, fetchListings, useDemo, usdRate, loadListingsIfNeeded, upsertListing, liveFetchFailed],
   );
 
   return <ListingsContext.Provider value={value}>{children}</ListingsContext.Provider>;

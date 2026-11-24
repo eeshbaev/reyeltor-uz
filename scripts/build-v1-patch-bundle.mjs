@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const dir = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'supabase');
 const ORDER = [
   'patch-prereq-v1.sql',
+  'patch-cities-v1.sql',
   'patch-saved-searches-v1.sql',
   'patch-listing-integrity-v1.sql',
   'patch-seller-tools-v1.sql',

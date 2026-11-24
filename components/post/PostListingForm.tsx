@@ -16,8 +16,8 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { ScrollView } from '@/components/ui/GestureScrollView';
 import { showToast } from '@/components/ui/Toast';
+import { CITIES, cityAtPoint, cityForDistrict, districtsForCity, type CityId } from '@/lib/cities';
 import { getCoinCost } from '@/lib/coins';
-import { TASHKENT_DISTRICTS } from '@/lib/constants';
 import {
   COMMERCIAL_PROPERTY_TYPES,
   PROPERTY_LEVELS,
@@ -77,7 +77,7 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
   const theme = useTheme();
   const router = useRouter();
   const { session, profile, refreshProfile } = useAuth();
-  const { refetch, upsertListing } = useListingsCache();
+  const { refetch, upsertListing, city: mapCity } = useListingsCache();
   const { formatPrice } = useFormatPrice();
   const categoryColors = useMemo(
     () => getCategoryColors(theme.scheme, 'residential'),
@@ -88,14 +88,18 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [photos, setPhotos] = useState<ImagePicker.ImagePickerAsset[]>([]);
-  const [locationQuery, setLocationQuery] = useState<string>(TASHKENT_DISTRICTS[0]);
-  const [selectedSuggestionId, setSelectedSuggestionId] = useState<string | null>(`district-${TASHKENT_DISTRICTS[0]}`);
+  // New listings start in the city shown on the map; the pin decides from then on.
+  const firstDistrict = districtsForCity(mapCity)[0];
+  const [formCity, setFormCity] = useState<CityId>(mapCity);
+  const [locationQuery, setLocationQuery] = useState<string>(firstDistrict);
+  const [selectedSuggestionId, setSelectedSuggestionId] = useState<string | null>(`district-${firstDistrict}`);
   const [pinExact, setPinExact] = useState(false);
   const { lat, lng, addressLabel, setPin } = usePin();
   const { suggestions: locationSuggestions, loading: locationSearching } = useLocationSearch(
     locationQuery,
     i18n.language,
     locationQuery.trim().length > 0,
+    formCity,
   );
   const [form, setForm] = useState<PostFormState>({
     category: 'residential',
@@ -110,7 +114,7 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     area_m2: '',
     floor: '',
     total_floors: '',
-    district: TASHKENT_DISTRICTS[0],
+    district: firstDistrict,
     description: '',
     lat,
     lng,
@@ -141,7 +145,7 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
             void clearPostDraft(userId);
             setForm(blankFormRef.current);
             setPhotos([]);
-            setLocationQuery(TASHKENT_DISTRICTS[0]);
+            setLocationQuery(blankFormRef.current.district);
             setPinExact(false);
             setPin(blankFormRef.current.lat, blankFormRef.current.lng);
           },
@@ -179,6 +183,41 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
       ...(nextDistrict ? { district: nextDistrict } : {}),
     }));
   }, []);
+
+  // The pin's city wins (pin picker, GPS, address search can move it to another city).
+  useEffect(() => {
+    const pinCity = cityAtPoint(lat, lng);
+    if (!pinCity) return;
+    if (pinCity !== formCity) setFormCity(pinCity);
+    // Keep the district in the pin's city (the server files the listing under the district's city).
+    setForm((prev) =>
+      cityForDistrict(prev.district) === pinCity ? prev : { ...prev, district: districtsForCity(pinCity)[0] },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- follow the pin only
+  }, [lat, lng]);
+
+  // A fresh form whose pin is still in another city (e.g. the default Tashkent pin) starts in the map's city.
+  useEffect(() => {
+    if (cityAtPoint(lat, lng) === mapCity) return;
+    const center = CITIES[mapCity].center;
+    setPin(center.latitude, center.longitude, null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on open
+  }, []);
+
+  const selectCity = useCallback(
+    (next: CityId) => {
+      if (next === formCity) return;
+      const district = districtsForCity(next)[0];
+      const center = CITIES[next].center;
+      setFormCity(next);
+      setPinExact(false);
+      setLocationQuery(district);
+      setSelectedSuggestionId(`district-${district}`);
+      setPin(center.latitude, center.longitude, null);
+      setForm((prev) => ({ ...prev, district, lat: center.latitude, lng: center.longitude }));
+    },
+    [formCity, setPin],
+  );
 
   const { selectSuggestion, selectDistrictChip, applyExactCoords } = useListingLocationActions({
     lat,
@@ -669,6 +708,8 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
       </PostFormSection>
 
       <PostLocationSection
+        city={formCity}
+        onSelectCity={selectCity}
         district={form.district}
         lat={form.lat}
         lng={form.lng}

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { DEFAULT_CITY, type CityId } from '@/lib/cities';
 import { searchLocationSuggestions, type LocationSuggestion } from '@/lib/map/locationSuggestions';
 
-export function useLocationSearch(query: string, language: string, enabled = true) {
+export function useLocationSearch(query: string, language: string, enabled = true, city: CityId = DEFAULT_CITY) {
   const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -23,7 +24,7 @@ export function useLocationSearch(query: string, language: string, enabled = tru
     setLoading(true);
 
     const timer = setTimeout(async () => {
-      const next = await searchLocationSuggestions(trimmed, language);
+      const next = await searchLocationSuggestions(trimmed, language, city);
       if (cancelled) return;
       setSuggestions(next);
       setLoading(false);
@@ -33,7 +34,7 @@ export function useLocationSearch(query: string, language: string, enabled = tru
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [query, language, enabled]);
+  }, [query, language, enabled, city]);
 
   return { suggestions, loading };
 }

@@ -660,6 +660,11 @@ declare
   v_haystack text;
   v_word text;
 begin
+  -- A search belongs to one city (searches saved before cities existed are Tashkent).
+  if coalesce(nullif(f ->> 'city', ''), 'tashkent') is distinct from coalesce(to_jsonb(l) ->> 'city', 'tashkent') then
+    return false;
+  end if;
+
   -- Drawn-area searches are not matched in V1.
   if jsonb_typeof(f -> 'mapArea') = 'object' then
     return false;

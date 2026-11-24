@@ -19,14 +19,20 @@ for (const [name, rel] of Object.entries(files)) {
   let src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   src = src
     .replace("'@/lib/map/tashkent-districts.json'", "'./districts.json'")
+    .replace("'@/lib/cities/cityDistricts.json'", "'./cityDistricts.json'")
+    .replace(/'@\/lib\/cities\/boundaries\/(\w+)\.json'/g, "'./boundaries-$1.json'")
     .replace("'@/lib/market/defaultMarketData'", "'./defaultMarketData'")
     .replace(/'@\/lib\/tools\/renovationRates'/, "'./none'");
   const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true, resolveJsonModule: true } });
   fs.writeFileSync(path.join(OUT, name.replace('.ts', '.js')), out.outputText);
 }
 fs.copyFileSync(path.join(ROOT, 'lib/map/tashkent-districts.json'), path.join(OUT, 'districts.json'));
+fs.copyFileSync(path.join(ROOT, 'lib/cities/cityDistricts.json'), path.join(OUT, 'cityDistricts.json'));
+for (const city of ['samarkand', 'bukhara', 'namangan', 'andijan', 'fergana']) {
+  fs.copyFileSync(path.join(ROOT, `lib/cities/boundaries/${city}.json`), path.join(OUT, `boundaries-${city}.json`));
+}
 
-const { generateDemoListings, DEMO_DISTRICT_VOLUMES } = require(path.join(OUT, 'generated.js'));
+const { generateDemoListings, DEMO_DISTRICT_VOLUMES, OTHER_CITY_DEMOS } = require(path.join(OUT, 'generated.js'));
 const { selectDemoListings } = require(path.join(OUT, 'config.js'));
 const districts = JSON.parse(fs.readFileSync(path.join(OUT, 'districts.json'), 'utf8')).features;
 
@@ -42,10 +48,21 @@ function inside(lng, lat, ring) {
 }
 
 const t0 = Date.now();
-const a = generateDemoListings();
+const all = generateDemoListings();
 const ms = Date.now() - t0;
-const b = generateDemoListings();
-ok(a.length === 841, `841 generated listings (800 + 41 in Yangi Toshkent) (got ${a.length})`);
+const otherDistricts = new Set(OTHER_CITY_DEMOS.map((p) => p.district));
+// Tashkent checks below use only Tashkent demos; the other cities are checked separately.
+const a = all.filter((l) => !otherDistricts.has(l.district));
+const b = generateDemoListings().filter((l) => !otherDistricts.has(l.district));
+const others = all.filter((l) => otherDistricts.has(l.district));
+ok(a.length === 841, `841 Tashkent listings (800 + 41 in Yangi Toshkent) (got ${a.length})`);
+const otherTotal = OTHER_CITY_DEMOS.reduce((sum, p) => sum + p.count, 0);
+ok(others.length === otherTotal, `${otherTotal} demo listings in the other cities (got ${others.length})`);
+ok(new Set(all.map((l) => l.id)).size === all.length, 'ids unique across all cities');
+ok(others.every((l) => l.id.startsWith('l00000') && l.description.includes('shahrida')), 'other-city demos: demo ids, described as "in the city"');
+const km = (lat1, lng1, lat2, lng2) => Math.hypot((lat1 - lat2) * 111, (lng1 - lng2) * 111 * Math.cos((lat1 * Math.PI) / 180));
+ok(OTHER_CITY_DEMOS.every((p) => others.filter((l) => l.district === p.district).every((l) => km(l.lat, l.lng, p.center[1], p.center[0]) <= p.radiusKm + 0.01)),
+  'other-city demos lie within their city radius (until the city outline is generated)');
 ok(JSON.stringify(a.map((l) => [l.id, l.lat, l.lng, l.price])) === JSON.stringify(b.map((l) => [l.id, l.lat, l.lng, l.price])), 'deterministic across runs');
 ok(new Set(a.map((l) => l.id)).size === a.length, 'unique ids');
 ok(a.every((l) => l.id.startsWith('l00000')), 'all ids recognised by isDemoId (l00000 prefix)');
@@ -98,6 +115,26 @@ const allUrls = [...photoMap.values()].flat().map((p) => p.storage_path);
 ok(shown.every((l) => (photoMap.get(l.id) ?? []).length >= 2), `every shown demo has at least 2 own photos (${allUrls.length} photos in total)`);
 ok(new Set(allUrls).size === allUrls.length, 'no photo is used twice');
 ok(allUrls.every((u) => u.startsWith('https://images.pexels.com/photos/')), 'all photos are Pexels CDN URLs');
+// All cities together (what the app actually shows with no real listings anywhere).
+const shownAll = selectDemoListings([], all, 'auto');
+const perCity = OTHER_CITY_DEMOS.map((p) => `${p.city} ${shownAll.filter((l) => l.district === p.district).length}`);
+ok(shownAll.length === 60 + 15 + 12 * 4, `auto, no real listings anywhere: 60 Tashkent + ${perCity.join(', ')}`);
+ok(selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').filter((l) => l.district === 'Samarqand').length === 0
+  && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 60 + 12 * 4,
+  'a city with real supply drops its demos without touching other cities');
+// As lib/demo/index.ts does it: photos are unique within each city (one city is on screen at a time).
+const tashkentShown = shownAll.filter((l) => !otherDistricts.has(l.district));
+const groups = [tashkentShown, ...OTHER_CITY_DEMOS.map((p) => shownAll.filter((l) => l.district === p.district))];
+let missing = 0;
+let repeated = 0;
+for (const group of groups) {
+  const map = assignUniqueDemoPhotos(group);
+  const urls = [...map.values()].flat().map((p) => p.storage_path);
+  missing += group.filter((l) => (map.get(l.id) ?? []).length < 2).length;
+  repeated += urls.length - new Set(urls).size;
+}
+ok(missing === 0, `every shown demo in every city has at least 2 own photos (${missing} short)`);
+ok(repeated === 0, 'no photo is used twice within a city');
 const sampleDesc = a.slice(0, 3).map((l) => l.description);
 console.log('   sample descriptions:\n   - ' + sampleDesc.join('\n   - '));
 process.exit(fail ? 1 : 0);

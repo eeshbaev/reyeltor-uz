@@ -1,6 +1,6 @@
 import { lngLatToPixel } from '@/lib/mapProjection';
 import type { NeighborhoodPoi } from '@/lib/neighborhood/amenities';
-import { TASHKENT_POIS } from '@/lib/neighborhood/tashkentPois';
+import { ALL_POIS } from '@/lib/neighborhood/pois';
 
 /** Street-level map context (schools, hospitals, parks, museums...) appears from this zoom. */
 export const CITY_POI_MIN_ZOOM = 14;
@@ -70,7 +70,7 @@ function minZoomFor(poi: NeighborhoodPoi): number | null {
   }
 }
 
-const WITH_ZOOM = TASHKENT_POIS.map((poi) => ({ poi, minZoom: minZoomFor(poi) })).filter(
+const WITH_ZOOM = ALL_POIS.map((poi) => ({ poi, minZoom: minZoomFor(poi) })).filter(
   (entry): entry is { poi: NeighborhoodPoi; minZoom: number } => entry.minZoom !== null,
 );
 

@@ -8,6 +8,7 @@ import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { JumpingEmblem } from '@/components/brand/JumpingEmblem';
 import { ListingDetailSheet, type ListingDetailSheetRef } from '@/components/listing/ListingDetailSheet';
+import { CityButton } from '@/components/map/CityButton';
 import { CurrencyToggle } from '@/components/map/CurrencyToggle';
 import { DrawAreaButton } from '@/components/map/DrawAreaButton';
 import { FilterButton } from '@/components/map/FilterButton';
@@ -20,10 +21,10 @@ import { PenDrawOverlay } from '@/components/map/PenDrawOverlay';
 import { SaveSearchControl } from '@/components/savedSearches/SaveSearchControl';
 import { AppText } from '@/components/ui/AppText';
 import { FrostedView } from '@/components/ui/FrostedView';
+import { CITIES, cityAtPoint, cityOfListing, type CityId } from '@/lib/cities';
 import {
   FILTER_TOOLTIP_KEY,
   LISTING_MAP_FOCUS_ZOOM,
-  MAP_COVERAGE_CENTER,
 } from '@/lib/constants';
 import { useDisplayCurrency } from '@/lib/context/DisplayCurrencyContext';
 import { useListingsCache } from '@/lib/context/ListingsContext';
@@ -59,7 +60,7 @@ export default function MapScreen() {
   const sheetRef = useRef<BottomSheet>(null);
   const mapRef = useRef<MapViewRef>(null);
   const detailRef = useRef<ListingDetailSheetRef>(null);
-  const { filters, setFilters, resetFilters, mapPoints, allListings, filteredListings, usdRate, loading, loadListingsIfNeeded, liveFetchFailed, refetch } = useListingsCache();
+  const { filters, setFilters, resetFilters, mapPoints, allListings, filteredListings, usdRate, loading, loadListingsIfNeeded, liveFetchFailed, refetch, city, setCity, cityReady } = useListingsCache();
   // New listings matching the latest map search are pushed (Favorites → Searches shows it).
   useLastSearchSync();
 
@@ -121,6 +122,8 @@ export default function MapScreen() {
       sheetRef.current?.close();
       const listing = allListings.find((item) => item.id === id);
       if (listing) {
+        const listingCity = cityOfListing(listing);
+        if (listingCity !== city) setCity(listingCity);
         setFocusedListingId(id);
         mapRef.current?.flyToCoverage({
           latitude: listing.lat,
@@ -130,7 +133,7 @@ export default function MapScreen() {
       }
       detailRef.current?.open(id);
     },
-    [allListings],
+    [allListings, city, setCity],
   );
 
   useEffect(() => {
@@ -143,18 +146,45 @@ export default function MapScreen() {
     });
   }, []);
 
+  const lastCityRef = useRef<CityId | null>(null);
+  const skipCityFlyRef = useRef(false);
+
   useEffect(() => {
     const target = consumeFocus();
     if (!target) return;
 
     detailRef.current?.close();
+    // A listing opened from favorites or a link may be in another city: show that city.
+    const targetCity = cityAtPoint(target.lat, target.lng);
+    if (targetCity && targetCity !== city) {
+      skipCityFlyRef.current = true;
+      setCity(targetCity);
+    }
     setFocusedListingId(target.listingId);
     mapRef.current?.flyToCoverage({
       latitude: target.lat,
       longitude: target.lng,
       zoom: LISTING_MAP_FOCUS_ZOOM,
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs per focus request only
   }, [focusVersion, consumeFocus]);
+
+  // Switching city moves the map there (unless a listing in that city is being shown).
+  useEffect(() => {
+    if (!cityReady) return;
+    if (lastCityRef.current === null) {
+      lastCityRef.current = city;
+      return;
+    }
+    if (lastCityRef.current === city) return;
+    lastCityRef.current = city;
+    if (skipCityFlyRef.current) {
+      skipCityFlyRef.current = false;
+      return;
+    }
+    setFocusedListingId(null);
+    mapRef.current?.flyToCoverage(CITIES[city].center);
+  }, [city, cityReady]);
 
   useEffect(() => {
     const key = JSON.stringify(filters);
@@ -205,6 +235,11 @@ export default function MapScreen() {
     if (revealTarget) {
       setFilters(filtersToRevealListing(filters, revealTarget));
     }
+    const postedCity = cityAtPoint(lat, lng);
+    if (postedCity && postedCity !== city) {
+      skipCityFlyRef.current = true;
+      setCity(postedCity);
+    }
 
     setFocusedListingId(listingId);
     setPostSuccessFirst(params.postedFirst === '1');
@@ -233,6 +268,7 @@ export default function MapScreen() {
     return () => clearTimeout(timer);
   }, [
     allListings,
+    city,
     filters,
     params.postedCategory,
     params.postedDistrict,
@@ -242,6 +278,7 @@ export default function MapScreen() {
     params.postedLng,
     params.postedType,
     router,
+    setCity,
     setFilters,
   ]);
 
@@ -379,8 +416,8 @@ export default function MapScreen() {
     setDraftFilters(next);
     setDrawArea(null);
     setDrawMode(false);
-    mapRef.current?.flyToCoverage(MAP_COVERAGE_CENTER.region);
-  }, [filters, setFilters]);
+    mapRef.current?.flyToCoverage(CITIES[city].regionCenter);
+  }, [city, filters, setFilters]);
 
   const handleZoomIn = useCallback(() => {
     mapRef.current?.zoomBy(1);
@@ -393,11 +430,12 @@ export default function MapScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.mapLayer} pointerEvents={drawMode ? 'none' : 'auto'}>
+        {cityReady ? (
         <MapView
           ref={mapRef}
           listings={mapPoints}
           listingCategory={filters.category}
-          initialCenter={MAP_COVERAGE_CENTER.city}
+          initialCenter={CITIES[city].center}
           drawMode={drawMode}
           searchArea={filters.mapArea}
           onListingPress={openListingDetail}
@@ -405,7 +443,14 @@ export default function MapScreen() {
           focusedListing={focusedListing}
           districtDetail={districtDetail}
         />
+        ) : null}
       </View>
+
+      {!mapChromeHidden && !drawMode ? (
+        <View style={[styles.cityTop, { top: controlsTop + 4 }]} pointerEvents="box-none">
+          <CityButton city={city} onChange={setCity} />
+        </View>
+      ) : null}
 
       {!mapChromeHidden ? (
         <View style={[styles.topLeft, { top: controlsTop }]} pointerEvents={drawMode ? 'none' : 'box-none'}>
@@ -557,6 +602,7 @@ export default function MapScreen() {
           bottomOffset={carouselBottom}
           onResetFilters={handleResetSearchFilters}
           onResetArea={handleResetAreaSearch}
+          onPostListing={() => router.push('/(tabs)/post')}
         />
       ) : null}
 
@@ -603,6 +649,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
     gap: spacing.sm,
   },
+  cityTop: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 10 },
   topRight: {
     position: 'absolute',
     right: spacing.md,

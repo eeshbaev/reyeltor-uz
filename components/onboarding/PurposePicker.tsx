@@ -195,7 +195,8 @@ function typeLabel(t: (key: string) => string, option: Omit<TypeOption, 'label'>
   }
 }
 
-function Row({
+/** A large onboarding choice row (also used by the city step). */
+export function Row({
   icon,
   label,
   onPress,
@@ -222,6 +223,10 @@ function Row({
     </Pressable>
   );
 }
+
+export const onboardingStyles = StyleSheet.create({
+  title: { color: palette.primary, letterSpacing: -0.4, fontWeight: '600', marginBottom: spacing.xs },
+});
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },

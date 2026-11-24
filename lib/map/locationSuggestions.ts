@@ -1,3 +1,4 @@
+import { DEFAULT_CITY, isInCityRegion, type CityId } from '@/lib/cities';
 import { filterDistricts } from '@/lib/map/districtBoundaries';
 import { forwardGeocode } from '@/lib/map/forwardGeocode';
 import type { GeocodeSuggestionKind } from '@/lib/map/geocodeKind';
@@ -23,11 +24,12 @@ const EXACT_KINDS: LocationSuggestionKind[] = ['address', 'metro', 'mall', 'land
 export async function searchLocationSuggestions(
   query: string,
   language: string,
+  city: CityId = DEFAULT_CITY,
 ): Promise<LocationSuggestion[]> {
   const trimmed = query.trim();
   if (trimmed.length === 0) return [];
 
-  const districtMatches = filterDistricts(trimmed).slice(0, 2).map((name) => ({
+  const districtMatches = filterDistricts(trimmed, city).slice(0, 2).map((name) => ({
     id: `district-${name}`,
     kind: 'district' as const,
     label: name,
@@ -41,7 +43,8 @@ export async function searchLocationSuggestions(
     return districtMatches;
   }
 
-  const metroMatches = filterMetroStations(trimmed, language, 2).map((station) => ({
+  // Only Tashkent has a metro.
+  const metroMatches = (city === 'tashkent' ? filterMetroStations(trimmed, language, 2) : []).map((station) => ({
     id: station.id,
     kind: 'metro' as const,
     label: language.startsWith('uz') ? station.nameUz : station.name,
@@ -50,7 +53,7 @@ export async function searchLocationSuggestions(
     lng: station.lng,
   }));
 
-  const poiMatches = searchPoiSuggestions(trimmed, language, 2).map((poi) => ({
+  const poiMatches = searchPoiSuggestions(trimmed, language, 2, (lat, lng) => isInCityRegion(city, lat, lng)).map((poi) => ({
     id: poi.id,
     kind: poi.kind,
     label: poi.label,
@@ -59,7 +62,7 @@ export async function searchLocationSuggestions(
     lng: poi.lng,
   }));
 
-  const addresses = await forwardGeocode(trimmed, language);
+  const addresses = await forwardGeocode(trimmed, language, city);
   const addressMatches: LocationSuggestion[] = addresses.map((item) => ({
     id: item.id,
     kind: item.kind,

@@ -1,3 +1,4 @@
+import { cityOfListing } from '@/lib/cities';
 import { propertyTypeMatches } from '@/lib/constants/filterOptions';
 import { filterPriceToUzs } from '@/lib/exchange/cbuRate';
 import { normalizePropertyTypeKey } from '@/lib/i18n/filterLabels';
@@ -62,6 +63,7 @@ export function hasSearchFiltersActive(filters: ListingFilters): boolean {
 export function resetSearchFiltersPreservingArea(filters: ListingFilters): ListingFilters {
   return {
     ...DEFAULT_FILTERS,
+    city: filters.city,
     category: filters.category,
     mapArea: filters.mapArea,
     districts: filters.districts,
@@ -77,7 +79,8 @@ export function resetAreaSearch(filters: ListingFilters): ListingFilters {
   };
 }
 
-export type NoResultsReason = 'none' | 'area' | 'filters' | 'both' | 'empty';
+/** cityEmpty: nothing at all in the selected city yet. */
+export type NoResultsReason = 'none' | 'area' | 'filters' | 'both' | 'empty' | 'cityEmpty';
 
 export function getNoResultsReason(
   items: ListingWithPhotos[],
@@ -87,6 +90,7 @@ export function getNoResultsReason(
   // Compute full filter result once, reuse below
   const filteredResults = applyClientFilters(items, filters, usdRate);
   if (filteredResults.length > 0) return 'none';
+  if (!items.some((item) => cityOfListing(item) === filters.city)) return 'cityEmpty';
 
   // Reuse the full filter to check area filters only
   const areaOnly = resetSearchFiltersPreservingArea(filters);
@@ -172,6 +176,7 @@ export function applyClientFilters(
   // This avoids re-enriching on every filter application (massive CPU savings)
   return items
     .filter((item) => {
+      if (cityOfListing(item) !== filters.city) return false;
       if (getListingCategory(item) !== filters.category) return false;
       if (!matchesTransaction(item, filters)) return false;
 

@@ -215,10 +215,10 @@
       "start": "开始探索",
       "greeting": "欢迎，{{name}}。",
       "welcomeBackGreeting": "欢迎回来，{{name}}。",
-      "welcomeBackSubtitle": "准备好再次探索 Tashkent 了吗？",
+      "welcomeBackSubtitle": "准备好继续找房了吗？",
       "continueCta": "继续 →",
       "coinsLabel": "免费金币助您起步",
-      "exploreCta": "探索 Tashkent →",
+      "exploreCta": "打开地图 →",
       "earlyMember": "您是我们的首批会员之一。Reyeltor-uz 的全部功能均可免费使用。",
       "freeAccess": "Reyeltor-uz 的全部功能均可免费使用。"
     },
@@ -227,7 +227,7 @@
         "note": "高端体验，免费使用。"
       },
       "promise": {
-        "heading": "在塔什干找到属于你的家。",
+        "heading": "找到属于你的地方。",
         "subtitle": "住宅、办公室和商铺，真实价格。关注一个搜索，有新房源时我们会通知您。",
         "body": "租、买或发布住宅、办公室、商铺。先看位置和价格，再决定要不要打电话。",
         "cta": "开始",
@@ -309,8 +309,8 @@
       "gpsDisabledMessage": "请在设备设置中开启定位服务。",
       "gpsDeniedTitle": "需要位置权限",
       "gpsDeniedMessage": "请允许位置访问，以便在您所在位置放置标记。",
-      "gpsOutsideTitle": "Tashkent 以外",
-      "gpsOutsideMessage": "Reyeltor 房源必须位于 Tashkent 市区范围内。",
+      "gpsOutsideTitle": "不在服务城市范围内",
+      "gpsOutsideMessage": "房源必须位于塔什干、撒马尔罕、布哈拉、纳曼干、安集延或费尔干纳及其所属州。",
       "gpsErrorTitle": "无法获取位置",
       "gpsErrorMessage": "请重试或在地图上手动放置标记。",
       "openSettings": "打开设置",
@@ -453,7 +453,7 @@
     },
     "privacy": {
       "title": "隐私政策",
-      "intro": "Reyeltor-uz 帮助人们在 Tashkent 找房和发布房源。本政策说明我们收集哪些信息及如何使用。",
+      "intro": "Reyeltor-uz 帮助人们在乌兹别克斯坦各城市查找和发布房产。本政策说明我们收集哪些信息以及如何使用。",
       "collectTitle": "我们收集的信息",
       "collectIntro": "使用应用时，我们可能会收集并存储：",
       "collectPhone": "电话号码 — 用于创建账户并让买家联系您",
@@ -546,7 +546,7 @@
       "delete10Body": "您归档的房源将在 10 天后删除。请重新激活，否则将永久消失。",
       "checkinTitle": "可签到",
       "checkinBody": "今天是签到日，领取免费金币。",
-      "reengagementTitle": "Tashkent 新房源",
+      "reengagementTitle": "地图上有新房源",
       "reengagementBody": "看看地图上有什么新内容。",
       "permissionTitle": "启用通知",
       "permissionListings": "在房源过期前收到提醒。",
@@ -577,7 +577,7 @@
       "priceDropLine": "📉 降价 {{percent}}%",
       "savedByCount": "已保存{{count}}次",
       "savedShort": "已保存 {{count}} 条",
-      "referralIntro": "Reyeltor — Tashkent 地图找房\n\n我在用这个应用。注册后我们双方都能获得金币：",
+      "referralIntro": "Reyeltor — 乌兹别克斯坦房产地图\n\n我在用这个应用。注册后我们都能获得金币：",
       "referralCodeLine": "推荐码：{{code}}",
       "referralCodeLabel": "推荐代码",
       "referralCodePlaceholder": "输入代码",
@@ -1058,7 +1058,7 @@
     },
     "access": {
       "aboutTitle": "关于 Reyeltor-uz",
-      "tagline": "塔什干房产实时地图——住宅与商业物业，真实价格。",
+      "tagline": "塔什干、撒马尔罕、布哈拉和费尔干纳谷地的房产，实时地图，真实价格。",
       "version": "版本 {{version}}",
       "earlyMemberSince": "早期会员 · 自 {{date}}",
       "accessTitle": "高端体验，免费使用。",
@@ -1154,6 +1154,20 @@
       "removePhoto": "删除照片",
       "openListing": "打开房源",
       "showOnMap": "在地图上显示"
+    },
+    "cities": {
+      "tashkent": "塔什干",
+      "samarkand": "撒马尔罕",
+      "bukhara": "布哈拉",
+      "namangan": "纳曼干",
+      "andijan": "安集延",
+      "fergana": "费尔干纳",
+      "title": "选择城市",
+      "question": "您想在哪个城市找房？",
+      "label": "城市",
+      "change": "城市：{{city}}。点击更换",
+      "emptyCity": "{{city}}暂时还没有房源。免费发布第一条吧。",
+      "postFirst": "发布房源"
     }
   }
 }

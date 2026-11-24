@@ -9,6 +9,7 @@ import type { MapAreaPolygon } from '@/components/map/types';
 import { AddressSuggestionsField } from '@/components/post/AddressSuggestionsField';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
+import { cityAtPoint, DEFAULT_CITY } from '@/lib/cities';
 import { LISTING_MAP_FOCUS_ZOOM, TASHKENT_CENTER } from '@/lib/constants';
 import { usePin } from '@/lib/context/PinContext';
 import { radius } from '@/lib/design/radius';
@@ -46,10 +47,13 @@ export default function PinPickerScreen() {
     i18n.language,
     !addressOverride,
   );
+  // Search the city the pin is in (the pin starts in the listing's city).
+  const pinCity = cityAtPoint(pin.lat, pin.lng) ?? DEFAULT_CITY;
   const { suggestions, loading: searching } = useLocationSearch(
     searchQuery,
     i18n.language,
     searchQuery.trim().length > 0,
+    pinCity,
   );
 
   const displayAddress = addressOverride ?? geocoded?.label ?? null;
