@@ -2,6 +2,14 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import { supabase } from '@/lib/supabase';
 
 /**
+ * Off for the first App Store submission: accounts are the app's own (phone + password, Telegram
+ * only verifies the phone). Turn on if App Review asks for it under guideline 4.8, and also
+ * restore `"usesAppleSignIn": true` (ios) and the "expo-apple-authentication" plugin in app.json,
+ * enable Sign in with Apple on the App ID, and enable the Apple provider in Supabase.
+ */
+export const APPLE_SIGN_IN_ENABLED = false;
+
+/**
  * Native Sign in with Apple, exchanged for a Supabase session. Resolves quietly when the person
  * cancels; throws on any real failure. Apple only sends the name on the first sign-in, so it is
  * saved to the account then.

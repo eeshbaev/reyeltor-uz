@@ -3,7 +3,7 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
-import { signInWithApple } from '@/lib/auth/appleAuth';
+import { APPLE_SIGN_IN_ENABLED, signInWithApple } from '@/lib/auth/appleAuth';
 import { radius } from '@/lib/design/radius';
 import { useTheme } from '@/lib/theme';
 
@@ -15,7 +15,7 @@ export function AppleSignInButton() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (Platform.OS !== 'ios') return;
+    if (!APPLE_SIGN_IN_ENABLED || Platform.OS !== 'ios') return;
     void AppleAuthentication.isAvailableAsync().then(setAvailable).catch(() => setAvailable(false));
   }, []);
 
