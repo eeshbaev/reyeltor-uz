@@ -3,6 +3,7 @@ import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppleSignInButton } from '@/components/auth/AppleSignInButton';
 import { TelegramButton } from '@/components/auth/TelegramButton';
 import { TAB_BAR_CLEARANCE } from '@/components/navigation/FloatingTabBar';
 import { ScrollView } from '@/components/ui/GestureScrollView';
@@ -301,6 +302,9 @@ export default function ProfileLoginScreen() {
               <Text style={styles.buttonText}>{t('auth.login')}</Text>
             )}
           </Pressable>
+          <View style={styles.apple}>
+            <AppleSignInButton />
+          </View>
           <Text style={styles.footer}>
             {t('auth.noAccount')}{' '}
             <Link href="/(tabs)/profile/register" style={styles.link}>
@@ -359,6 +363,7 @@ const styles = StyleSheet.create({
   error: { color: colors.error, marginTop: spacing.sm, marginBottom: spacing.sm, fontSize: fontSize.sm },
   footer: { textAlign: 'center', marginTop: spacing.lg, color: colors.textSecondary },
   reportLink: { alignSelf: 'center', marginTop: spacing.lg, paddingVertical: spacing.xs },
+  apple: { marginTop: spacing.md },
   signingIn: { fontSize: fontSize.sm },
   link: { color: colors.accent, fontWeight: '600' },
 });

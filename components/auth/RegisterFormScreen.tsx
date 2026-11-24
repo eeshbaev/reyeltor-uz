@@ -4,6 +4,7 @@ import { Link, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Switch, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppleSignInButton } from '@/components/auth/AppleSignInButton';
 import { TelegramButton } from '@/components/auth/TelegramButton';
 import { TAB_BAR_CLEARANCE } from '@/components/navigation/FloatingTabBar';
 import { AppText } from '@/components/ui/AppText';
@@ -176,6 +177,7 @@ export function RegisterFormScreen({ loginHref = '/(tabs)/profile/login' }: Regi
               ) : (
                 <TelegramButton label={t('telegramAuth.continueWithTelegram')} onPress={() => void startTelegram()} />
               )}
+              <AppleSignInButton />
 
               {notice ? (
                 <View style={[styles.notice, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }]}>

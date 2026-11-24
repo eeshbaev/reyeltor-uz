@@ -18,6 +18,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "uz.reyeltor.app",
+      "usesAppleSignIn": true,
       "infoPlist": {
         "UISupportedInterfaceOrientations": [
           "UIInterfaceOrientationPortrait",
@@ -119,6 +120,7 @@
           "locationWhenInUsePermission": "Place your listing pin at your current location on the map."
         }
       ],
+      "expo-apple-authentication",
       "expo-asset",
       "expo-font",
       "expo-splash-screen",
