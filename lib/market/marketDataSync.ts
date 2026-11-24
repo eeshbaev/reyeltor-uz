@@ -131,6 +131,24 @@ function computeDistrictMarkets(
     if (salePick.usedListings) usedListingMetrics += 1;
   }
 
+  // Districts without a built-in estimate (the newer cities): shown only once real listings
+  // support both numbers. No guessed fallback for them.
+  const enough = (bucket: number[] | undefined) => (bucket?.length ?? 0) >= MIN_LISTINGS_PER_DISTRICT_METRIC;
+  for (const district of new Set([...rentBuckets.keys(), ...saleBuckets.keys()])) {
+    if (residential[district]) continue;
+    const rent = rentBuckets.get(district);
+    const sale = saleBuckets.get(district);
+    if (!enough(rent) || !enough(sale)) continue;
+    residential[district] = { rentPerSqmUsd: round1(median(rent ?? []) ?? 0), salePerSqmUsd: round1(median(sale ?? []) ?? 0) };
+  }
+  for (const district of new Set([...leaseBuckets.keys(), ...commercialSaleBuckets.keys()])) {
+    if (commercial[district]) continue;
+    const lease = leaseBuckets.get(district);
+    const sale = commercialSaleBuckets.get(district);
+    if (!enough(lease) || !enough(sale)) continue;
+    commercial[district] = { leasePerSqmUsd: round1(median(lease ?? []) ?? 0), salePerSqmUsd: round1(median(sale ?? []) ?? 0) };
+  }
+
   const districtSource: MarketDataSnapshot['districtSource'] =
     usedListingMetrics === 0 ? 'default' : usedListingMetrics === totalMetrics ? 'listings' : 'blended';
 
