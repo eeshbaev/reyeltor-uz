@@ -5,7 +5,7 @@ outbound service (manual SP-09). Last checked: 2026-11-18.
 
 **Does your app collect or share user data?** Yes.
 **Is all user data encrypted in transit?** Yes (HTTPS to Supabase, Telegram, Expo, map services).
-**Can users request deletion?** Yes — Profile → Delete all data (in-app), and by email.
+**Can users request deletion?** Yes — Profile → Settings → Privacy & data → Delete all my data (in-app), and by email.
 
 | Data type (Play category) | Collected | Shared with third parties | Optional? | Purpose |
 | --- | --- | --- | --- | --- |

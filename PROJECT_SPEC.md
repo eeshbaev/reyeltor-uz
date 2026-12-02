@@ -125,7 +125,7 @@ Status: ✅ pass · 🔧 fixed today · ⏳ open · 📱 needs a device test · 
 | O-01 no account wall | ✅ | Browse without account |
 | O-02 ≤ 3 onboarding screens | 🔧 | 2 screens |
 | O-05 just-in-time permissions | ✅ | Pre-prompt then system dialog |
-| O-08 privacy screen | ✅ | Profile → Privacy |
+| O-08 privacy screen | ✅ | Profile → Settings → Privacy & data → Privacy policy |
 | O-10 export + delete-all | 🔧 | Export my data added; delete-all existed |
 | LG-01 no artificial splash delay | 🔧 | Minimum cut from 1.5 s to 0.4 s (anti-flash); the splash ends when startup work is done |
 | LG-02 no logo on warm start | ✅ | Splash only on cold start |

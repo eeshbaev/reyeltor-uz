@@ -199,9 +199,7 @@
       "emailNotConfirmed": "E-posta onaylanmadı",
       "serverUnreachable": "Sunucu Erişilemez",
       "signingIn": "Giriş Yapılıyor...",
-      "reportIssue": "Sorun Bildir",
-      "reportIssueSubject": "Reyeltor-uz Sorun Bildirimi",
-      "reportIssueBody": "Aşağıdaki sorunu bildirmek istiyorum..."
+      "reportIssue": "Sorun Bildir"
     },
     "post": {
       "guestTitle": "İlan ver",
@@ -468,7 +466,8 @@
       "lastUpdated": "Son güncelleme: Kasım 2026",
       "collectTelegram": "Telegram bilgileri — kayıt sırasında botumuz @Reyeltor_uz_bot paylaştığınız telefon numarasını ve adı, ayrıca Telegram kimliğinizi ve kullanıcı adınızı alır; numaranızı doğrulamak ve şifrenizi kurtarmak için",
       "collectAlerts": "Haritadaki son aramanız ve kaydettiğiniz ilanların fiyatı — uyan yeni ilanlar ve %3 veya daha fazla fiyat düşüşleri hakkında bildirim için (kapatılabilir)",
-      "collectServices": "Harita ve adres hizmetleri — MapTiler, CARTO ve OpenStreetMap haritayı çizmek için baktığınız alanı, aradığınız adresleri ve IP adresinizi alır (adınızı veya telefonunuzu değil)"
+      "collectServices": "Harita ve adres hizmetleri — MapTiler, CARTO ve OpenStreetMap haritayı çizmek için baktığınız alanı, aradığınız adresleri ve IP adresinizi alır (adınızı veya telefonunuzu değil)",
+      "collectLocal": "Yalnızca telefonunuzda saklanır — dil, görünüm, kayıtlı filtreler, ilan taslakları, önbellekteki ilanlar ve fotoğraflar ile hesapsız kaydedilen favoriler. İstediğiniz zaman Ayarlar → Yerel verileri temizle ile silebilirsiniz"
     },
     "coins": {
       "balance": "Madeni Para Bakiyesi",
@@ -1075,9 +1074,7 @@
       "feedbackTitle": "Reyeltor-uz’u birlikte şekillendirelim",
       "feedbackBody": "Sırada ne yapmamızı veya neyin daha iyi çalışması gerektiğini bize yazın.",
       "feedbackCta": "Geri bildirim gönder",
-      "feedbackSubject": "Reyeltor-uz geri bildirimi",
-      "feedbackEmailBody": "Görmek veya geliştirilmesini istediğim:\n\n\n—\nUygulama sürümü {{version}}",
-      "rateCta": "Google Play'de değerlendir"
+      "rateCta": "Uygulamayı değerlendir"
     },
     "actionErrors": {
       "offlineNext": "Çevrimdışı görünüyorsunuz — bağlandığınızda tekrar deneyin.",
@@ -1170,6 +1167,97 @@
       "change": "Şehir: {{city}}. Değiştirmek için dokunun",
       "emptyCity": "{{city}} şehrinde henüz ilan yok. İlk ilanı ücretsiz siz verin.",
       "postFirst": "İlan ver"
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "preferences": "Tercihler",
+      "appearance": "Görünüm",
+      "appearance_system": "Sistem",
+      "appearance_light": "Açık",
+      "appearance_dark": "Koyu",
+      "haptics": "Titreşim geri bildirimi",
+      "permissions": "İzinler",
+      "permNotifications": "Bildirimler",
+      "permLocation": "Konum",
+      "permissionsHint": "Bir izni telefon ayarlarında değiştirmek için üzerine dokunun. Konum yalnızca bir iğne yerleştirdiğinizde veya \"konumum\" düğmesine dokunduğunuzda kullanılır.",
+      "allowed": "İzin verildi",
+      "notAllowed": "İzin verilmedi",
+      "openSettingsFailed": "Telefon ayarları açılamadı.",
+      "help": "Yardım ve destek",
+      "privacyData": "Gizlilik ve veriler",
+      "clearLocal": "Yerel verileri temizle",
+      "clearLocalTitle": "Yerel veriler temizlensin mi?",
+      "clearLocalBody": "Bu telefonda saklanan veriler silinir: kayıtlı filtreler, ilan taslakları, önbellekteki ilanlar ve fotoğraflar, ipuçları ve hesapsız kaydedilen favoriler. Hesabınız, ilanlarınız ve sunucudaki verileriniz etkilenmez; oturumunuz açık kalır.",
+      "clearLocalConfirm": "Temizle",
+      "clearLocalDone": "Yerel veriler temizlendi",
+      "clearLocalDoneBody": "Bazı ekranlar uygulamayı bir sonraki açışınızda yenilenir.",
+      "clearLocalFailed": "Yerel veriler temizlenemedi. Lütfen tekrar deneyin.",
+      "deleting": "Siliniyor…",
+      "about": "Hakkında",
+      "rate": "Uygulamayı değerlendir",
+      "share": "Uygulamayı paylaş",
+      "shareMessage": "Reyeltor-uz — Özbekistan’da kiralık ve satılık gayrimenkul, canlı haritada.",
+      "shareFailed": "Paylaşım açılamadı.",
+      "saveFailed": "Bu ayar kaydedilemedi."
+    },
+    "support": {
+      "problemTitle": "Sorun bildir",
+      "problemSubject": "{{app}} sorun bildirimi",
+      "problemIntro": "Neyin ters gittiğini anlatın: ne yaptınız, ne bekliyordunuz ve ne oldu.",
+      "problemPlaceholder": "Sorunu açıklayın…",
+      "suggestionTitle": "İyileştirme öner",
+      "suggestionSubject": "{{app}} öneri",
+      "suggestionIntro": "Uygulamayı neyin daha iyi yapacağını veya hangi özelliği özlediğinizi yazın.",
+      "suggestionPlaceholder": "Fikriniz…",
+      "contactTitle": "Destekle iletişim",
+      "contactSubject": "{{app}} destek",
+      "contactIntro": "Bize her konuda yazabilirsiniz. Her mesajı okuyoruz.",
+      "contactPlaceholder": "Mesajınız…",
+      "minLength": "En az 10 karakter.",
+      "includedTitle": "Otomatik eklenenler",
+      "privacyNote": "Hesap bilgileri, ilanlar, parolalar ve giriş verileri eklenmez.",
+      "noMailApp": "E-posta uygulaması açılamadı. Mesajı kopyalayıp herhangi bir e-posta uygulamasından {{email}} adresine gönderin.",
+      "openEmail": "E-posta uygulamasını aç",
+      "copy": "Mesajı kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Kopyalanamadı",
+      "notSentYet": "E-posta uygulamanız hazır mesajla açılır. Orada gönder’e basana kadar hiçbir şey gönderilmez.",
+      "screenshotHint": "Ekran görüntüsü eklemek için e-posta uygulamanızda ekleyin.",
+      "faqTitle": "Sık sorulan sorular",
+      "faq": {
+        "free": {
+          "q": "Reyeltor-uz ücretsiz mi?",
+          "a": "Evet. Harita, tüm ilanlar, ilan verme, favoriler, bildirimler ve gayrimenkul araçları ücretsizdir. Uygulamada abonelik ve ödeme yoktur."
+        },
+        "demo": {
+          "q": "DEMO ilanlar nedir?",
+          "a": "DEMO işaretli ilanlar, gerçek ilanlar çoğalana kadar haritayı dolduran örneklerdir. Müsait değildir ve iletişim kurulamaz."
+        },
+        "cities": {
+          "q": "Hangi şehirler var?",
+          "a": "Taşkent, Semerkant, Buhara, Namangan, Andican ve Fergana. Şehri haritanın üstündeki şehir düğmesiyle değiştirin."
+        },
+        "alerts": {
+          "q": "Yeni ilan bildirimlerini nasıl alırım?",
+          "a": "Haritada filtrelerinizi ayarlayıp zile dokunun. Uygun bir ilan yayınlandığında haber veririz: günde en fazla 5 bildirim, kalanı akşam özetinde."
+        },
+        "contact": {
+          "q": "Satıcıyla nasıl iletişime geçerim?",
+          "a": "Bir ilanı açıp iletişim düğmelerini kullanın. Satıcılar telefon numaralarının gösterilip gösterilmeyeceğine kendileri karar verir."
+        },
+        "delete": {
+          "q": "Verilerimi nasıl silerim?",
+          "a": "Ayarlar → Gizlilik ve veriler → Tüm verilerimi sil. Önce “Verilerimi dışa aktar” ile bir kopya alabilirsiniz."
+        }
+      }
+    },
+    "about": {
+      "licensesTitle": "Açık kaynak lisansları",
+      "licensesIntro": "Reyeltor-uz aşağıdaki açık kaynak yazılımlarla geliştirildi. Onları yapan herkese teşekkürler.",
+      "mapDataTitle": "Harita verileri",
+      "mapDataBody": "Harita karoları ve yer verileri yukarıda adı geçen hizmetlerden ve OpenStreetMap katkıcılarından gelir (Open Database License).",
+      "developerTitle": "Geliştirici",
+      "developerBody": "Reyeltor-uz, {{name}} tarafından geliştirilmiş ve yayınlanmıştır."
     }
   }
 }

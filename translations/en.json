@@ -199,9 +199,7 @@
       "emailNotConfirmed": "Confirm your email first, then try signing in again.",
       "serverUnreachable": "Cannot reach the Reyeltor server. Check your internet connection and Supabase settings.",
       "signingIn": "Signing you in…",
-      "reportIssue": "Report an issue",
-      "reportIssueSubject": "Reyeltor-uz issue report",
-      "reportIssueBody": "Describe the issue:\n\n"
+      "reportIssue": "Report an issue"
     },
     "post": {
       "guestTitle": "Post a listing",
@@ -468,7 +466,8 @@
       "lastUpdated": "Last updated: November 2026",
       "collectTelegram": "Telegram details — when you register, our bot @Reyeltor_uz_bot receives the phone number and name you share, plus your Telegram ID and username, to confirm your number and recover your password",
       "collectAlerts": "Your last map search and the price of listings you save — to alert you about new matching listings and price drops of 3% or more (you can switch these off)",
-      "collectServices": "Map and address services — MapTiler, CARTO and OpenStreetMap receive the map area you view, addresses you search and your IP address (not your name or phone) to draw the map"
+      "collectServices": "Map and address services — MapTiler, CARTO and OpenStreetMap receive the map area you view, addresses you search and your IP address (not your name or phone) to draw the map",
+      "collectLocal": "Stored only on your phone — language, appearance, saved filters, post drafts, cached listings and photos, and favorites saved without an account. Remove them any time in Settings → Clear local data"
     },
     "coins": {
       "balance": "Coin balance",
@@ -1075,9 +1074,7 @@
       "feedbackTitle": "Help shape Reyeltor-uz",
       "feedbackBody": "Tell us what to build next or what should work better.",
       "feedbackCta": "Send feedback",
-      "feedbackSubject": "Reyeltor-uz feedback",
-      "feedbackEmailBody": "What I'd like to see or improve:\n\n\n—\nApp version {{version}}",
-      "rateCta": "Rate on Google Play"
+      "rateCta": "Rate this app"
     },
     "actionErrors": {
       "offlineNext": "You seem to be offline — try again when you're connected.",
@@ -1170,6 +1167,97 @@
       "change": "City: {{city}}. Tap to change",
       "emptyCity": "No listings in {{city}} yet. Be the first to post — it’s free.",
       "postFirst": "Post a listing"
+    },
+    "settings": {
+      "title": "Settings",
+      "preferences": "Preferences",
+      "appearance": "Appearance",
+      "appearance_system": "System",
+      "appearance_light": "Light",
+      "appearance_dark": "Dark",
+      "haptics": "Vibration feedback",
+      "permissions": "Permissions",
+      "permNotifications": "Notifications",
+      "permLocation": "Location",
+      "permissionsHint": "Tap a permission to change it in your phone settings. Location is only used when you place a pin or tap \"my location\".",
+      "allowed": "Allowed",
+      "notAllowed": "Not allowed",
+      "openSettingsFailed": "Couldn't open the phone settings.",
+      "help": "Help & support",
+      "privacyData": "Privacy & data",
+      "clearLocal": "Clear local data",
+      "clearLocalTitle": "Clear local data?",
+      "clearLocalBody": "Removes data stored on this phone: saved filters, post drafts, cached listings and photos, hints, and favorites saved without an account. Your account, listings and server data are not affected, and you stay signed in.",
+      "clearLocalConfirm": "Clear",
+      "clearLocalDone": "Local data cleared",
+      "clearLocalDoneBody": "Some screens refresh the next time you open the app.",
+      "clearLocalFailed": "Couldn't clear the local data. Please try again.",
+      "deleting": "Deleting…",
+      "about": "About",
+      "rate": "Rate this app",
+      "share": "Share this app",
+      "shareMessage": "Reyeltor-uz — property for rent and sale on a live map in Uzbekistan.",
+      "shareFailed": "Couldn't open sharing.",
+      "saveFailed": "Couldn't save this setting."
+    },
+    "support": {
+      "problemTitle": "Report a problem",
+      "problemSubject": "{{app}} problem report",
+      "problemIntro": "Tell us what went wrong: what you did, what you expected and what happened instead.",
+      "problemPlaceholder": "Describe the problem…",
+      "suggestionTitle": "Suggest an improvement",
+      "suggestionSubject": "{{app}} suggestion",
+      "suggestionIntro": "Tell us what would make the app better or what feature you miss.",
+      "suggestionPlaceholder": "Your idea…",
+      "contactTitle": "Contact support",
+      "contactSubject": "{{app}} support",
+      "contactIntro": "Write to us about anything. We read every message.",
+      "contactPlaceholder": "Your message…",
+      "minLength": "At least 10 characters.",
+      "includedTitle": "Added automatically",
+      "privacyNote": "No account details, listings, passwords or sign-in data are included.",
+      "noMailApp": "No email app could be opened. Copy the message and send it to {{email}} from any email app.",
+      "openEmail": "Open email app",
+      "copy": "Copy message",
+      "copied": "Copied",
+      "copyFailed": "Couldn't copy",
+      "notSentYet": "Your email app opens with the message ready. Nothing is sent until you press send there.",
+      "screenshotHint": "To add a screenshot, attach it in your email app.",
+      "faqTitle": "Frequently asked questions",
+      "faq": {
+        "free": {
+          "q": "Is Reyeltor-uz free?",
+          "a": "Yes. The map, every listing, posting, favorites, alerts and property tools are free. There are no subscriptions and no payments in the app."
+        },
+        "demo": {
+          "q": "What are DEMO listings?",
+          "a": "Listings marked DEMO are illustrative examples that fill the map while real listings grow. They are not available and cannot be contacted."
+        },
+        "cities": {
+          "q": "Which cities are covered?",
+          "a": "Tashkent, Samarkand, Bukhara, Namangan, Andijan and Fergana. Change the city with the city button at the top of the map."
+        },
+        "alerts": {
+          "q": "How do I get alerts for new listings?",
+          "a": "Set your filters on the map and tap the bell. We notify you when a matching listing is published: up to 5 alerts a day, the rest in an evening summary."
+        },
+        "contact": {
+          "q": "How do I contact a seller?",
+          "a": "Open a listing and use its contact buttons. Sellers choose whether their phone number is shown."
+        },
+        "delete": {
+          "q": "How do I delete my data?",
+          "a": "Settings → Privacy & data → Delete all my data. You can also export a copy first with \"Export my data\"."
+        }
+      }
+    },
+    "about": {
+      "licensesTitle": "Open-source licences",
+      "licensesIntro": "Reyeltor-uz is built with the open-source software below. Thank you to everyone who makes it.",
+      "mapDataTitle": "Map data",
+      "mapDataBody": "Map tiles and place data come from the services named above and OpenStreetMap contributors (Open Database Licence).",
+      "developerTitle": "Developer",
+      "developerBody": "Reyeltor-uz is developed and published by {{name}}."
     }
   }
 }

@@ -26,7 +26,7 @@ Purposes: App functionality, Analytics (seller statistics), Fraud prevention. Tr
 ## App Review notes (paste)
 > Accounts are created and used with the user's own phone number and password. Telegram is used only as a free channel to verify phone ownership (instead of SMS). It is not a login provider, and no third-party account data is used to sign in, so guideline 4.8 does not apply.
 > Reviewer account — email: <REVIEWER_EMAIL>  password: <REVIEWER_PASSWORD> (sign in on Profile → Log in; the identifier field takes an email or a phone number).
-> Account deletion: Profile → Delete all data.
+> Account deletion: Profile → Settings → Privacy & data → Delete all my data.
 > Listings marked DEMO are sample content shown while the marketplace grows.
 
 If review asks for Sign in with Apple anyway: set `APPLE_SIGN_IN_ENABLED = true` in lib/auth/appleAuth.ts and follow the comment there.

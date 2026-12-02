@@ -1,6 +1,7 @@
 import { initI18n } from '@/lib/i18n';
 import { logger } from '@/lib/logging/logger';
 import { configureNotificationHandler, setupAndroidChannels } from '@/lib/notifications';
+import { initPreferences } from '@/lib/preferences';
 import { StorageCache } from '@/lib/storage/storageCache';
 
 const STEP_TIMEOUT_MS = 5_000;
@@ -30,6 +31,7 @@ export async function runAppStartup(): Promise<AppStartupResult> {
 
   const steps: Array<[string, () => Promise<void>]> = [
     ['i18n', initI18n],
+    ['preferences', initPreferences],
     ['storage-cache', () => StorageCache.init()],
     ['notifications', async () => {
       configureNotificationHandler();

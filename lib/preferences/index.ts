@@ -1,0 +1,42 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Appearance } from 'react-native';
+import { setHapticsEnabled } from '@/lib/haptics';
+
+export type AppearanceMode = 'system' | 'light' | 'dark';
+
+export const APPEARANCE_KEY = '@reyeltor/appearance';
+export const HAPTICS_KEY = '@reyeltor/haptics';
+
+function isAppearance(value: string | null): value is AppearanceMode {
+  return value === 'system' || value === 'light' || value === 'dark';
+}
+
+/** Applies the choice to the whole app (every screen follows the system colour scheme hook). */
+export function applyAppearance(mode: AppearanceMode): void {
+  Appearance.setColorScheme(mode === 'system' ? 'unspecified' : mode);
+}
+
+export async function readAppearance(): Promise<AppearanceMode> {
+  const stored = await AsyncStorage.getItem(APPEARANCE_KEY).catch(() => null);
+  return isAppearance(stored) ? stored : 'system';
+}
+
+export async function saveAppearance(mode: AppearanceMode): Promise<void> {
+  applyAppearance(mode);
+  await AsyncStorage.setItem(APPEARANCE_KEY, mode);
+}
+
+export async function readHaptics(): Promise<boolean> {
+  return (await AsyncStorage.getItem(HAPTICS_KEY).catch(() => null)) !== 'off';
+}
+
+export async function saveHaptics(enabled: boolean): Promise<void> {
+  setHapticsEnabled(enabled);
+  await AsyncStorage.setItem(HAPTICS_KEY, enabled ? 'on' : 'off');
+}
+
+/** Startup: restore the saved appearance and haptics choice. */
+export async function initPreferences(): Promise<void> {
+  applyAppearance(await readAppearance());
+  setHapticsEnabled(await readHaptics());
+}

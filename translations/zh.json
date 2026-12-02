@@ -199,9 +199,7 @@
       "emailNotConfirmed": "电子邮件未确认",
       "serverUnreachable": "服务器无法访问",
       "signingIn": "正在登录...",
-      "reportIssue": "报告问题",
-      "reportIssueSubject": "Reyeltor-uz 问题报告",
-      "reportIssueBody": "我想报告以下问题..."
+      "reportIssue": "报告问题"
     },
     "post": {
       "guestTitle": "发布房源",
@@ -468,7 +466,8 @@
       "lastUpdated": "更新于：2026 年 11 月",
       "collectTelegram": "Telegram 信息——注册时，我们的机器人 @Reyeltor_uz_bot 会收到您分享的手机号和姓名，以及您的 Telegram ID 和用户名，用于确认手机号和找回密码",
       "collectAlerts": "您最近的地图搜索和收藏房源的价格——用于通知符合条件的新房源及降价 3% 以上（可关闭）",
-      "collectServices": "地图与地址服务——MapTiler、CARTO 和 OpenStreetMap 会收到您查看的地图区域、搜索的地址和 IP 地址（不包括姓名或电话），用于绘制地图"
+      "collectServices": "地图与地址服务——MapTiler、CARTO 和 OpenStreetMap 会收到您查看的地图区域、搜索的地址和 IP 地址（不包括姓名或电话），用于绘制地图",
+      "collectLocal": "仅保存在您的手机上——语言、外观、已保存的筛选条件、发布草稿、缓存的房源和照片，以及未登录时保存的收藏。可随时在 设置 → 清除本地数据 中删除"
     },
     "coins": {
       "balance": "硬币余额",
@@ -1074,9 +1073,7 @@
       "feedbackTitle": "一起打造 Reyeltor-uz",
       "feedbackBody": "告诉我们接下来该做什么，或哪些地方需要改进。",
       "feedbackCta": "发送反馈",
-      "feedbackSubject": "Reyeltor-uz 反馈",
-      "feedbackEmailBody": "我希望看到或改进的内容：\n\n\n—\n应用版本 {{version}}",
-      "rateCta": "在 Google Play 评分"
+      "rateCta": "为应用评分"
     },
     "actionErrors": {
       "offlineNext": "您似乎处于离线状态——联网后请重试。",
@@ -1168,6 +1165,97 @@
       "change": "城市：{{city}}。点击更换",
       "emptyCity": "{{city}}暂时还没有房源。免费发布第一条吧。",
       "postFirst": "发布房源"
+    },
+    "settings": {
+      "title": "设置",
+      "preferences": "偏好",
+      "appearance": "外观",
+      "appearance_system": "跟随系统",
+      "appearance_light": "浅色",
+      "appearance_dark": "深色",
+      "haptics": "振动反馈",
+      "permissions": "权限",
+      "permNotifications": "通知",
+      "permLocation": "位置",
+      "permissionsHint": "点按某项权限即可在手机设置中更改。位置仅在您放置标记或点按“我的位置”时使用。",
+      "allowed": "已允许",
+      "notAllowed": "未允许",
+      "openSettingsFailed": "无法打开手机设置。",
+      "help": "帮助与支持",
+      "privacyData": "隐私与数据",
+      "clearLocal": "清除本地数据",
+      "clearLocalTitle": "清除本地数据？",
+      "clearLocalBody": "将删除保存在这部手机上的数据：已保存的筛选条件、发布草稿、缓存的房源和照片、提示，以及未登录时保存的收藏。您的账号、房源和服务器上的数据不受影响，您也不会退出登录。",
+      "clearLocalConfirm": "清除",
+      "clearLocalDone": "本地数据已清除",
+      "clearLocalDoneBody": "部分页面会在下次打开应用时刷新。",
+      "clearLocalFailed": "无法清除本地数据，请重试。",
+      "deleting": "正在删除…",
+      "about": "关于",
+      "rate": "为应用评分",
+      "share": "分享应用",
+      "shareMessage": "Reyeltor-uz — 乌兹别克斯坦租售房源，实时地图。",
+      "shareFailed": "无法打开分享。",
+      "saveFailed": "无法保存此设置。"
+    },
+    "support": {
+      "problemTitle": "报告问题",
+      "problemSubject": "{{app}} 问题报告",
+      "problemIntro": "请说明出了什么问题：您做了什么、期望发生什么、实际发生了什么。",
+      "problemPlaceholder": "描述问题…",
+      "suggestionTitle": "提出改进建议",
+      "suggestionSubject": "{{app}} 建议",
+      "suggestionIntro": "告诉我们怎样能让应用更好，或您希望增加什么功能。",
+      "suggestionPlaceholder": "您的想法…",
+      "contactTitle": "联系支持",
+      "contactSubject": "{{app}} 支持",
+      "contactIntro": "有任何问题都可以写信给我们，我们会阅读每一封邮件。",
+      "contactPlaceholder": "您的留言…",
+      "minLength": "至少 10 个字符。",
+      "includedTitle": "自动附带",
+      "privacyNote": "不会附带账号信息、房源、密码或登录数据。",
+      "noMailApp": "无法打开邮件应用。请复制内容，并用任意邮件应用发送到 {{email}}。",
+      "openEmail": "打开邮件应用",
+      "copy": "复制内容",
+      "copied": "已复制",
+      "copyFailed": "复制失败",
+      "notSentYet": "邮件应用会带着写好的内容打开。在那里点击发送之前，不会发送任何内容。",
+      "screenshotHint": "如需添加截图，请在邮件应用中添加附件。",
+      "faqTitle": "常见问题",
+      "faq": {
+        "free": {
+          "q": "Reyeltor-uz 免费吗？",
+          "a": "是的。地图、所有房源、发布、收藏、提醒和房产工具均免费。应用内没有订阅，也没有付款。"
+        },
+        "demo": {
+          "q": "什么是 DEMO 房源？",
+          "a": "标有 DEMO 的房源是示例，在真实房源增长期间用来填充地图。它们不可租售，也无法联系。"
+        },
+        "cities": {
+          "q": "支持哪些城市？",
+          "a": "塔什干、撒马尔罕、布哈拉、纳曼干、安集延和费尔干纳。可通过地图顶部的城市按钮切换城市。"
+        },
+        "alerts": {
+          "q": "如何收到新房源提醒？",
+          "a": "在地图上设置筛选条件并点按铃铛。有匹配的房源发布时我们会通知您：每天最多 5 条，其余合并为晚间汇总。"
+        },
+        "contact": {
+          "q": "如何联系卖家？",
+          "a": "打开房源并使用其中的联系按钮。卖家自行决定是否显示电话号码。"
+        },
+        "delete": {
+          "q": "如何删除我的数据？",
+          "a": "设置 → 隐私与数据 → 删除我的全部数据。您也可以先通过“导出我的数据”保存一份副本。"
+        }
+      }
+    },
+    "about": {
+      "licensesTitle": "开源许可",
+      "licensesIntro": "Reyeltor-uz 使用下列开源软件构建，感谢所有贡献者。",
+      "mapDataTitle": "地图数据",
+      "mapDataBody": "地图图块和地点数据来自上方所列服务以及 OpenStreetMap 贡献者（Open Database License）。",
+      "developerTitle": "开发者",
+      "developerBody": "Reyeltor-uz 由 {{name}} 开发并发布。"
     }
   }
 }

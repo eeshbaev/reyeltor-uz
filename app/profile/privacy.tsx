@@ -57,6 +57,7 @@ export default function PrivacyPolicyScreen() {
           <Bullet text={t('privacy.collectPhotos')} />
           <Bullet text={t('privacy.collectAlerts')} />
           <Bullet text={t('privacy.collectServices')} />
+          <Bullet text={t('privacy.collectLocal')} />
         </Section>
 
         <Section title={t('privacy.noSellTitle')}>

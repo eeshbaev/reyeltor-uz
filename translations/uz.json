@@ -199,9 +199,7 @@
       "emailNotConfirmed": "Avval emailingizni tasdiqlang, keyin qayta kiring.",
       "serverUnreachable": "Reyeltor serveriga ulanib boʻlmadi. Internet va Supabase sozlamalarini tekshiring.",
       "signingIn": "Tizimga kirilmoqda…",
-      "reportIssue": "Muammo haqida xabar berish",
-      "reportIssueSubject": "Reyeltor-uz muammosi",
-      "reportIssueBody": "Muammoni tasvirlang:\n\n"
+      "reportIssue": "Muammo haqida xabar berish"
     },
     "post": {
       "guestTitle": "Eʼlon joylash",
@@ -468,7 +466,8 @@
       "lastUpdated": "Yangilangan: 2026-yil noyabr",
       "collectTelegram": "Telegram maʼlumotlari — roʻyxatdan oʻtishda @Reyeltor_uz_bot botimiz siz ulashgan telefon raqami va ismni, shuningdek Telegram ID va foydalanuvchi nomingizni oladi — raqamni tasdiqlash va parolni tiklash uchun",
       "collectAlerts": "Xaritadagi oxirgi qidiruvingiz va saqlagan eʼlonlaringiz narxi — mos yangi eʼlonlar va 3% va undan ortiq arzonlashuv haqida xabar berish uchun (oʻchirish mumkin)",
-      "collectServices": "Xarita va manzil xizmatlari — MapTiler, CARTO va OpenStreetMap xaritani chizish uchun siz koʻrgan hudud, qidirgan manzillaringiz va IP manzilingizni oladi (ismingiz yoki telefoningizni emas)"
+      "collectServices": "Xarita va manzil xizmatlari — MapTiler, CARTO va OpenStreetMap xaritani chizish uchun siz koʻrgan hudud, qidirgan manzillaringiz va IP manzilingizni oladi (ismingiz yoki telefoningizni emas)",
+      "collectLocal": "Faqat telefoningizda saqlanadi — til, koʻrinish, saqlangan filtrlar, eʼlon qoralamalari, keshdagi eʼlonlar va rasmlar hamda akkauntsiz saqlangan sevimlilar. Ularni istalgan vaqt Sozlamalar → Mahalliy maʼlumotlarni tozalash orqali oʻchirishingiz mumkin"
     },
     "coins": {
       "balance": "Tanga balansi",
@@ -1075,9 +1074,7 @@
       "feedbackTitle": "Reyeltor-uzʼni birga shakllantiring",
       "feedbackBody": "Keyin nima qilishimizni yoki nimani yaxshilash kerakligini yozing.",
       "feedbackCta": "Fikr yuborish",
-      "feedbackSubject": "Reyeltor-uz boʻyicha fikr",
-      "feedbackEmailBody": "Nimani koʻrishni yoki yaxshilashni istayman:\n\n\n—\nIlova versiyasi {{version}}",
-      "rateCta": "Google Playʼda baholash"
+      "rateCta": "Ilovani baholash"
     },
     "actionErrors": {
       "offlineNext": "Internet yoʻqqa oʻxshaydi — ulanganingizdan keyin qayta urinib koʻring.",
@@ -1170,6 +1167,97 @@
       "change": "Shahar: {{city}}. Oʻzgartirish uchun bosing",
       "emptyCity": "{{city}}da hozircha eʼlonlar yoʻq. Birinchi boʻlib eʼlon bering — bepul.",
       "postFirst": "Eʼlon berish"
+    },
+    "settings": {
+      "title": "Sozlamalar",
+      "preferences": "Moslamalar",
+      "appearance": "Koʻrinish",
+      "appearance_system": "Tizim",
+      "appearance_light": "Yorugʻ",
+      "appearance_dark": "Qorongʻi",
+      "haptics": "Tebranish bilan javob",
+      "permissions": "Ruxsatlar",
+      "permNotifications": "Bildirishnomalar",
+      "permLocation": "Joylashuv",
+      "permissionsHint": "Ruxsatni telefon sozlamalarida oʻzgartirish uchun ustiga bosing. Joylashuv faqat belgi qoʻyganingizda yoki “mening joylashuvim” tugmasi bosilganda ishlatiladi.",
+      "allowed": "Ruxsat berilgan",
+      "notAllowed": "Ruxsat berilmagan",
+      "openSettingsFailed": "Telefon sozlamalarini ochib boʻlmadi.",
+      "help": "Yordam va qoʻllab-quvvatlash",
+      "privacyData": "Maxfiylik va maʼlumotlar",
+      "clearLocal": "Mahalliy maʼlumotlarni tozalash",
+      "clearLocalTitle": "Mahalliy maʼlumotlar tozalansinmi?",
+      "clearLocalBody": "Bu telefonda saqlangan maʼlumotlar oʻchiriladi: saqlangan filtrlar, eʼlon qoralamalari, keshdagi eʼlonlar va rasmlar, maslahatlar hamda akkauntsiz saqlangan sevimlilar. Akkauntingiz, eʼlonlaringiz va serverdagi maʼlumotlar oʻzgarmaydi, tizimdan chiqmaysiz.",
+      "clearLocalConfirm": "Tozalash",
+      "clearLocalDone": "Mahalliy maʼlumotlar tozalandi",
+      "clearLocalDoneBody": "Baʼzi ekranlar ilovani keyingi ochishda yangilanadi.",
+      "clearLocalFailed": "Mahalliy maʼlumotlarni tozalab boʻlmadi. Qayta urinib koʻring.",
+      "deleting": "Oʻchirilmoqda…",
+      "about": "Ilova haqida",
+      "rate": "Ilovani baholash",
+      "share": "Ilovani ulashish",
+      "shareMessage": "Reyeltor-uz — Oʻzbekistonda ijara va sotuvdagi koʻchmas mulk jonli xaritada.",
+      "shareFailed": "Ulashishni ochib boʻlmadi.",
+      "saveFailed": "Sozlamani saqlab boʻlmadi."
+    },
+    "support": {
+      "problemTitle": "Muammo haqida xabar berish",
+      "problemSubject": "{{app}}: muammo haqida xabar",
+      "problemIntro": "Nima xato ketganini yozing: nima qildingiz, nima kutdingiz va nima boʻldi.",
+      "problemPlaceholder": "Muammoni tasvirlang…",
+      "suggestionTitle": "Taklif yuborish",
+      "suggestionSubject": "{{app}}: taklif",
+      "suggestionIntro": "Ilovani nima yaxshilashi yoki qanday imkoniyat yetishmayotganini yozing.",
+      "suggestionPlaceholder": "Gʻoyangiz…",
+      "contactTitle": "Qoʻllab-quvvatlash bilan bogʻlanish",
+      "contactSubject": "{{app}}: yordam",
+      "contactIntro": "Istalgan savol boʻyicha yozing. Har bir xabarni oʻqiymiz.",
+      "contactPlaceholder": "Xabaringiz…",
+      "minLength": "Kamida 10 ta belgi.",
+      "includedTitle": "Avtomatik qoʻshiladi",
+      "privacyNote": "Akkaunt maʼlumotlari, eʼlonlar, parollar va kirish maʼlumotlari qoʻshilmaydi.",
+      "noMailApp": "Elektron pochta ilovasini ochib boʻlmadi. Xabarni nusxalab, istalgan pochta ilovasidan {{email}} manziliga yuboring.",
+      "openEmail": "Pochta ilovasini ochish",
+      "copy": "Xabarni nusxalash",
+      "copied": "Nusxalandi",
+      "copyFailed": "Nusxalab boʻlmadi",
+      "notSentYet": "Pochta ilovangiz xabar tayyor holda ochiladi. U yerda “yuborish” tugmasini bosmaguncha hech narsa yuborilmaydi.",
+      "screenshotHint": "Skrinshot qoʻshish uchun uni pochta ilovangizda biriktiring.",
+      "faqTitle": "Koʻp beriladigan savollar",
+      "faq": {
+        "free": {
+          "q": "Reyeltor-uz bepulmi?",
+          "a": "Ha. Xarita, barcha eʼlonlar, eʼlon joylash, sevimlilar, bildirishnomalar va mulk vositalari bepul. Ilovada obuna ham, toʻlov ham yoʻq."
+        },
+        "demo": {
+          "q": "DEMO eʼlonlar nima?",
+          "a": "DEMO deb belgilangan eʼlonlar — haqiqiy eʼlonlar koʻpayguncha xaritani toʻldiradigan namunalar. Ular mavjud emas va ular bilan bogʻlanib boʻlmaydi."
+        },
+        "cities": {
+          "q": "Qaysi shaharlar mavjud?",
+          "a": "Toshkent, Samarqand, Buxoro, Namangan, Andijon va Fargʻona. Shaharni xaritaning yuqorisidagi shahar tugmasi bilan almashtiring."
+        },
+        "alerts": {
+          "q": "Yangi eʼlonlar haqida qanday xabar olaman?",
+          "a": "Xaritada filtrlarni tanlab, qoʻngʻiroqcha tugmasini bosing. Mos eʼlon chiqqanda xabar beramiz: kuniga 5 tagacha, qolgani kechki umumiy xabarda."
+        },
+        "contact": {
+          "q": "Sotuvchi bilan qanday bogʻlanaman?",
+          "a": "Eʼlonni oching va undagi aloqa tugmalaridan foydalaning. Sotuvchi telefon raqami koʻrinishini oʻzi tanlaydi."
+        },
+        "delete": {
+          "q": "Maʼlumotlarimni qanday oʻchiraman?",
+          "a": "Sozlamalar → Maxfiylik va maʼlumotlar → Barcha maʼlumotlarni oʻchirish. Avval “Maʼlumotlarimni yuklab olish” orqali nusxa olishingiz mumkin."
+        }
+      }
+    },
+    "about": {
+      "licensesTitle": "Ochiq manbali litsenziyalar",
+      "licensesIntro": "Reyeltor-uz quyidagi ochiq manbali dasturlar asosida yaratilgan. Ularni yaratganlarga rahmat.",
+      "mapDataTitle": "Xarita maʼlumotlari",
+      "mapDataBody": "Xarita plitkalari va joylar maʼlumoti yuqorida nomi koʻrsatilgan xizmatlar hamda OpenStreetMap hissadorlaridan olinadi (Open Database License).",
+      "developerTitle": "Dasturchi",
+      "developerBody": "Reyeltor-uz ilovasini {{name}} ishlab chiqqan va nashr etgan."
     }
   }
 }

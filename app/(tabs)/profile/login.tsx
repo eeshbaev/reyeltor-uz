@@ -21,7 +21,6 @@ import {
 import { telegramErrorMessage } from '@/lib/auth/telegramMessages';
 import { AuthRequestTimeoutError, withAuthTimeout } from '@/lib/auth/timeouts';
 import { resolvePostLoginRoute } from '@/lib/auth/welcomeNavigation';
-import { openSupportEmail } from '@/lib/contact/supportEmail';
 import { useAuth } from '@/lib/context/AuthContext';
 import { motion } from '@/lib/design/motion';
 import { radius } from '@/lib/design/radius';
@@ -126,7 +125,7 @@ export default function ProfileLoginScreen() {
   };
 
   const handleReportIssue = () => {
-    openSupportEmail(t('auth.reportIssueSubject'), t('auth.reportIssueBody'));
+    router.push('/profile/feedback?kind=problem');
   };
 
   const handleLogin = async () => {

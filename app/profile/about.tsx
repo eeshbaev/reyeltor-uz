@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import Constants from 'expo-constants';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,13 +11,14 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { ScrollView } from '@/components/ui/GestureScrollView';
 import { isEarlyMember, useAccessSettings } from '@/lib/access/accessModel';
-import { openSupportEmail } from '@/lib/contact/supportEmail';
+import { SUPPORT_CONTACT_EMAIL } from '@/lib/constants';
 import { useAuth } from '@/lib/context/AuthContext';
 import { fixedColors } from '@/lib/design/colors';
 import { radius } from '@/lib/design/radius';
 import { spacing } from '@/lib/design/spacing';
 import { useContentColumn } from '@/lib/design/windowClass';
 import { rateFromSettings } from '@/lib/growth/ratingPrompt';
+import { appBuild, appVersion } from '@/lib/support/diagnostics';
 import { useTheme } from '@/lib/theme';
 
 /** About: what the app costs today (nothing), Early Member status, what's next, feedback. */
@@ -28,13 +28,13 @@ export default function AboutScreen() {
   const insets = useSafeAreaInsets();
   const { session, profile } = useAuth();
   const access = useAccessSettings();
-  const version = Constants.expoConfig?.version ?? '';
+  const router = useRouter();
+  const version = appVersion();
+  const build = appBuild();
   const member = isEarlyMember(profile);
   const column = useContentColumn();
 
-  const sendFeedback = () => {
-    openSupportEmail(t('access.feedbackSubject'), t('access.feedbackEmailBody', { version }));
-  };
+  const sendFeedback = () => router.push('/profile/feedback?kind=suggestion');
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
@@ -50,7 +50,7 @@ export default function AboutScreen() {
           </AppText>
           {version ? (
             <AppText variant="caption" style={styles.onDarkMuted}>
-              {t('access.version', { version })}
+              {t('access.version', { version: build ? `${version} (${build})` : version })}
             </AppText>
           ) : null}
         </View>
@@ -94,6 +94,18 @@ export default function AboutScreen() {
           <View style={styles.actions}>
             <Button label={t('access.feedbackCta')} variant="secondary" onPress={sendFeedback} fullWidth={false} />
             <Button label={t('access.rateCta')} variant="secondary" onPress={() => void rateFromSettings()} fullWidth={false} />
+          </View>
+        </Card>
+
+        <Card icon="person-outline" title={t('about.developerTitle')}>
+          <AppText variant="body" color="secondary">
+            {t('about.developerBody', { name: 'Erkin Eshbaev' })}
+          </AppText>
+          <AppText variant="body" color="accent">
+            {SUPPORT_CONTACT_EMAIL}
+          </AppText>
+          <View style={styles.actions}>
+            <Button label={t('about.licensesTitle')} variant="secondary" onPress={() => router.push('/profile/licenses')} fullWidth={false} />
           </View>
         </Card>
       </ScrollView>
