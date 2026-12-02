@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatMemberSince } from '@/components/access/EarlyMemberBadge';
 import { BrandWordmark } from '@/components/brand/BrandWordmark';
@@ -93,7 +93,9 @@ export default function AboutScreen() {
           </AppText>
           <View style={styles.actions}>
             <Button label={t('access.feedbackCta')} variant="secondary" onPress={sendFeedback} fullWidth={false} />
-            <Button label={t('access.rateCta')} variant="secondary" onPress={() => void rateFromSettings()} fullWidth={false} />
+            {Platform.OS === 'android' ? (
+              <Button label={t('access.rateCta')} variant="secondary" onPress={() => void rateFromSettings()} fullWidth={false} />
+            ) : null}
           </View>
         </Card>
 

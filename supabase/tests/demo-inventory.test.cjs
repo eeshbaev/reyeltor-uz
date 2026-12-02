@@ -61,8 +61,14 @@ ok(others.length === otherTotal, `${otherTotal} demo listings in the other citie
 ok(new Set(all.map((l) => l.id)).size === all.length, 'ids unique across all cities');
 ok(others.every((l) => l.id.startsWith('l00000') && l.description.includes('shahrida')), 'other-city demos: demo ids, described as "in the city"');
 const km = (lat1, lng1, lat2, lng2) => Math.hypot((lat1 - lat2) * 111, (lng1 - lng2) * 111 * Math.cos((lat1 * Math.PI) / 180));
-ok(OTHER_CITY_DEMOS.every((p) => others.filter((l) => l.district === p.district).every((l) => km(l.lat, l.lng, p.center[1], p.center[0]) <= p.radiusKm + 0.01)),
-  'other-city demos lie within their city radius (until the city outline is generated)');
+// Once a city's outline exists, its demos lie inside the outline; until then, inside the city radius.
+ok(OTHER_CITY_DEMOS.every((p) => {
+  const file = path.join(ROOT, `lib/cities/boundaries/${p.city}.json`);
+  const feature = (JSON.parse(fs.readFileSync(file, 'utf8')).features ?? []).find((f) => f.properties.name === p.district);
+  return others.filter((l) => l.district === p.district).every((l) => (feature
+    ? inside(l.lng, l.lat, feature.geometry.coordinates[0])
+    : km(l.lat, l.lng, p.center[1], p.center[0]) <= p.radiusKm + 0.01));
+}), 'other-city demos lie inside their city outline (or within the city radius while the outline is missing)');
 ok(JSON.stringify(a.map((l) => [l.id, l.lat, l.lng, l.price])) === JSON.stringify(b.map((l) => [l.id, l.lat, l.lng, l.price])), 'deterministic across runs');
 ok(new Set(a.map((l) => l.id)).size === a.length, 'unique ids');
 ok(a.every((l) => l.id.startsWith('l00000')), 'all ids recognised by isDemoId (l00000 prefix)');

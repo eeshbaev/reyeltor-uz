@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert, AppState, Linking, StyleSheet, Switch, View } from 'react-native';
+import { Alert, AppState, Linking, Platform, StyleSheet, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StackScreenHeader } from '@/components/navigation/StackScreenHeader';
 import { NotificationPreferencesSection } from '@/components/profile/NotificationPreferencesSection';
@@ -233,7 +233,10 @@ export default function SettingsScreen() {
         <Group title={t('settings.about')}>
           <ProfileMenuRow icon="information-circle-outline" label={t('access.aboutTitle')} onPress={() => router.push('/profile/about')} />
           <ProfileMenuRow icon="document-text-outline" label={t('about.licensesTitle')} onPress={() => router.push('/profile/licenses')} />
-          <ProfileMenuRow icon="star-outline" label={t('settings.rate')} onPress={() => void rateFromSettings()} />
+          {/* The App Store rating page needs the store ID, which exists only after the iOS listing is created. */}
+          {Platform.OS === 'android' ? (
+            <ProfileMenuRow icon="star-outline" label={t('settings.rate')} onPress={() => void rateFromSettings()} />
+          ) : null}
           <ProfileMenuRow icon="share-social-outline" label={t('settings.share')} onPress={() => void handleShare()} />
         </Group>
 
