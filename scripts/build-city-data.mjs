@@ -13,7 +13,7 @@
  * Names are matched to lib/cities/cityDistricts.json. Anything that doesn't match is printed at
  * the end: check those lines, then commit the generated files.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,8 +37,26 @@ const OVERPASS = [
 const UA = 'ReyeltorApp/1.0 (city data build script)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function overpass(query, label) {
-  for (let attempt = 0; attempt < OVERPASS.length * 2; attempt += 1) {
+const CACHE = join(ROOT, '.city-cache');
+
+/** Downloaded answers are kept, so a re-run only fetches what is still missing. */
+async function overpass(query, label, cacheKey) {
+  const file = cacheKey ? join(CACHE, `${cacheKey}.json`) : null;
+  if (file && existsSync(file)) {
+    const cached = JSON.parse(readFileSync(file, 'utf8'));
+    console.log(`  ${label}: ${cached.length} (saved from an earlier run)`);
+    return cached;
+  }
+  const elements = await overpassFetch(query, label);
+  if (file) {
+    mkdirSync(CACHE, { recursive: true });
+    writeFileSync(file, JSON.stringify(elements));
+  }
+  return elements;
+}
+
+async function overpassFetch(query, label) {
+  for (let attempt = 0; attempt < OVERPASS.length * 4; attempt += 1) {
     const server = OVERPASS[attempt % OVERPASS.length];
     try {
       const res = await fetch(server, {
@@ -57,7 +75,7 @@ async function overpass(query, label) {
     } catch (error) {
       console.warn(`  ${label}: ${new URL(server).host} failed (${error.message}), trying another server...`);
     }
-    await sleep(3000 * (attempt + 1));
+    await sleep(Math.min(5000 * (attempt + 1), 45_000));
   }
   throw new Error(`All Overpass servers failed for "${label}". Try again in a few minutes.`);
 }
@@ -177,6 +195,7 @@ async function buildBoundaries(cityId) {
     `[out:json][timeout:120];area["ISO3166-2"="${iso}"]["boundary"="administrative"]->.r;` +
       `rel(area.r)["boundary"="administrative"]["admin_level"~"^(5|6|7)$"];out tags;`,
     'districts',
+    `${cityId}-districts`,
   );
   const entries = [
     ...list.city.map((name) => ({ name, tier: 'city', want: wanted(name, true) })),
@@ -263,7 +282,7 @@ async function buildPois(cityId) {
   ].map((body) => `[out:json][timeout:90];(${body});out center tags;`);
   const elements = [];
   for (const [i, q] of queries.entries()) {
-    elements.push(...(await overpass(q, `group ${i + 1}/${queries.length}`)));
+    elements.push(...(await overpass(q, `group ${i + 1}/${queries.length}`, `${cityId}-places-${i + 1}`)));
     await sleep(1500);
   }
   const seen = new Set();
@@ -324,16 +343,24 @@ async function main() {
     if (!CITIES[id]) throw new Error(`Unknown city "${id}". Use one of: ${Object.keys(CITIES).join(', ')}`);
   }
   const report = [];
+  const failed = [];
   for (const id of ids) {
-    const { unmatched, extraOsm } = await buildBoundaries(id);
-    await buildPois(id);
-    report.push({ id, unmatched, extraOsm });
+    try {
+      const { unmatched, extraOsm } = await buildBoundaries(id);
+      await buildPois(id);
+      report.push({ id, unmatched, extraOsm });
+    } catch (error) {
+      // Keep going: finished downloads are saved, so re-running only fetches what is missing.
+      console.error(`\n${id}: stopped (${error.message ?? error})`);
+      failed.push(id);
+    }
   }
   console.log('\n==== Check these ====');
   for (const { id, unmatched, extraOsm } of report) {
     console.log(`${id}: ${unmatched.length ? `NOT FOUND in OpenStreetMap: ${unmatched.join(', ')}` : 'all districts found'}`);
     if (extraOsm.length) console.log(`  OSM areas not in the app's list (maybe new or renamed districts): ${extraOsm.join('; ')}`);
   }
+  if (failed.length) console.log(`\nNOT finished: ${failed.join(', ')}. Wait a few minutes and run the same command again; finished parts are kept.`);
   console.log('\nDone. Run npm run check, then commit lib/cities/boundaries and lib/neighborhood/pois.');
 }
 
