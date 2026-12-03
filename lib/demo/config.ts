@@ -20,13 +20,13 @@ export type DemoInventoryMode = 'auto' | 'on' | 'off';
 export const DEMO_MIN_REAL_PER_DISTRICT = 15;
 
 /**
- * In auto mode a thin district is topped up to this many listings. 12 districts x 5 = 60 demo
- * listings citywide while there is no real supply: enough to look alive, not crowded.
+ * In auto mode a thin district is topped up to this many listings (at most 5 per district).
+ * Tashkent shows 10 demo listings citywide while it has no real supply: enough to look alive, not crowded.
  */
 export const DEMO_TARGET_PER_DISTRICT = 5;
 
 /** Demo listings shown citywide while there is no real supply (spread evenly over districts). */
-export const DEMO_TOTAL_TARGET = 60;
+export const DEMO_TOTAL_TARGET = 10;
 
 /** Per city: how many demo listings to show while it has no real supply. */
 export const DEMO_CITY_TOTALS: Record<string, number> = {
@@ -108,7 +108,10 @@ function selectForCity<T extends DemoLike>(
   }
 
   // cityTotal demos over N districts: every district gets floor(total / N), the first ones one more.
-  const allDistricts = [...byDistrict.keys()].sort((a, b) => a.localeCompare(b));
+  // Only thin districts (below minRealPerDistrict real listings) share the citywide total.
+  const allDistricts = [...byDistrict.keys()]
+    .filter((district) => (realPerDistrict.get(district) ?? 0) < minRealPerDistrict)
+    .sort((a, b) => a.localeCompare(b));
   const count = Math.max(1, allDistricts.length);
   const base = Math.floor(cityTotal / count);
   const extra = cityTotal % count;

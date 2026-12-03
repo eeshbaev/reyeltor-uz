@@ -97,22 +97,25 @@ console.log(`   generation time: ${ms} ms`);
 // Your example: 300 real listings concentrated in a few districts.
 const realMix = [...Array(180).fill('Yunusobod'), ...Array(70).fill('Mirobod'), ...Array(30).fill('Chilanzar'), ...Array(20).fill('Sergeli')].map((district) => ({ district }));
 const kept = selectDemoListings(realMix, a, 'auto');
+const kept5 = selectDemoListings(realMix, a, 'auto', undefined, 5);
 const keptBy = (d) => kept.filter((l) => l.district === d).length;
+const keptBy5 = (d) => kept5.filter((l) => l.district === d).length;
 ok(keptBy('Yunusobod') === 0 && keptBy('Mirobod') === 0 && keptBy('Chilanzar') === 0 && keptBy('Sergeli') === 0, 'auto: districts with >= 15 real listings show no demos');
-ok(keptBy('Bektemir') === 5 && keptBy('Shaykhontohur') === 5, 'auto: thin districts are topped up to 5 listings even with 300 real listings overall');
+ok(kept.length === 10, `auto: ${kept.length} demos citywide even with 300 real listings overall`);
+ok(keptBy5('Bektemir') === 5 && keptBy5('Shaykhontohur') === 5, 'auto with a 5-per-district target: thin districts are topped up to 5');
 const empty = selectDemoListings([], a, 'auto');
-ok(empty.length === 60, `auto with no real listings: ${empty.length} demos citywide (target 60)`);
+ok(empty.length === 10, `auto with no real listings: ${empty.length} demos citywide (target 10)`);
 const kindsOf = (arr) => arr.reduce((m, l) => ((m[l.category + '/' + l.property_type] = (m[l.category + '/' + l.property_type] || 0) + 1), m), {});
-console.log('   60-demo mix', kindsOf(empty), types(empty));
-ok(empty.filter((l) => l.district === 'Yangi Toshkent').length >= 4, 'Yangi Toshkent (New Tashkent) gets demo listings too');
-ok(empty.some((l) => l.category === 'commercial') && empty.some((l) => l.category === 'residential'), '60 demos include residential and commercial');
+console.log('   10-demo mix', kindsOf(empty), types(empty));
+ok(new Set(empty.map((l) => l.district)).size >= 8, `10 demos spread over ${new Set(empty.map((l) => l.district)).size} districts`);
+ok(empty.some((l) => l.category === 'commercial') && empty.some((l) => l.category === 'residential'), '10 demos include residential and commercial');
 ok(new Set(empty.map((l) => l.property_type)).size >= 5, 'every main property type is represented');
 ok(empty.some((l) => l.type === 'buy') && empty.some((l) => l.type !== 'buy'), 'both rent and sale represented');
-const bekKinds = new Set(kept.filter((l) => l.district === 'Bektemir').map((l) => l.property_type));
+const bekKinds = new Set(kept5.filter((l) => l.district === 'Bektemir').map((l) => l.property_type));
 ok(bekKinds.size >= 3, 'auto: each district shows different property types');
 ok(selectDemoListings(realMix, a, 'on').length === 841 && selectDemoListings([], a, 'off').length === 0, 'modes on/off');
-ok(selectDemoListings([...Array(3).fill({ district: 'Bektemir' })], a, 'auto').filter((l) => l.district === 'Bektemir').length === 2, 'auto: 3 real listings + 2 demos = 5');
-ok(selectDemoListings([...Array(5).fill({ district: 'Bektemir' })], a, 'auto').filter((l) => l.district === 'Bektemir').length === 0, 'auto: no demos once real listings reach the target');
+ok(selectDemoListings([...Array(3).fill({ district: 'Bektemir' })], a, 'auto', undefined, 5).filter((l) => l.district === 'Bektemir').length === 2, 'auto: 3 real listings + 2 demos = 5');
+ok(selectDemoListings([...Array(5).fill({ district: 'Bektemir' })], a, 'auto', undefined, 5).filter((l) => l.district === 'Bektemir').length === 0, 'auto: no demos once real listings reach the target');
 // Unique photos for every demo that can be shown in normal use
 const { assignUniqueDemoPhotos } = require(path.join(OUT, 'assignPhotos.js'));
 const shown = selectDemoListings([], a, 'auto');
@@ -124,9 +127,9 @@ ok(allUrls.every((u) => u.startsWith('https://images.pexels.com/photos/')), 'all
 // All cities together (what the app actually shows with no real listings anywhere).
 const shownAll = selectDemoListings([], all, 'auto');
 const perCity = OTHER_CITY_DEMOS.map((p) => `${p.city} ${shownAll.filter((l) => l.district === p.district).length}`);
-ok(shownAll.length === 60 + 5 * 5, `auto, no real listings anywhere: 60 Tashkent + ${perCity.join(', ')}`);
+ok(shownAll.length === 10 + 5 * 5, `auto, no real listings anywhere: 10 Tashkent + ${perCity.join(', ')}`);
 ok(selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').filter((l) => l.district === 'Samarqand').length === 0
-  && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 60 + 5 * 4,
+  && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 10 + 5 * 4,
   'a city with real supply drops its demos without touching other cities');
 // As lib/demo/index.ts does it: photos are unique within each city (one city is on screen at a time).
 const tashkentShown = shownAll.filter((l) => !otherDistricts.has(l.district));
