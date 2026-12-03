@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Appearance } from 'react-native';
+import { Appearance, Platform } from 'react-native';
 import { setHapticsEnabled } from '@/lib/haptics';
 
 export type AppearanceMode = 'system' | 'light' | 'dark';
@@ -13,7 +13,13 @@ function isAppearance(value: string | null): value is AppearanceMode {
 
 /** Applies the choice to the whole app (every screen follows the system colour scheme hook). */
 export function applyAppearance(mode: AppearanceMode): void {
-  Appearance.setColorScheme(mode === 'system' ? 'unspecified' : mode);
+  // Native only: the web build follows the browser's own colour scheme.
+  if (Platform.OS === 'web' || typeof Appearance.setColorScheme !== 'function') return;
+  try {
+    Appearance.setColorScheme(mode === 'system' ? 'unspecified' : mode);
+  } catch {
+    // Keep the saved choice even if the system refuses the override.
+  }
 }
 
 export async function readAppearance(): Promise<AppearanceMode> {
