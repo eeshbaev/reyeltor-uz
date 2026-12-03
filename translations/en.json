@@ -967,11 +967,11 @@
       "justBrowse": "Just browse the map"
     },
     "demo": {
-      "badge": "DEMO",
-      "badgeA11y": "Demo listing",
-      "listingTitle": "Demo listing",
+      "badge": "Sample",
+      "badgeA11y": "Sample listing",
+      "listingTitle": "Sample listing",
       "listingBody": "This property is an illustrative example. It is not available and cannot be contacted.",
-      "agentTitle": "Demo profile",
+      "agentTitle": "Sample profile",
       "agentBody": "This agent profile is illustrative and cannot be contacted.",
       "liveUnavailable": "Couldn't load live listings. Showing demo listings only. Tap to retry."
     },
@@ -1230,8 +1230,8 @@
           "a": "Yes. The map, every listing, posting, favorites, alerts and property tools are free. There are no subscriptions and no payments in the app."
         },
         "demo": {
-          "q": "What are DEMO listings?",
-          "a": "Listings marked DEMO are illustrative examples that fill the map while real listings grow. They are not available and cannot be contacted."
+          "q": "What are sample listings?",
+          "a": "Listings marked Sample are illustrative examples that fill the map while real listings grow. They are not available and cannot be contacted."
         },
         "cities": {
           "q": "Which cities are covered?",

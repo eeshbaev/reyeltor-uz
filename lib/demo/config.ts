@@ -31,11 +31,11 @@ export const DEMO_TOTAL_TARGET = 60;
 /** Per city: how many demo listings to show while it has no real supply. */
 export const DEMO_CITY_TOTALS: Record<string, number> = {
   tashkent: DEMO_TOTAL_TARGET,
-  samarkand: 15,
-  bukhara: 12,
-  namangan: 12,
-  andijan: 12,
-  fergana: 12,
+  samarkand: 5,
+  bukhara: 5,
+  namangan: 5,
+  andijan: 5,
+  fergana: 5,
 };
 
 const CITY_OF_DISTRICT = new Map<string, string>(
@@ -78,7 +78,7 @@ export function selectDemoListings<T extends DemoLike>(
   for (const [city, cityDemos] of demosByCity) {
     const cityReal = real.filter((listing) => cityOf(listing.district) === city);
     kept.push(
-      ...selectForCity(cityReal, cityDemos, DEMO_CITY_TOTALS[city] ?? 12, minRealPerDistrict, targetPerDistrict),
+      ...selectForCity(cityReal, cityDemos, DEMO_CITY_TOTALS[city] ?? 5, minRealPerDistrict, targetPerDistrict),
     );
   }
   return kept;

@@ -967,11 +967,11 @@
       "justBrowse": "Sadece haritaya göz at"
     },
     "demo": {
-      "badge": "DEMO",
-      "badgeA11y": "Demo ilan",
-      "listingTitle": "Demo ilan",
+      "badge": "Örnek",
+      "badgeA11y": "Örnek ilan",
+      "listingTitle": "Örnek ilan",
       "listingBody": "Bu mülk örnek amaçlıdır. Mevcut değildir ve iletişime geçilemez.",
-      "agentTitle": "Demo profil",
+      "agentTitle": "Örnek profil",
       "agentBody": "Bu emlakçı profili örnek amaçlıdır ve iletişime geçilemez.",
       "liveUnavailable": "Gerçek ilanlar yüklenemedi. Yalnızca demo ilanlar gösteriliyor. Yeniden denemek için dokunun."
     },
@@ -1230,8 +1230,8 @@
           "a": "Evet. Harita, tüm ilanlar, ilan verme, favoriler, bildirimler ve gayrimenkul araçları ücretsizdir. Uygulamada abonelik ve ödeme yoktur."
         },
         "demo": {
-          "q": "DEMO ilanlar nedir?",
-          "a": "DEMO işaretli ilanlar, gerçek ilanlar çoğalana kadar haritayı dolduran örneklerdir. Müsait değildir ve iletişim kurulamaz."
+          "q": "Örnek ilanlar nedir?",
+          "a": "Örnek işaretli ilanlar, gerçek ilanlar çoğalana kadar haritayı dolduran örneklerdir. Müsait değildir ve iletişim kurulamaz."
         },
         "cities": {
           "q": "Hangi şehirler var?",

@@ -9,7 +9,7 @@ export interface DemoAgent extends User {
 export const DEMO_AGENTS: DemoAgent[] = [
   {
     id: 'a0000001-0000-4000-8000-000000000001',
-    full_name: 'Jamshid Test Karimov',
+    full_name: 'Jamshid Karimov (Namuna)',
     // Demo agents never expose contact details (a sample number could belong to a real person).
     phone: '',
     phone_visible: false,
@@ -28,7 +28,7 @@ export const DEMO_AGENTS: DemoAgent[] = [
   },
   {
     id: 'a0000002-0000-4000-8000-000000000002',
-    full_name: 'Malika Test Rahimova',
+    full_name: 'Malika Rahimova (Namuna)',
     // Demo agents never expose contact details (a sample number could belong to a real person).
     phone: '',
     phone_visible: false,
@@ -47,7 +47,7 @@ export const DEMO_AGENTS: DemoAgent[] = [
   },
   {
     id: 'a0000003-0000-4000-8000-000000000003',
-    full_name: 'Rustam Test Toshmatov',
+    full_name: 'Rustam Toshmatov (Namuna)',
     // Demo agents never expose contact details (a sample number could belong to a real person).
     phone: '',
     phone_visible: false,
@@ -66,7 +66,7 @@ export const DEMO_AGENTS: DemoAgent[] = [
   },
   {
     id: 'a0000004-0000-4000-8000-000000000004',
-    full_name: 'Nilufar Test Azimova',
+    full_name: 'Nilufar Azimova (Namuna)',
     // Demo agents never expose contact details (a sample number could belong to a real person).
     phone: '',
     phone_visible: false,
@@ -85,7 +85,7 @@ export const DEMO_AGENTS: DemoAgent[] = [
   },
   {
     id: 'a0000005-0000-4000-8000-000000000005',
-    full_name: 'Davron Test Yusupov',
+    full_name: 'Davron Yusupov (Namuna)',
     // Demo agents never expose contact details (a sample number could belong to a real person).
     phone: '',
     phone_visible: false,
@@ -104,7 +104,7 @@ export const DEMO_AGENTS: DemoAgent[] = [
   },
   {
     id: 'a0000006-0000-4000-8000-000000000006',
-    full_name: 'Feruza Test Mirzayeva',
+    full_name: 'Feruza Mirzayeva (Namuna)',
     // Demo agents never expose contact details (a sample number could belong to a real person).
     phone: '',
     phone_visible: false,

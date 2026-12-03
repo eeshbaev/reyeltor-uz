@@ -967,11 +967,11 @@
       "justBrowse": "Shunchaki xaritani koʻrish"
     },
     "demo": {
-      "badge": "DEMO",
-      "badgeA11y": "Demo eʼlon",
-      "listingTitle": "Demo eʼlon",
+      "badge": "Namuna",
+      "badgeA11y": "Namuna eʼlon",
+      "listingTitle": "Namuna eʼlon",
       "listingBody": "Bu namuna sifatidagi eʼlon. Obyekt mavjud emas va bogʻlanib boʻlmaydi.",
-      "agentTitle": "Demo profil",
+      "agentTitle": "Namuna profil",
       "agentBody": "Bu namuna sifatidagi agent profili, u bilan bogʻlanib boʻlmaydi.",
       "liveUnavailable": "Haqiqiy eʼlonlarni yuklab boʻlmadi. Faqat demo eʼlonlar koʻrsatilmoqda. Qayta urinish uchun bosing."
     },
@@ -1230,8 +1230,8 @@
           "a": "Ha. Xarita, barcha eʼlonlar, eʼlon joylash, sevimlilar, bildirishnomalar va mulk vositalari bepul. Ilovada obuna ham, toʻlov ham yoʻq."
         },
         "demo": {
-          "q": "DEMO eʼlonlar nima?",
-          "a": "DEMO deb belgilangan eʼlonlar — haqiqiy eʼlonlar koʻpayguncha xaritani toʻldiradigan namunalar. Ular mavjud emas va ular bilan bogʻlanib boʻlmaydi."
+          "q": "Namuna eʼlonlar nima?",
+          "a": "Namuna deb belgilangan eʼlonlar — haqiqiy eʼlonlar koʻpayguncha xaritani toʻldiradigan namunalar. Ular mavjud emas va ular bilan bogʻlanib boʻlmaydi."
         },
         "cities": {
           "q": "Qaysi shaharlar mavjud?",
