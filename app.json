@@ -74,7 +74,7 @@
       "allowBackup": false
     },
     "web": {
-      "favicon": "./assets/favicon.png",
+      "favicon": "./assets/favicon-pin.png",
       "bundler": "metro"
     },
     "plugins": [

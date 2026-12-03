@@ -16,6 +16,7 @@ import rawNamangan from '@/lib/cities/boundaries/namangan.json';
 import rawNavoi from '@/lib/cities/boundaries/navoi.json';
 import rawQarshi from '@/lib/cities/boundaries/qarshi.json';
 import rawSamarkand from '@/lib/cities/boundaries/samarkand.json';
+import rawUrgench from '@/lib/cities/boundaries/urgench.json';
 import rawDistricts from '@/lib/map/tashkent-districts.json';
 import {
   DEFAULT_COMMERCIAL_DISTRICT_MARKET,
@@ -104,7 +105,7 @@ function insideRing(lng: number, lat: number, ring: Ring): boolean {
 
 function districtShapes(): Map<string, DistrictShape> {
   const map = new Map<string, DistrictShape>();
-  const features = [rawDistricts, rawSamarkand, rawBukhara, rawNamangan, rawAndijan, rawFergana, rawQarshi, rawNavoi].flatMap(
+  const features = [rawDistricts, rawSamarkand, rawBukhara, rawNamangan, rawAndijan, rawFergana, rawQarshi, rawNavoi, rawUrgench].flatMap(
     (collection) => (collection as unknown as GeoJSON.FeatureCollection<GeoJSON.Polygon, { name: string }>).features ?? [],
   );
   for (const feature of features) {

@@ -16,7 +16,7 @@ const RECIPES: Record<string, DemoPhotoPool[]> = {
   office: ['office', 'office'],
   business: ['office', 'office'],
   retail: ['retail', 'retail'],
-  hospitality: ['hotel', 'restaurant'],
+  hospitality: ['restaurant', 'restaurant'],
   warehouse: ['warehouse', 'warehouse'],
   industrial: ['industrial', 'warehouse'],
 };

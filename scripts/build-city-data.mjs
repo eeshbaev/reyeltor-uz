@@ -86,6 +86,18 @@ async function overpassFetch(query, label) {
 }
 
 /** Polygons by relation id, from Nominatim (it assembles the rings for us). */
+/** City areas that OSM stores as a place way rather than an admin relation (name -> way id). */
+const CITY_WAY_OVERRIDES = { urgench: { Urganch: 110132970 } };
+
+async function nominatimWay(id) {
+  const url = `https://nominatim.openstreetmap.org/lookup?osm_ids=W${id}&format=json&polygon_geojson=1&polygon_threshold=0.0001`;
+  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(120_000) });
+  if (!res.ok) throw new Error(`Nominatim HTTP ${res.status}`);
+  const item = (await res.json()).find((x) => x.osm_type === 'way' && x.geojson);
+  await sleep(1500);
+  return item?.geojson ?? null;
+}
+
 async function nominatimPolygons(ids) {
   const out = new Map();
   for (let i = 0; i < ids.length; i += 40) {
@@ -218,7 +230,7 @@ async function buildBoundaries(cityId) {
       return ka - kb || Number(a.tags.admin_level) - Number(b.tags.admin_level);
     });
     if (hits[0]) chosen.set(entry.name, { ...entry, id: hits[0].id, osmName: hits[0].tags.name });
-    else unmatched.push(entry.name);
+    else if (!CITY_WAY_OVERRIDES[cityId]?.[entry.name]) unmatched.push(entry.name);
   }
   const used = new Set([...chosen.values()].map((c) => c.id));
   const extraOsm = rels.filter((r) => !used.has(r.id)).map((r) => `${r.tags.name} (R${r.id}, level ${r.tags.admin_level})`);
@@ -238,6 +250,20 @@ async function buildBoundaries(cityId) {
       geometry: { type: 'Polygon', coordinates: [simplify(ring, entry.tier === 'city' ? 240 : 300, 0.00008)] },
     });
     console.log(`  ${entry.name} <- ${entry.osmName} (R${entry.id})`);
+  }
+  for (const [name, wayId] of Object.entries(CITY_WAY_OVERRIDES[cityId] ?? {})) {
+    if (chosen.has(name)) continue;
+    const ring = largestRing((await nominatimWay(wayId)) ?? { type: 'None' });
+    if (!ring) {
+      unmatched.push(`${name} (no polygon for W${wayId})`);
+      continue;
+    }
+    features.push({
+      type: 'Feature',
+      properties: { name, tier: 'city' },
+      geometry: { type: 'Polygon', coordinates: [simplify(ring, 240, 0.00008)] },
+    });
+    console.log(`  ${name} <- way W${wayId} (override)`);
   }
   features.sort((a, b) => a.properties.name.localeCompare(b.properties.name));
   writeFileSync(join(ROOT, `lib/cities/boundaries/${cityId}.json`), JSON.stringify({ type: 'FeatureCollection', features }));

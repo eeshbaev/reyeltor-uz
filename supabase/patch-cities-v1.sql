@@ -21,13 +21,13 @@ as $$
     when p_district = any (array['Samarqand', 'Bulungʻur', 'Ishtixon', 'Jomboy', 'Kattaqoʻrgʻon', 'Narpay', 'Nurobod', 'Oqdaryo', 'Pastdargʻom', 'Paxtachi', 'Payariq', 'Qoʻshrabot', 'Kattaqoʻrgʻon tumani', 'Samarqand tumani', 'Toyloq', 'Urgut']) then 'samarkand'
     when p_district = any (array['Buxoro', 'Buxoro tumani', 'Gʻijduvon', 'Jondor', 'Kogon', 'Kogon shahri', 'Olot', 'Peshku', 'Qorakoʻl', 'Qorovulbozor', 'Romitan', 'Shofirkon', 'Vobkent']) then 'bukhara'
     when p_district = any (array['Namangan', 'Chortoq', 'Chust', 'Davlatobod tumani', 'Kosonsoy', 'Mingbuloq', 'Namangan tumani', 'Norin', 'Pop', 'Toʻraqoʻrgʻon', 'Uchqoʻrgʻon', 'Uychi', 'Yangi Namangan tumani', 'Yangiqoʻrgʻon']) then 'namangan'
-    when p_district = any (array['Andijon', 'Andijon tumani', 'Asaka', 'Baliqchi', 'Boʻston tumani', 'Boʻz', 'Buloqboshi', 'Izboskan', 'Jalaquduq', 'Marhamat', 'Oltinkoʻl', 'Paxtaobod', 'Qoʻrgʻontepa', 'Shahrixon', 'Ulugʻnor', 'Xonobod shahri', 'Xoʻjaobod']) then 'andijan'
+    when p_district = any (array['Andijon', 'Andijon tumani', 'Asaka', 'Baliqchi', 'Boʻston tumani', 'Buloqboshi', 'Izboskan', 'Jalaquduq', 'Marhamat', 'Oltinkoʻl', 'Paxtaobod', 'Qoʻrgʻontepa', 'Shahrixon', 'Ulugʻnor', 'Xonobod shahri', 'Xoʻjaobod']) then 'andijan'
     when p_district = any (array['Fargʻona', 'Bagʻdod', 'Beshariq', 'Buvayda', 'Dangʻara', 'Fargʻona tumani', 'Furqat', 'Margʻilon', 'Oltiariq', 'Oʻzbekiston', 'Qoʻqon', 'Qoʻshtepa', 'Quva', 'Quvasoy shahri', 'Rishton', 'Shohimardon eksklavi', 'Soʻx', 'Toshloq', 'Uchkoʻprik', 'Yozyovon']) then 'fergana'
-    when p_district = any (array['Qarshi', 'Beshkent', 'Chiroqchi', 'Dehqonobod', 'Gʻuzor', 'Kasbi', 'Kitob', 'Koʻkdala', 'Koson', 'Mirishkor', 'Muborak', 'Nishon', 'Qamashi', 'Qarshi tumani', 'Shahrisabz tumani', 'Yakkabogʻ']) then 'qarshi'
+    when p_district = any (array['Qarshi', 'Chiroqchi', 'Dehqonobod', 'Gʻuzor', 'Kasbi', 'Kitob', 'Koʻkdala', 'Koson', 'Mirishkor', 'Muborak', 'Nishon', 'Qamashi', 'Qarshi tumani', 'Shahrisabz tumani', 'Yakkabogʻ']) then 'qarshi'
     when p_district = any (array['Navoiy', 'Karmana', 'Konimex', 'Navbahor', 'Nurota', 'Qiziltepa', 'Tomdi', 'Uchquduq', 'Xatirchi', 'Gʻozgʻon', 'Zarafshon']) then 'navoi'
     when p_district = any (array['Nukus', 'Amudaryo tumani', 'Beruniy', 'Boʻzatov', 'Chimboy', 'Ellikqala', 'Kegeyli', 'Qanliqoʻl', 'Qoraoʻzak', 'Qoʻngʻirot', 'Moʻynoq', 'Nukus tumani', 'Shumanay', 'Taxiatosh', 'Taxtakoʻpir', 'Toʻrtkoʻl', 'Xoʻjayli']) then 'nukus'
     when p_district = any (array['Termiz', 'Angor', 'Bandixon', 'Boysun', 'Denov', 'Jarqoʻrgʻon', 'Muzrabot', 'Oltinsoy', 'Qiziriq', 'Qumqoʻrgʻon', 'Sariosiyo', 'Sherobod', 'Shoʻrchi', 'Termiz tumani', 'Uzun']) then 'termez'
-    when p_district = any (array['Urganch', 'Bogʻot', 'Gurlan', 'Qoʻshkoʻpir', 'Shovot', 'Urganch tumani', 'Xazorasp', 'Xiva', 'Xonqa', 'Yangiariq', 'Yangibozor', 'Tuproqqalʼa']) then 'urgench'
+    when p_district = any (array['Urganch', 'Bogʻot', 'Gurlan', 'Qoʻshkoʻpir', 'Showot', 'Urganch tumani', 'Hazorasp', 'Xiva', 'Xonqa', 'Yangiariq', 'Yangibozor', 'Tuproqqalʼa']) then 'urgench'
     else coalesce((
       select c.city
       from (values
