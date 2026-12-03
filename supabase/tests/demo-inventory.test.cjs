@@ -28,7 +28,7 @@ for (const [name, rel] of Object.entries(files)) {
 }
 fs.copyFileSync(path.join(ROOT, 'lib/map/tashkent-districts.json'), path.join(OUT, 'districts.json'));
 fs.copyFileSync(path.join(ROOT, 'lib/cities/cityDistricts.json'), path.join(OUT, 'cityDistricts.json'));
-for (const city of ['samarkand', 'bukhara', 'namangan', 'andijan', 'fergana', 'qarshi', 'navoi', 'nukus', 'termez']) {
+for (const city of ['samarkand', 'bukhara', 'namangan', 'andijan', 'fergana', 'qarshi', 'navoi', 'nukus', 'termez', 'urgench']) {
   const file = path.join(ROOT, `lib/cities/boundaries/${city}.json`);
   if (fs.existsSync(file)) fs.copyFileSync(file, path.join(OUT, `boundaries-${city}.json`));
 }
@@ -133,9 +133,9 @@ const cityMixOk = OTHER_CITY_DEMOS.every((p) => {
   return cityKinds.has('residential') && cityKinds.has('commercial');
 });
 ok(cityMixOk, 'each new city shows residential and commercial demos (the map opens on residential)');
-ok(shownAll.length === 10 + 5 * 9, `auto, no real listings anywhere: 10 Tashkent + ${perCity.join(', ')}`);
+ok(shownAll.length === 10 + 5 * 10, `auto, no real listings anywhere: 10 Tashkent + ${perCity.join(', ')}`);
 ok(selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').filter((l) => l.district === 'Samarqand').length === 0
-  && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 10 + 5 * 8,
+  && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 10 + 5 * 9,
   'a city with real supply drops its demos without touching other cities');
 // As lib/demo/index.ts does it: photos are unique within each city (one city is on screen at a time).
 const tashkentShown = shownAll.filter((l) => !otherDistricts.has(l.district));

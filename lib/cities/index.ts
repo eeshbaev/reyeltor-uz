@@ -19,6 +19,7 @@ export const CITY_IDS = [
   'navoi',
   'nukus',
   'termez',
+  'urgench',
 ] as const;
 export type CityId = (typeof CITY_IDS)[number];
 
@@ -141,6 +142,15 @@ export const CITIES: Record<CityId, CityConfig> = {
     regionBounds: [66.8, 37.1, 68.4, 39.2],
     cityDistricts: LISTS.termez.city,
     regionDistricts: LISTS.termez.region,
+  },
+  urgench: {
+    id: 'urgench',
+    center: { latitude: 41.55, longitude: 60.6333, zoom: 13 },
+    regionCenter: { latitude: 41.4, longitude: 60.6, zoom: 9 },
+    bounds: [60.58, 41.52, 60.7, 41.6],
+    regionBounds: [59.8, 41.0, 61.6, 42.4],
+    cityDistricts: LISTS.urgench.city,
+    regionDistricts: LISTS.urgench.region,
   },
 };
 

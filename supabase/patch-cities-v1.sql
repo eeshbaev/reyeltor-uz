@@ -9,7 +9,7 @@ alter table public.listings add column if not exists city text not null default 
 
 alter table public.listings drop constraint if exists listings_city_check;
 alter table public.listings add constraint listings_city_check
-  check (city in ('tashkent', 'samarkand', 'bukhara', 'namangan', 'andijan', 'fergana', 'qarshi', 'navoi', 'nukus', 'termez'));
+  check (city in ('tashkent', 'samarkand', 'bukhara', 'namangan', 'andijan', 'fergana', 'qarshi', 'navoi', 'nukus', 'termez', 'urgench'));
 
 create or replace function public.city_for_listing(p_district text, p_lat float8, p_lng float8)
 returns text
@@ -27,6 +27,7 @@ as $$
     when p_district = any (array['Navoiy', 'Karmana', 'Konimex', 'Navbahor', 'Nurota', 'Qiziltepa', 'Tomdi', 'Uchquduq', 'Xatirchi', 'Gʻozgʻon', 'Zarafshon']) then 'navoi'
     when p_district = any (array['Nukus', 'Amudaryo tumani', 'Beruniy', 'Boʻzatov', 'Chimboy', 'Ellikqala', 'Kegeyli', 'Qanliqoʻl', 'Qoraoʻzak', 'Qoʻngʻirot', 'Moʻynoq', 'Nukus tumani', 'Shumanay', 'Taxiatosh', 'Taxtakoʻpir', 'Toʻrtkoʻl', 'Xoʻjayli']) then 'nukus'
     when p_district = any (array['Termiz', 'Angor', 'Bandixon', 'Boysun', 'Denov', 'Jarqoʻrgʻon', 'Muzrabot', 'Oltinsoy', 'Qiziriq', 'Qumqoʻrgʻon', 'Sariosiyo', 'Sherobod', 'Shoʻrchi', 'Termiz tumani', 'Uzun']) then 'termez'
+    when p_district = any (array['Urganch', 'Bogʻot', 'Gurlan', 'Qoʻshkoʻpir', 'Shovot', 'Urganch tumani', 'Xazorasp', 'Xiva', 'Xonqa', 'Yangiariq', 'Yangibozor', 'Tuproqqalʼa']) then 'urgench'
     else coalesce((
       select c.city
       from (values
@@ -39,7 +40,8 @@ as $$
       ('qarshi', 65.0, 37.9, 67.8, 39.6, 38.8606, 65.7887),
       ('navoi', 63.0, 39.9, 67.3, 42.2, 40.103, 65.3686),
       ('nukus', 56.0, 40.0, 61.3, 45.6, 42.4602, 59.6103),
-      ('termez', 66.8, 37.1, 68.4, 39.2, 37.2242, 67.2783)
+      ('termez', 66.8, 37.1, 68.4, 39.2, 37.2242, 67.2783),
+      ('urgench', 59.8, 41.0, 61.6, 42.4, 41.55, 60.6333)
       ) as c(city, w, s, e, n, clat, clng)
       where p_lng between c.w and c.e and p_lat between c.s and c.n
       order by power(p_lat - c.clat, 2) + power((p_lng - c.clng) * cos(radians(p_lat)), 2)

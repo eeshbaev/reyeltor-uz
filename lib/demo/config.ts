@@ -40,6 +40,7 @@ export const DEMO_CITY_TOTALS: Record<string, number> = {
   navoi: 5,
   nukus: 5,
   termez: 5,
+  urgench: 5,
 };
 
 const CITY_OF_DISTRICT = new Map<string, string>(

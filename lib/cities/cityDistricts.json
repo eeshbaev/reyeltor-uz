@@ -223,5 +223,23 @@
       "Termiz tumani",
       "Uzun"
     ]
+  },
+  "urgench": {
+    "city": [
+      "Urganch"
+    ],
+    "region": [
+      "Bogʻot",
+      "Gurlan",
+      "Qoʻshkoʻpir",
+      "Shovot",
+      "Urganch tumani",
+      "Xazorasp",
+      "Xiva",
+      "Xonqa",
+      "Yangiariq",
+      "Yangibozor",
+      "Tuproqqalʼa"
+    ]
   }
 }

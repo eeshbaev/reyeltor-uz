@@ -13,6 +13,7 @@ import rawAndijan from '@/lib/cities/boundaries/andijan.json';
 import rawBukhara from '@/lib/cities/boundaries/bukhara.json';
 import rawFergana from '@/lib/cities/boundaries/fergana.json';
 import rawNamangan from '@/lib/cities/boundaries/namangan.json';
+import rawNavoi from '@/lib/cities/boundaries/navoi.json';
 import rawQarshi from '@/lib/cities/boundaries/qarshi.json';
 import rawSamarkand from '@/lib/cities/boundaries/samarkand.json';
 import rawDistricts from '@/lib/map/tashkent-districts.json';
@@ -57,6 +58,7 @@ export const OTHER_CITY_DEMOS: Array<{ city: string; district: string; count: nu
   { city: 'navoi', district: 'Navoiy', count: 60, center: [65.3686, 40.103], radiusKm: 4, priceFactor: 0.5 },
   { city: 'nukus', district: 'Nukus', count: 60, center: [59.6103, 42.4602], radiusKm: 4, priceFactor: 0.5 },
   { city: 'termez', district: 'Termiz', count: 60, center: [67.2783, 37.2242], radiusKm: 4, priceFactor: 0.5 },
+  { city: 'urgench', district: 'Urganch', count: 60, center: [60.6333, 41.55], radiusKm: 4, priceFactor: 0.5 },
 ];
 
 const USD_RATE = 12_017;
@@ -102,7 +104,7 @@ function insideRing(lng: number, lat: number, ring: Ring): boolean {
 
 function districtShapes(): Map<string, DistrictShape> {
   const map = new Map<string, DistrictShape>();
-  const features = [rawDistricts, rawSamarkand, rawBukhara, rawNamangan, rawAndijan, rawFergana, rawQarshi].flatMap(
+  const features = [rawDistricts, rawSamarkand, rawBukhara, rawNamangan, rawAndijan, rawFergana, rawQarshi, rawNavoi].flatMap(
     (collection) => (collection as unknown as GeoJSON.FeatureCollection<GeoJSON.Polygon, { name: string }>).features ?? [],
   );
   for (const feature of features) {

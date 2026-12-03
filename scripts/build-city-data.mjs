@@ -31,6 +31,7 @@ const CITIES = {
   navoi: { iso: 'UZ-NW', bbox: '40.06,65.30,40.16,65.44' },
   nukus: { iso: 'UZ-QR', bbox: '42.42,59.54,42.52,59.68' },
   termez: { iso: 'UZ-SU', bbox: '37.18,67.22,37.27,67.36' },
+  urgench: { iso: 'UZ-XO', bbox: '41.52,60.58,41.60,60.70' },
 };
 
 const OVERPASS = [

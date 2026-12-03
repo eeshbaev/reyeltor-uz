@@ -22,6 +22,7 @@ const GEOCODER_CITY_NAME: Record<CityId, string> = {
   navoi: 'Navoi',
   nukus: 'Nukus',
   termez: 'Termez',
+  urgench: 'Urgench',
 };
 
 function pickLang(language: string): string {
