@@ -33,9 +33,10 @@ import { fetchListingEngagement } from '@/lib/growth/listingEngagement';
 import { quickShare } from '@/lib/growth/quickShare';
 import { hapticLight } from '@/lib/haptics';
 import { useFormatPrice } from '@/lib/hooks/useFormatPrice';
-import { fetchAreaMedianPrice, fetchActiveListingCount, fetchListingById, fetchPriceHistory } from '@/lib/hooks/useListings';
+import { fetchActiveListingCount, fetchDistrictComparison, fetchListingById, fetchPriceHistory } from '@/lib/hooks/useListings';
 import { isContactable } from '@/lib/listing';
 import { recordListingEvent } from '@/lib/listingEvents';
+import type { DistrictComparison } from '@/lib/market/districtComparison';
 import { TAB_BAR_CLEARANCE } from '@/lib/navigation/tabBarMetrics';
 import { getPublicPhone } from '@/lib/profile/publicContact';
 import { buildListingSharePayload } from '@/lib/shareListing';
@@ -86,7 +87,7 @@ export const ListingDetailSheet = forwardRef<ListingDetailSheetRef, ListingDetai
   const [listing, setListing] = useState<ListingWithPhotos | null>(null);
   const [priceHistory, setPriceHistory] = useState<PriceHistoryEntry[]>([]);
   const [saveCount, setSaveCount] = useState<number | null>(null);
-  const [medianPrice, setMedianPrice] = useState<number | null>(null);
+  const [comparison, setComparison] = useState<DistrictComparison | null>(null);
   const [descExpanded, setDescExpanded] = useState(false);
   const [historyExpanded, setHistoryExpanded] = useState(false);
   const [activeCount, setActiveCount] = useState(0);
@@ -129,12 +130,10 @@ export const ListingDetailSheet = forwardRef<ListingDetailSheetRef, ListingDetai
         // The map sheet is where most listings are viewed; count it (server dedups per viewer).
         void recordListingEvent(data.id, 'view');
 
-        // Cache median price by district, rooms, type
-        const medianKey = `median_${data.district}_${data.rooms}_${data.type}`;
-        const median = await requestCacheMedium.get(medianKey, () =>
-          fetchAreaMedianPrice(data.district, data.rooms, data.type),
-        );
-        setMedianPrice(median);
+        // Cache the district comparison per listing price and size
+        const comparisonKey = `district_cmp_${data.id}_${data.price}_${data.area_m2}`;
+        const comparisonResult = await requestCacheMedium.get(comparisonKey, () => fetchDistrictComparison(data));
+        setComparison(comparisonResult);
 
         // Cache price history for 5 minutes
         const history = await requestCacheMedium.get(
@@ -284,7 +283,7 @@ export const ListingDetailSheet = forwardRef<ListingDetailSheetRef, ListingDetai
 
               <View style={styles.priceRow}>
                 <ListingStatusOverlay listing={listing} inline />
-                <PriceBadge price={listing.price} medianPrice={medianPrice} />
+                <PriceBadge comparison={comparison} />
               </View>
               <PriceDropReveal price={listing.price} history={priceHistory} />
               <FreshnessLabel listing={listing} />
@@ -349,7 +348,7 @@ export const ListingDetailSheet = forwardRef<ListingDetailSheetRef, ListingDetai
               {agent ? (
                 <View style={[styles.sectionCard, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
                   <AppText variant="h3">{t('listing.agent')}</AppText>
-                  <AgentCard agent={agent} activeCount={activeCount} />
+                  <AgentCard agent={agent} activeCount={activeCount} accountType={listing.seller_type} />
                   <Button
                     label={t('agent.viewProfile')}
                     variant="secondary"

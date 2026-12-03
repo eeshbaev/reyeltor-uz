@@ -39,6 +39,8 @@ export interface User {
   coin_balance: number;
   /** Why the user is here (personalization only — never restricts features). */
   purposes?: UserPurpose[];
+  /** Owner, realtor or agency: self-declared, shown as a badge on listings. */
+  account_type?: AccountType;
   /** Set by the server for people who joined during early access (patch-access-v1.sql). */
   early_member_since?: string | null;
   last_active_at: string;
@@ -47,11 +49,17 @@ export interface User {
 
 export type UserPurpose = 'investor' | 'realtor' | 'rent' | 'buy';
 
+/** Who posts: self-declared on the profile, not verified (patch-trust-v1.sql). */
+export type AccountType = 'owner' | 'realtor' | 'agency';
+export const ACCOUNT_TYPES: readonly AccountType[] = ['owner', 'realtor', 'agency'] as const;
+
 export interface Listing {
   id: string;
   user_id: string;
   price_currency?: PriceCurrency;
   price_original?: number | null;
+  /** The seller's account type, copied by the database (patch-trust-v1.sql). */
+  seller_type?: AccountType;
   type: ListingType;
   category?: ListingCategory;
   property_type?: string | null;
@@ -211,6 +219,8 @@ export interface ListingFilters {
   keywords: string;
   districts: string[];
   mapArea: MapAreaPolygon | null;
+  /** Posted by: everyone, or only owners / realtors / agencies. Optional for searches saved before it existed. */
+  sellerType?: 'all' | AccountType;
 }
 
 export const DEFAULT_FILTERS: ListingFilters = {
@@ -234,6 +244,7 @@ export const DEFAULT_FILTERS: ListingFilters = {
   keywords: '',
   districts: [],
   mapArea: null,
+  sellerType: 'all',
 };
 
 export interface GuestFavoriteSnapshot {

@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { Animated, Platform, Pressable, StyleSheet, TouchableOpacity, View, type ImageStyle, type StyleProp, type ViewStyle } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
+import { AccountTypeBadge } from '@/components/listing/AccountTypeBadge';
 import { FreshnessLabel } from '@/components/listing/FreshnessLabel';
 import { ListingCarousel } from '@/components/listing/ListingCarousel';
 import { ListingFavoriteButton } from '@/components/listing/ListingFavoriteButton';
@@ -261,6 +262,10 @@ function ListingCardComponent({
                 {mapMeta}
               </AppText>
             ) : null}
+            <View style={styles.mapBadges}>
+              <AccountTypeBadge type={listing.seller_type} onImage />
+              <FreshnessLabel listing={listing} compact onImage />
+            </View>
           </View>
         </>
       ) : null}
@@ -303,6 +308,7 @@ function ListingCardComponent({
             <Badge label={`${listing.rooms} ${t('common.rooms')}`} variant="default" />
           ) : null}
           <Badge label={`${listing.area_m2} ${t('common.area')}`} variant="default" />
+          <AccountTypeBadge type={listing.seller_type} />
         </View>
         {!mapCard ? (
           <AppText variant="caption" color="secondary" numberOfLines={1}>
@@ -431,6 +437,7 @@ function createStyles(
       fontSize: typeSize.input,
       letterSpacing: -0.3,
     },
+    mapBadges: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: 4 },
     mapMeta: {
       color: 'rgba(255,255,255,0.88)',
       fontWeight: '500',

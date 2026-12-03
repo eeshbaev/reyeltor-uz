@@ -367,7 +367,12 @@
       "outsideCoverage": "Listings can only be placed in the cities on the map. Move the pin inside a covered city.",
       "photosAllFailed": "None of the photos could be uploaded, so the listing was not published. Check your connection and try again.",
       "photosPartialTitle": "Some photos failed",
-      "publishAnyway": "Publish anyway"
+      "publishAnyway": "Publish anyway",
+      "nearMedian": "Close to the district median",
+      "belowMedian": "{{percent}}% below the district median",
+      "aboveMedian": "{{percent}}% above the district median",
+      "pricePerM2": "{{price}} per m²",
+      "districtMedianBasis": "District median {{price}} per m², based on {{count}} listings"
     },
     "agent": {
       "trustNew": "New agent",
@@ -456,7 +461,8 @@
       "showEmailPubliclyHint": "When off, your email stays on your account but is hidden on listings and your public profile.",
       "exportData": "Export my data",
       "exporting": "Preparing your file…",
-      "exportUnavailable": "Sharing isn't available on this device."
+      "exportUnavailable": "Sharing isn't available on this device.",
+      "termsOfService": "Terms of Service"
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -1147,6 +1153,10 @@
       "exportData": {
         "title": "Couldn't export your data",
         "safe": "Nothing was changed in your account."
+      },
+      "saveAccountType": {
+        "title": "Couldn't save your account type",
+        "safe": "Your previous choice is kept."
       }
     },
     "dealClosed": {
@@ -1214,7 +1224,8 @@
       "share": "Share this app",
       "shareMessage": "Reyeltor-uz — property for rent and sale on a live map in Uzbekistan.",
       "shareFailed": "Couldn't open sharing.",
-      "saveFailed": "Couldn't save this setting."
+      "saveFailed": "Couldn't save this setting.",
+      "sampleListings": "Show sample listings"
     },
     "support": {
       "problemTitle": "Report a problem",
@@ -1274,6 +1285,49 @@
       "mapDataBody": "Map tiles and place data come from the services named above and OpenStreetMap contributors (Open Database Licence).",
       "developerTitle": "Developer",
       "developerBody": "Reyeltor-uz is developed and published by {{name}}."
+    },
+    "accountType": {
+      "postedBy": "Posted by",
+      "everyone": "Everyone",
+      "owner": "Owner",
+      "realtor": "Realtor",
+      "agency": "Agency",
+      "profileTitle": "I post as",
+      "profileHint": "Shown on your listings so buyers know who they are dealing with. You can change it any time."
+    },
+    "samples": {
+      "inviteTitle": "Few real listings in {{city}} yet",
+      "inviteBody": "Post yours and be among the first here. Your first listing is free, and new accounts get 50 bonus coins.",
+      "hide": "Hide samples",
+      "show": "Show samples",
+      "post": "Post a listing",
+      "dismiss": "Dismiss"
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "These terms apply when you use Reyeltor-uz. By creating an account or posting a listing you agree to them. If you do not agree, please do not use the app.",
+      "aboutTitle": "What Reyeltor-uz is",
+      "aboutBody": "Reyeltor-uz is a map where people publish and find property listings in Uzbekistan. Reyeltor-uz does not act as a realtor, does not own the listed properties, and is not a party to any deal between users.",
+      "accountsTitle": "Your account",
+      "accountsBody": "Use your own details and keep your login secure. One account per person. Your account type (owner, realtor or agency) is chosen by you and is not checked by Reyeltor-uz.",
+      "listingsTitle": "Your listings",
+      "listingsBody": "Only post property that you own or are allowed to offer. Give an accurate price, location, size and description, and use photos you have the right to use. Keep availability up to date: listings are archived if they are not confirmed or edited for 90 days.",
+      "prohibitedTitle": "Not allowed",
+      "prohibitedBody": "Fake or duplicate listings, prices meant only to attract calls, other people's photos without permission, spam, misleading or illegal content, harassing other users, and copying or collecting other users' data.",
+      "coinsTitle": "Coins",
+      "coinsBody": "Coins are in-app credits used to publish listings. They have no cash value and cannot be exchanged, transferred or refunded. Current costs are always shown in the app before you publish.",
+      "samplesTitle": "Sample listings",
+      "samplesBody": "Listings marked \"Namuna\" are samples that show how listings look. They are not real offers and cannot be contacted. You can hide them in Settings.",
+      "pricesTitle": "Prices and market information",
+      "pricesBody": "Prices are asking prices set by sellers. District medians are calculated from listings in the app, not from completed sales, and are not a valuation. Currency conversions use the Central Bank rate and are approximate.",
+      "dealsTitle": "Deals between users",
+      "dealsBody": "Reyeltor-uz does not verify properties, documents or users. Check ownership documents and the other person's identity before paying anything. Any agreement is between you and the other user.",
+      "removalTitle": "Removing content and accounts",
+      "removalBody": "We may remove listings or suspend accounts that break these terms or that users report and we confirm. You can delete your account at any time in Settings.",
+      "liabilityTitle": "Liability",
+      "liabilityBody": "The app is provided as it is. To the extent the law of the Republic of Uzbekistan allows, Reyeltor-uz is not responsible for losses arising from listings, deals between users, or interruptions of the service.",
+      "changesTitle": "Changes and contact",
+      "changesBody": "We may update these terms. If the changes are significant, we will tell you in the app. These terms are governed by the law of the Republic of Uzbekistan. Questions: write to us."
     }
   }
 }

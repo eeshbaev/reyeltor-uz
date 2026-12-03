@@ -1,13 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { AccountTypeBadge } from '@/components/listing/AccountTypeBadge';
 import { Avatar } from '@/components/ui/Avatar';
 import { Text } from '@/components/ui/Text';
 import { radius } from '@/lib/design/radius';
 import { formatDate } from '@/lib/format';
 import { resolveAvatarSource } from '@/lib/profile/avatar';
 import { colors, fontSize, spacing } from '@/lib/theme';
-import type { User } from '@/types';
+import type { AccountType, User } from '@/types';
 
 interface AgentCardProps {
   agent: Pick<
@@ -24,9 +25,11 @@ interface AgentCardProps {
     | 'avg_days_on_market'
   >;
   activeCount?: number;
+  /** The seller's self-declared account type (from the listing). */
+  accountType?: AccountType;
 }
 
-export function AgentCard({ agent, activeCount = 0 }: AgentCardProps) {
+export function AgentCard({ agent, activeCount = 0, accountType }: AgentCardProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
 
@@ -35,6 +38,7 @@ export function AgentCard({ agent, activeCount = 0 }: AgentCardProps) {
       <Avatar name={agent.full_name} size={56} source={resolveAvatarSource(agent.avatar_url)} />
       <View style={styles.info}>
         <Text style={styles.name}>{agent.full_name}</Text>
+        <AccountTypeBadge type={accountType} />
         <Text style={styles.meta}>
           {t('common.memberSince')} {formatDate(agent.created_at, i18n.language)}
         </Text>

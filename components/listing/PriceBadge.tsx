@@ -4,31 +4,50 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { radius } from '@/lib/design/radius';
 import { spacing } from '@/lib/design/spacing';
+import { useFormatPrice } from '@/lib/hooks/useFormatPrice';
+import type { DistrictComparison } from '@/lib/market/districtComparison';
 import { useTheme } from '@/lib/theme';
 
 interface PriceBadgeProps {
-  price: number;
-  medianPrice: number | null;
+  comparison: DistrictComparison | null;
 }
 
-export function PriceBadge({ price, medianPrice }: PriceBadgeProps) {
+/**
+ * Price per m² against the district median of comparable listings, with the sample size.
+ * Hidden when there are too few comparable listings (see lib/market/districtComparison.ts).
+ */
+export function PriceBadge({ comparison }: PriceBadgeProps) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const { formatPrice } = useFormatPrice();
   const styles = useMemo(() => createStyles(theme), [theme]);
 
-  if (!medianPrice || medianPrice === 0) return null;
+  if (!comparison) return null;
 
-  const diff = ((price - medianPrice) / medianPrice) * 100;
-  const percent = Math.abs(Math.round(diff));
-
-  if (percent < 3) return null;
-
-  const isBelow = diff < 0;
+  const { diffPercent, count } = comparison;
+  const percent = Math.abs(diffPercent);
+  const near = percent < 3;
+  const isBelow = diffPercent < 0;
+  const label = near
+    ? t('listing.nearMedian')
+    : isBelow
+      ? t('listing.belowMedian', { percent })
+      : t('listing.aboveMedian', { percent });
 
   return (
-    <View style={[styles.badge, isBelow ? styles.below : styles.above]}>
-      <AppText variant="caption" style={[styles.text, isBelow ? styles.belowText : styles.aboveText]}>
-        {isBelow ? t('listing.belowAvg', { percent }) : t('listing.aboveAvg', { percent })}
+    <View style={styles.wrap}>
+      <View style={[styles.badge, near ? styles.neutral : isBelow ? styles.below : styles.above]}>
+        <AppText
+          variant="caption"
+          style={[styles.text, near ? styles.neutralText : isBelow ? styles.belowText : styles.aboveText]}
+        >
+          {label}
+        </AppText>
+      </View>
+      <AppText variant="micro" color="secondary">
+        {t('listing.pricePerM2', { price: formatPrice(Math.round(comparison.listingPerM2)) })}
+        {' · '}
+        {t('listing.districtMedianBasis', { price: formatPrice(Math.round(comparison.medianPerM2)), count })}
       </AppText>
     </View>
   );
@@ -36,6 +55,7 @@ export function PriceBadge({ price, medianPrice }: PriceBadgeProps) {
 
 function createStyles(theme: ReturnType<typeof useTheme>) {
   return StyleSheet.create({
+    wrap: { gap: spacing.xs },
     badge: {
       alignSelf: 'flex-start',
       paddingHorizontal: spacing.sm + 2,
@@ -44,8 +64,10 @@ function createStyles(theme: ReturnType<typeof useTheme>) {
     },
     below: { backgroundColor: theme.colors.successSurface },
     above: { backgroundColor: theme.colors.warningSurface },
+    neutral: { backgroundColor: theme.colors.surface },
     text: { fontWeight: '600' },
     belowText: { color: theme.colors.success },
     aboveText: { color: theme.colors.warning },
+    neutralText: { color: theme.colors.secondary },
   });
 }

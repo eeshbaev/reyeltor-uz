@@ -12,6 +12,7 @@ export type FailedAction =
   | 'saveProfile'
   | 'saveAvatar'
   | 'savePurposes'
+  | 'saveAccountType'
   | 'publishListing'
   | 'updateListing'
   | 'updatePrice'

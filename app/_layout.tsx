@@ -132,6 +132,7 @@ export default function RootLayout() {
                     <Stack.Screen name="profile/coins" options={{ headerShown: false }} />
                     <Stack.Screen name="profile/listing-performance" options={{ headerShown: false }} />
                     <Stack.Screen name="profile/privacy" options={{ headerShown: false }} />
+                    <Stack.Screen name="profile/terms" options={{ headerShown: false }} />
                     <Stack.Screen name="profile/about" options={{ headerShown: false }} />
                     <Stack.Screen name="profile/settings" options={{ headerShown: false }} />
                     <Stack.Screen name="profile/feedback" options={{ headerShown: false }} />

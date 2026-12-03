@@ -367,7 +367,12 @@
       "outsideCoverage": "İlanlar yalnızca haritadaki şehirlere eklenebilir. İşaretçiyi kapsanan bir şehrin içine taşıyın.",
       "photosAllFailed": "Hiçbir fotoğraf yüklenemedi, bu yüzden ilan yayımlanmadı. Bağlantınızı kontrol edip tekrar deneyin.",
       "photosPartialTitle": "Bazı fotoğraflar yüklenemedi",
-      "publishAnyway": "Yine de yayımla"
+      "publishAnyway": "Yine de yayımla",
+      "nearMedian": "İlçe medyanına yakın",
+      "belowMedian": "İlçe medyanının %{{percent}} altında",
+      "aboveMedian": "İlçe medyanının %{{percent}} üstünde",
+      "pricePerM2": "m² başına {{price}}",
+      "districtMedianBasis": "İlçe medyanı m² başına {{price}}, {{count}} ilana göre"
     },
     "agent": {
       "trustNew": "Yeni Acenta",
@@ -456,7 +461,8 @@
       "showEmailPubliclyHint": "Kapalıyken e-postanız hesabınızda kalır ancak ilanlarda ve herkese açık profilinizde gizlenir.",
       "exportData": "Verilerimi dışa aktar",
       "exporting": "Dosyanız hazırlanıyor…",
-      "exportUnavailable": "Bu cihazda paylaşım kullanılamıyor."
+      "exportUnavailable": "Bu cihazda paylaşım kullanılamıyor.",
+      "termsOfService": "Kullanım Koşulları"
     },
     "privacy": {
       "title": "Gizlilik Politikası",
@@ -1147,6 +1153,10 @@
       "exportData": {
         "title": "Verileriniz dışa aktarılamadı",
         "safe": "Hesabınızda hiçbir şey değişmedi."
+      },
+      "saveAccountType": {
+        "title": "Hesap türü kaydedilemedi",
+        "safe": "Önceki seçiminiz korundu."
       }
     },
     "dealClosed": {
@@ -1214,7 +1224,8 @@
       "share": "Uygulamayı paylaş",
       "shareMessage": "Reyeltor-uz — Özbekistan’da kiralık ve satılık gayrimenkul, canlı haritada.",
       "shareFailed": "Paylaşım açılamadı.",
-      "saveFailed": "Bu ayar kaydedilemedi."
+      "saveFailed": "Bu ayar kaydedilemedi.",
+      "sampleListings": "Örnek ilanları göster"
     },
     "support": {
       "problemTitle": "Sorun bildir",
@@ -1274,6 +1285,49 @@
       "mapDataBody": "Harita karoları ve yer verileri yukarıda adı geçen hizmetlerden ve OpenStreetMap katkıcılarından gelir (Open Database License).",
       "developerTitle": "Geliştirici",
       "developerBody": "Reyeltor-uz, {{name}} tarafından geliştirilmiş ve yayınlanmıştır."
+    },
+    "accountType": {
+      "postedBy": "İlanı veren",
+      "everyone": "Herkes",
+      "owner": "Mal sahibi",
+      "realtor": "Emlakçı",
+      "agency": "Ajans",
+      "profileTitle": "İlan veren olarak",
+      "profileHint": "İlanlarınızda gösterilir, alıcılar kiminle görüştüğünü bilir. İstediğiniz zaman değiştirebilirsiniz."
+    },
+    "samples": {
+      "inviteTitle": "{{city}} için henüz az gerçek ilan var",
+      "inviteBody": "İlanınızı verin ve burada ilklerden olun. İlk ilanınız ücretsiz, yeni hesaplar 50 bonus jeton alır.",
+      "hide": "Örnekleri gizle",
+      "show": "Örnekleri göster",
+      "post": "İlan ver",
+      "dismiss": "Kapat"
+    },
+    "terms": {
+      "title": "Kullanım Koşulları",
+      "intro": "Bu koşullar Reyeltor-uz'u kullandığınızda geçerlidir. Hesap oluşturarak veya ilan vererek bunları kabul edersiniz. Kabul etmiyorsanız lütfen uygulamayı kullanmayın.",
+      "aboutTitle": "Reyeltor-uz nedir",
+      "aboutBody": "Reyeltor-uz, Özbekistan'da emlak ilanlarının yayımlandığı ve bulunduğu bir haritadır. Reyeltor-uz emlakçı olarak hareket etmez, ilandaki mülklerin sahibi değildir ve kullanıcılar arasındaki anlaşmaların tarafı değildir.",
+      "accountsTitle": "Hesabınız",
+      "accountsBody": "Kendi bilgilerinizi kullanın ve giriş bilgilerinizi güvende tutun. Kişi başına bir hesap. Hesap türünüzü (mal sahibi, emlakçı veya ajans) siz seçersiniz; Reyeltor-uz bunu doğrulamaz.",
+      "listingsTitle": "İlanlarınız",
+      "listingsBody": "Yalnızca sahibi olduğunuz veya sunmaya yetkili olduğunuz mülkleri ilan edin. Fiyat, konum, alan ve açıklamayı doğru verin ve kullanma hakkınız olan fotoğrafları kullanın. Müsaitliği güncel tutun: 90 gün boyunca onaylanmayan veya düzenlenmeyen ilanlar arşivlenir.",
+      "prohibitedTitle": "Yasak olanlar",
+      "prohibitedBody": "Sahte veya mükerrer ilanlar, yalnızca arama çekmek için verilen fiyatlar, izinsiz başkalarının fotoğrafları, spam, yanıltıcı veya yasa dışı içerik, kullanıcıları taciz etmek, diğer kullanıcıların verilerini kopyalamak veya toplamak.",
+      "coinsTitle": "Jetonlar",
+      "coinsBody": "Jetonlar ilan yayımlamak için kullanılan uygulama içi kredilerdir. Nakit değerleri yoktur; takas edilemez, devredilemez ve iade edilemez. Güncel maliyetler yayımlamadan önce uygulamada her zaman gösterilir.",
+      "samplesTitle": "Örnek ilanlar",
+      "samplesBody": "\"Namuna\" etiketli ilanlar, ilanların nasıl göründüğünü gösteren örneklerdir. Gerçek teklif değildir ve iletişime geçilemez. Ayarlar'dan gizleyebilirsiniz.",
+      "pricesTitle": "Fiyatlar ve piyasa bilgisi",
+      "pricesBody": "Fiyatlar satıcıların istediği fiyatlardır. İlçe medyanları tamamlanmış satışlardan değil uygulamadaki ilanlardan hesaplanır ve bir değerleme değildir. Döviz çevirileri Merkez Bankası kuruyla yapılır ve yaklaşıktır.",
+      "dealsTitle": "Kullanıcılar arasındaki anlaşmalar",
+      "dealsBody": "Reyeltor-uz mülkleri, belgeleri veya kullanıcıları doğrulamaz. Herhangi bir ödeme yapmadan önce tapu belgelerini ve karşı tarafın kimliğini kontrol edin. Her anlaşma siz ve diğer kullanıcı arasındadır.",
+      "removalTitle": "İçeriğin ve hesapların kaldırılması",
+      "removalBody": "Bu koşulları ihlal eden veya kullanıcıların bildirdiği ve bizim doğruladığımız ilanları kaldırabilir veya hesapları askıya alabiliriz. Hesabınızı istediğiniz zaman Ayarlar'dan silebilirsiniz.",
+      "liabilityTitle": "Sorumluluk",
+      "liabilityBody": "Uygulama olduğu gibi sunulur. Özbekistan Cumhuriyeti yasalarının izin verdiği ölçüde Reyeltor-uz; ilanlardan, kullanıcılar arasındaki anlaşmalardan veya hizmet kesintilerinden doğan kayıplardan sorumlu değildir.",
+      "changesTitle": "Değişiklikler ve iletişim",
+      "changesBody": "Bu koşulları güncelleyebiliriz. Önemli değişiklikleri uygulamada bildiririz. Bu koşullar Özbekistan Cumhuriyeti yasalarına tabidir. Sorularınız için bize yazın."
     }
   }
 }

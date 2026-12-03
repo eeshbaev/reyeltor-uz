@@ -1,13 +1,14 @@
 import { attachListingPhotos } from '@/lib/attachListingPhotos';
 import {
   getDemoAgentListings,
-  getDemoAreaMedianPrice,
   getDemoListingById,
+  getDemoListings,
   getDemoPriceHistory,
   isDemoId,
 } from '@/lib/demo';
+import { computeDistrictComparison, type ComparableListing, type DistrictComparison } from '@/lib/market/districtComparison';
 import { fetchPublicProfile } from '@/lib/profile/publicProfiles';
-import { shouldUseDemoData, supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase';
 import type { ListingWithPhotos, PriceHistoryEntry } from '@/types';
 
 export async function fetchListingById(id: string): Promise<ListingWithPhotos | null> {
@@ -79,32 +80,29 @@ export async function fetchActiveListingCount(userId: string): Promise<number> {
   }
 }
 
-export async function fetchAreaMedianPrice(
-  district: string,
-  rooms: number,
-  type: string,
-): Promise<number | null> {
-  if (shouldUseDemoData()) return getDemoAreaMedianPrice(district, rooms, type);
-
+/**
+ * Price per m² against the district median. Real listings are compared only with real listings
+ * (never with samples); sample listings are compared with other samples.
+ */
+export async function fetchDistrictComparison(listing: ListingWithPhotos): Promise<DistrictComparison | null> {
+  if (isDemoId(listing.id)) {
+    return computeDistrictComparison(listing, getDemoListings().filter((l) => l.status === 'active'));
+  }
   try {
     const { data, error } = await supabase
       .from('listings')
-      .select('price')
-      .eq('district', district)
-      .eq('rooms', rooms)
-      .eq('type', type)
-      .eq('status', 'active');
-
-    if (error || !data || data.length === 0) {
-      return getDemoAreaMedianPrice(district, rooms, type);
-    }
-
-    const prices = data.map((row) => row.price).sort((a, b) => a - b);
-    const mid = Math.floor(prices.length / 2);
-    return prices.length % 2 === 0 ? (prices[mid - 1] + prices[mid]) / 2 : prices[mid];
+      .select('id, price, area_m2, district, type, category')
+      .eq('district', listing.district)
+      .eq('type', listing.type)
+      .eq('status', 'active')
+      .gt('area_m2', 0)
+      .neq('id', listing.id)
+      .limit(500);
+    if (error || !data) return null;
+    return computeDistrictComparison(listing, data as ComparableListing[]);
   } catch (err) {
-    console.error('Unexpected error fetching area median price:', err);
-    return getDemoAreaMedianPrice(district, rooms, type);
+    console.error('Unexpected error fetching district comparison:', err);
+    return null;
   }
 }
 

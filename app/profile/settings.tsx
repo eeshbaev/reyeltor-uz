@@ -14,6 +14,7 @@ import { ScrollView } from '@/components/ui/GestureScrollView';
 import { showToast } from '@/components/ui/Toast';
 import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/lib/constants';
 import { useAuth } from '@/lib/context/AuthContext';
+import { useListingsCache } from '@/lib/context/ListingsContext';
 import { radius } from '@/lib/design/radius';
 import { spacing } from '@/lib/design/spacing';
 import { useContentColumn } from '@/lib/design/windowClass';
@@ -61,6 +62,7 @@ export default function SettingsScreen() {
   const [langOpen, setLangOpen] = useState(false);
   const [appearance, setAppearance] = useState<AppearanceMode>('system');
   const [haptics, setHaptics] = useState(true);
+  const { showSamples, setShowSamples } = useListingsCache();
   const [permissions, setPermissions] = useState<PermissionStatus | null>(null);
   const [exporting, setExporting] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -181,6 +183,13 @@ export default function SettingsScreen() {
             label={t('settings.haptics')}
             trailing={<Switch value={haptics} onValueChange={toggleHaptics} accessibilityLabel={t('settings.haptics')} />}
           />
+          <ProfileMenuRow
+            icon="images-outline"
+            label={t('settings.sampleListings')}
+            trailing={
+              <Switch value={showSamples} onValueChange={setShowSamples} accessibilityLabel={t('settings.sampleListings')} />
+            }
+          />
         </Group>
 
         {session?.user?.id ? <NotificationPreferencesSection userId={session.user.id} /> : null}
@@ -212,6 +221,7 @@ export default function SettingsScreen() {
 
         <Group title={t('settings.privacyData')}>
           <ProfileMenuRow icon="shield-checkmark-outline" label={t('profile.privacyPolicy')} onPress={() => router.push('/profile/privacy')} />
+          <ProfileMenuRow icon="document-text-outline" label={t('profile.termsOfService')} onPress={() => router.push('/profile/terms')} />
           {session?.user?.id ? (
             <ProfileMenuRow
               icon="download-outline"

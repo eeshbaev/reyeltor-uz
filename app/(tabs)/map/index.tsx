@@ -13,6 +13,7 @@ import { CurrencyToggle } from '@/components/map/CurrencyToggle';
 import { DrawAreaButton } from '@/components/map/DrawAreaButton';
 import { FilterButton } from '@/components/map/FilterButton';
 import { FilterSheet } from '@/components/map/FilterSheet';
+import { FIRST_LISTER_THRESHOLD, FirstListerInvite } from '@/components/map/FirstListerInvite';
 import { MapListingCarousel, MAP_LISTING_CAROUSEL_HEIGHT, mapListingCarouselBottomOffset } from '@/components/map/MapListingCarousel';
 import { MapNoResultsOverlay } from '@/components/map/MapNoResultsOverlay';
 import { MapView, type MapViewRef } from '@/components/map/MapView';
@@ -60,7 +61,8 @@ export default function MapScreen() {
   const sheetRef = useRef<BottomSheet>(null);
   const mapRef = useRef<MapViewRef>(null);
   const detailRef = useRef<ListingDetailSheetRef>(null);
-  const { filters, setFilters, resetFilters, mapPoints, regionalMapPoints, allListings, filteredListings, usdRate, loading, loadListingsIfNeeded, liveFetchFailed, refetch, city, setCity, cityReady } = useListingsCache();
+  const { filters, setFilters, resetFilters, mapPoints, regionalMapPoints, allListings, filteredListings, usdRate, loading, loadListingsIfNeeded, liveFetchFailed, refetch, city, setCity, cityReady, showSamples, setShowSamples, realListingCount } = useListingsCache();
+  const [inviteDismissed, setInviteDismissed] = useState(false);
   // New listings matching the latest map search are pushed (Favorites → Searches shows it).
   useLastSearchSync();
 
@@ -577,6 +579,17 @@ export default function MapScreen() {
             <AppText variant="caption">{t('demo.liveUnavailable')}</AppText>
           </FrostedView>
         </Pressable>
+      ) : null}
+
+      {!liveFetchFailed && !mapChromeHidden && !drawMode && !inviteDismissed && realListingCount < FIRST_LISTER_THRESHOLD ? (
+        <FirstListerInvite
+          style={[styles.liveNotice, { bottom: zoomControlsBottom }]}
+          cityName={t(`cities.${city}`)}
+          showSamples={showSamples}
+          onPost={() => router.push('/(tabs)/post')}
+          onToggleSamples={() => setShowSamples(!showSamples)}
+          onDismiss={() => setInviteDismissed(true)}
+        />
       ) : null}
 
       {showZoomControls ? (

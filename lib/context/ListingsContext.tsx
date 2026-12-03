@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState, type AppStateStatus } from 'react-native';
 import { attachListingPhotos } from '@/lib/attachListingPhotos';
 import { listingCache } from '@/lib/cache/listingMemoryCache';
-import { DEFAULT_CITY, isCityId, type CityId } from '@/lib/cities';
+import { cityOfListing, DEFAULT_CITY, isCityId, type CityId } from '@/lib/cities';
 import { getDemoListings, isDemoId } from '@/lib/demo';
 import { DEMO_INVENTORY_MODE, selectDemoListings } from '@/lib/demo/config';
 import { fetchCbuUsdRate } from '@/lib/exchange/cbuRate';
@@ -17,6 +17,7 @@ import {
   syncMarketCostsForRate,
   syncMarketData,
 } from '@/lib/market/marketDataSync';
+import { readSampleListings, saveSampleListings } from '@/lib/preferences';
 import { supabase, shouldUseDemoData } from '@/lib/supabase';
 import { DEFAULT_FILTERS, type ListingFilters, type ListingWithPhotos, type MapListingPoint } from '@/types';
 
@@ -44,6 +45,11 @@ interface ListingsContextValue {
   /** True when the last attempt to load real listings failed (only demo listings, if any, are shown). */
   liveFetchFailed: boolean;
   usdRate: number;
+  /** Sample ("Namuna") listings are shown; the user can switch them off. */
+  showSamples: boolean;
+  setShowSamples: (show: boolean) => void;
+  /** Real (non-sample) listings in the selected city. */
+  realListingCount: number;
 }
 
 const ListingsContext = createContext<ListingsContextValue | null>(null);
@@ -327,14 +333,34 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
     };
   }, [fetchListings, refreshMarketData, refreshUsdRate]);
 
+  const [showSamples, setShowSamplesState] = useState(true);
+  useEffect(() => {
+    void readSampleListings().then(setShowSamplesState);
+  }, []);
+  const setShowSamples = useCallback((show: boolean) => {
+    setShowSamplesState(show);
+    void saveSampleListings(show);
+  }, []);
+
+  // With samples off, only real listings reach the map, lists and filters.
+  const visibleListings = useMemo(
+    () => (showSamples ? allListings : allListings.filter((l) => !isDemoId(l.id))),
+    [allListings, showSamples],
+  );
+
+  const realListingCount = useMemo(
+    () => allListings.filter((l) => !isDemoId(l.id) && cityOfListing(l) === city).length,
+    [allListings, city],
+  );
+
   const filteredListings = useMemo(
-    () => applyClientFilters(allListings, filters, usdRate),
-    [allListings, filters, usdRate],
+    () => applyClientFilters(visibleListings, filters, usdRate),
+    [visibleListings, filters, usdRate],
   );
 
   const regionalMapPoints: MapListingPoint[] = useMemo(
     () =>
-      applyClientFilters(allListings, filters, usdRate, { anyCity: true }).map((l) => ({
+      applyClientFilters(visibleListings, filters, usdRate, { anyCity: true }).map((l) => ({
         id: l.id,
         lat: l.lat,
         lng: l.lng,
@@ -343,7 +369,7 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
         rooms: l.rooms,
         is_featured: l.is_featured,
       })),
-    [allListings, filters, usdRate],
+    [visibleListings, filters, usdRate],
   );
 
   const mapPoints: MapListingPoint[] = useMemo(
@@ -362,7 +388,7 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
-      allListings,
+      allListings: visibleListings,
       filteredListings,
       mapPoints,
       regionalMapPoints,
@@ -379,8 +405,11 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
       isDemo: useDemo || allListings.some((l) => isDemoId(l.id)),
       liveFetchFailed,
       usdRate,
+      showSamples,
+      setShowSamples,
+      realListingCount,
     }),
-    [allListings, filteredListings, mapPoints, regionalMapPoints, loading, filters, setFilters, city, setCity, cityReady, fetchListings, useDemo, usdRate, loadListingsIfNeeded, upsertListing, liveFetchFailed],
+    [allListings, visibleListings, showSamples, setShowSamples, realListingCount, filteredListings, mapPoints, regionalMapPoints, loading, filters, setFilters, city, setCity, cityReady, fetchListings, useDemo, usdRate, loadListingsIfNeeded, upsertListing, liveFetchFailed],
   );
 
   return <ListingsContext.Provider value={value}>{children}</ListingsContext.Provider>;

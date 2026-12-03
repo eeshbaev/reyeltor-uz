@@ -6,6 +6,7 @@ export type AppearanceMode = 'system' | 'light' | 'dark';
 
 export const APPEARANCE_KEY = '@reyeltor/appearance';
 export const HAPTICS_KEY = '@reyeltor/haptics';
+export const SAMPLE_LISTINGS_KEY = '@reyeltor/sample-listings';
 
 function isAppearance(value: string | null): value is AppearanceMode {
   return value === 'system' || value === 'light' || value === 'dark';
@@ -39,6 +40,15 @@ export async function readHaptics(): Promise<boolean> {
 export async function saveHaptics(enabled: boolean): Promise<void> {
   setHapticsEnabled(enabled);
   await AsyncStorage.setItem(HAPTICS_KEY, enabled ? 'on' : 'off');
+}
+
+/** Sample ("Namuna") listings show how listings look until real ones fill the map. On unless turned off. */
+export async function readSampleListings(): Promise<boolean> {
+  return (await AsyncStorage.getItem(SAMPLE_LISTINGS_KEY).catch(() => null)) !== 'off';
+}
+
+export async function saveSampleListings(enabled: boolean): Promise<void> {
+  await AsyncStorage.setItem(SAMPLE_LISTINGS_KEY, enabled ? 'on' : 'off');
 }
 
 /** Startup: restore the saved appearance and haptics choice. */

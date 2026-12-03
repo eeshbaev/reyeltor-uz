@@ -367,7 +367,12 @@
       "outsideCoverage": "房源只能发布在地图上的城市内。请将标记移动到已覆盖的城市中。",
       "photosAllFailed": "照片全部上传失败，因此未发布房源。请检查网络后重试。",
       "photosPartialTitle": "部分照片上传失败",
-      "publishAnyway": "仍然发布"
+      "publishAnyway": "仍然发布",
+      "nearMedian": "接近区域中位数",
+      "belowMedian": "低于区域中位数 {{percent}}%",
+      "aboveMedian": "高于区域中位数 {{percent}}%",
+      "pricePerM2": "每平方米 {{price}}",
+      "districtMedianBasis": "区域中位数每平方米 {{price}}，基于 {{count}} 套房源"
     },
     "agent": {
       "trustNew": "新代理",
@@ -456,7 +461,8 @@
       "showEmailPubliclyHint": "关闭后，邮箱仍保留在账户中，但不会在房源和公开资料中显示。",
       "exportData": "导出我的数据",
       "exporting": "正在准备文件…",
-      "exportUnavailable": "此设备不支持分享。"
+      "exportUnavailable": "此设备不支持分享。",
+      "termsOfService": "服务条款"
     },
     "privacy": {
       "title": "隐私政策",
@@ -1146,6 +1152,10 @@
       "exportData": {
         "title": "无法导出数据",
         "safe": "您的账户没有任何更改。"
+      },
+      "saveAccountType": {
+        "title": "无法保存账户类型",
+        "safe": "已保留您之前的选择。"
       }
     },
     "dealClosed": {
@@ -1212,7 +1222,8 @@
       "share": "分享应用",
       "shareMessage": "Reyeltor-uz — 乌兹别克斯坦租售房源，实时地图。",
       "shareFailed": "无法打开分享。",
-      "saveFailed": "无法保存此设置。"
+      "saveFailed": "无法保存此设置。",
+      "sampleListings": "显示示例房源"
     },
     "support": {
       "problemTitle": "报告问题",
@@ -1272,6 +1283,49 @@
       "mapDataBody": "地图图块和地点数据来自上方所列服务以及 OpenStreetMap 贡献者（Open Database License）。",
       "developerTitle": "开发者",
       "developerBody": "Reyeltor-uz 由 {{name}} 开发并发布。"
+    },
+    "accountType": {
+      "postedBy": "发布者",
+      "everyone": "全部",
+      "owner": "业主",
+      "realtor": "经纪人",
+      "agency": "中介公司",
+      "profileTitle": "我的发布身份",
+      "profileHint": "会显示在您的房源上，让买家了解对方身份。可随时更改。"
+    },
+    "samples": {
+      "inviteTitle": "{{city}}的真实房源还不多",
+      "inviteBody": "发布您的房源，成为这里最早的一批。首条房源免费，新账户可获得 50 个奖励金币。",
+      "hide": "隐藏示例",
+      "show": "显示示例",
+      "post": "发布房源",
+      "dismiss": "关闭"
+    },
+    "terms": {
+      "title": "服务条款",
+      "intro": "使用 Reyeltor-uz 即适用本条款。创建账户或发布房源即表示您同意本条款。如不同意，请勿使用本应用。",
+      "aboutTitle": "Reyeltor-uz 是什么",
+      "aboutBody": "Reyeltor-uz 是一张供用户在乌兹别克斯坦发布和查找房产信息的地图。Reyeltor-uz 不担任房产经纪人，不拥有所列房产，也不是用户之间任何交易的一方。",
+      "accountsTitle": "您的账户",
+      "accountsBody": "请使用您本人的信息并妥善保管登录信息。每人限一个账户。账户类型（业主、经纪人或中介公司）由您自行选择，Reyeltor-uz 不做核实。",
+      "listingsTitle": "您的房源",
+      "listingsBody": "只发布您拥有或有权出售/出租的房产。请如实填写价格、位置、面积和描述，并使用您有权使用的照片。请保持房源状态最新：90 天内未确认或未编辑的房源将被归档。",
+      "prohibitedTitle": "禁止行为",
+      "prohibitedBody": "虚假或重复房源、仅为吸引来电的价格、未经许可使用他人照片、垃圾信息、误导性或违法内容、骚扰其他用户、复制或收集其他用户的数据。",
+      "coinsTitle": "金币",
+      "coinsBody": "金币是用于发布房源的应用内额度，没有现金价值，不能兑换、转让或退款。发布前应用内始终会显示当前费用。",
+      "samplesTitle": "示例房源",
+      "samplesBody": "标有“Namuna”的房源是展示房源样式的示例，不是真实房源，无法联系。您可以在设置中隐藏它们。",
+      "pricesTitle": "价格与市场信息",
+      "pricesBody": "价格为卖家的要价。区域中位数根据应用内的房源计算，并非成交价格，也不构成估值。货币换算采用中央银行汇率，仅供参考。",
+      "dealsTitle": "用户之间的交易",
+      "dealsBody": "Reyeltor-uz 不核实房产、文件或用户。付款前请核实产权文件和对方身份。任何协议均由您与对方用户自行达成。",
+      "removalTitle": "删除内容和账户",
+      "removalBody": "对于违反本条款或经用户举报并经我们确认的房源，我们可删除房源或暂停账户。您可随时在设置中删除账户。",
+      "liabilityTitle": "责任",
+      "liabilityBody": "本应用按现状提供。在乌兹别克斯坦共和国法律允许的范围内，Reyeltor-uz 不对因房源、用户之间的交易或服务中断造成的损失负责。",
+      "changesTitle": "变更与联系",
+      "changesBody": "我们可能会更新本条款。如有重大变更，我们会在应用内通知您。本条款受乌兹别克斯坦共和国法律管辖。如有疑问，请给我们写信。"
     }
   }
 }

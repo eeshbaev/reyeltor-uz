@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CommercialFilterFields } from '@/components/filters/CommercialFilterFields';
+import { FilterSection } from '@/components/filters/FilterSection';
 import { FilterSegmentedControl } from '@/components/filters/FilterSegmentedControl';
 import { ResidentialFilterFields } from '@/components/filters/ResidentialFilterFields';
 import { AppText } from '@/components/ui/AppText';
@@ -224,6 +225,22 @@ export const FilterSheet = forwardRef<BottomSheet, FilterSheetProps>(
               activeTextColor={categoryOnAccent}
             />
           </View>
+
+          <FilterSection title={t('accountType.postedBy')}>
+            <FilterSegmentedControl
+              options={[
+                { value: 'all' as const, label: t('accountType.everyone') },
+                { value: 'owner' as const, label: t('accountType.owner') },
+                { value: 'realtor' as const, label: t('accountType.realtor') },
+                { value: 'agency' as const, label: t('accountType.agency') },
+              ]}
+              value={filters.sellerType ?? 'all'}
+              onChange={(sellerType) => onChange({ ...filters, sellerType: sellerType ?? 'all' })}
+              allowDeselect={false}
+              activeColor={categoryAccent}
+              activeTextColor={categoryOnAccent}
+            />
+          </FilterSection>
 
           {filters.category === 'residential' ? (
             <ResidentialFilterFields key="residential-filters" filters={filters} onChange={onChange} usdRate={usdRate} />

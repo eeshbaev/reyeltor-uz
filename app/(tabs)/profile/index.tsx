@@ -7,6 +7,7 @@ import { EarlyMemberBadge } from '@/components/access/EarlyMemberBadge';
 import { GuestPrompt } from '@/components/auth/GuestPrompt';
 import { LanguageTopBar } from '@/components/i18n/LanguageTopBar';
 import { TAB_BAR_CLEARANCE } from '@/components/navigation/FloatingTabBar';
+import { ProfileAccountTypeSection } from '@/components/profile/ProfileAccountTypeSection';
 import { ProfileAvatarEditor } from '@/components/profile/ProfileAvatarEditor';
 import { ProfileCoinCard } from '@/components/profile/ProfileCoinCard';
 import { ProfileIdentitySection } from '@/components/profile/ProfileIdentitySection';
@@ -165,6 +166,7 @@ function ProfileScreenContent() {
 
         <ProfileCoinCard balance={profile.coin_balance} label={t('profile.coins')} />
 
+        <ProfileAccountTypeSection userId={profile.id} accountType={profile.account_type} onSaved={refreshProfile} />
         <ProfilePurposesSection userId={profile.id} purposes={profile.purposes} onSaved={refreshProfile} />
 
         <ProfileIdentitySection

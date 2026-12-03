@@ -24,6 +24,7 @@ export function countActiveFilters(filters: ListingFilters): number {
   if (filters.keywords.trim()) count += 1;
   if (filters.districts.length > 0) count += 1;
   if (filters.mapArea) count += 1;
+  if (filters.sellerType && filters.sellerType !== 'all') count += 1;
   return count;
 }
 
@@ -50,7 +51,8 @@ function areSearchFiltersEqual(a: ListingFilters, b: ListingFilters): boolean {
     a.views.every((v, i) => v === b.views[i]) &&
     a.level === b.level &&
     a.residentialTransaction === b.residentialTransaction &&
-    a.commercialTransaction === b.commercialTransaction
+    a.commercialTransaction === b.commercialTransaction &&
+    (a.sellerType ?? 'all') === (b.sellerType ?? 'all')
   );
 }
 
@@ -179,6 +181,9 @@ export function applyClientFilters(
     .filter((item) => {
       if (!options.anyCity && cityOfListing(item) !== filters.city) return false;
       if (getListingCategory(item) !== filters.category) return false;
+      if (filters.sellerType && filters.sellerType !== 'all' && (item.seller_type ?? 'owner') !== filters.sellerType) {
+        return false;
+      }
       if (!matchesTransaction(item, filters)) return false;
 
       if (priceMinUzs != null && item.price < priceMinUzs) return false;

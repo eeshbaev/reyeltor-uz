@@ -6,6 +6,7 @@ import { generateDemoListings } from './generated';
 import type { DemoListing } from './listings';
 import { CITY_IDS, cityForDistrict } from '@/lib/cities';
 import { enrichListing } from '@/lib/listing';
+import type { AccountType } from '@/types';
 import type { PriceHistoryEntry, User } from '@/types';
 
 /** Demo agent/listing IDs use a000000* / l00000* prefixes (not valid Postgres UUIDs). */
@@ -54,7 +55,9 @@ function allDemoListings(): DemoListing[] {
       users: demoAgentSummary(listing.user_id),
     }));
     // "Featured" is a real-seller placement; a demo must never be promoted above real listings.
-    const all = [...ALL_DEMO_LISTINGS, ...generated].map((listing) => enrichListing({ ...listing, is_featured: false }));
+    const all = [...ALL_DEMO_LISTINGS, ...generated].map((listing) =>
+      enrichListing({ ...listing, is_featured: false, seller_type: demoSellerType(listing.id) }),
+    );
     // The listings that can appear in normal use (see config.ts) each get their own photos.
     // Photos are unique within a city (the map shows one city at a time); cities may share photos.
     const shown = selectDemoListings([], all, 'auto');
@@ -70,6 +73,14 @@ function allDemoListings(): DemoListing[] {
     demoById = new Map(demoCache.map((listing) => [listing.id, listing]));
   }
   return demoCache;
+}
+
+/** Stable owner / realtor / agency mix for sample listings (about 40 / 45 / 15). */
+function demoSellerType(id: string): AccountType {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  const bucket = hash % 20;
+  return bucket < 8 ? 'owner' : bucket < 17 ? 'realtor' : 'agency';
 }
 
 export function getDemoListings(): DemoListing[] {
@@ -89,15 +100,6 @@ export function getDemoPriceHistory(listingId: string): PriceHistoryEntry[] {
   return DEMO_PRICE_HISTORY.filter((h) => h.listing_id === listingId);
 }
 
-export function getDemoAreaMedianPrice(district: string, rooms: number, type: string): number | null {
-  const matches = allDemoListings().filter(
-    (l) => l.district === district && l.rooms === rooms && l.type === type && l.status === 'active',
-  );
-  if (matches.length === 0) return null;
-  const prices = matches.map((l) => l.price).sort((a, b) => a - b);
-  const mid = Math.floor(prices.length / 2);
-  return prices.length % 2 === 0 ? (prices[mid - 1] + prices[mid]) / 2 : prices[mid];
-}
 
 const DEMO_PRICE_HISTORY: PriceHistoryEntry[] = [
   {

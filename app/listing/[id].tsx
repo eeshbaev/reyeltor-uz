@@ -37,11 +37,12 @@ import { quickShare } from '@/lib/growth/quickShare';
 import { hapticLight } from '@/lib/haptics';
 import { useFormatPrice } from '@/lib/hooks/useFormatPrice';
 import { useListingFavorite } from '@/lib/hooks/useListingFavorite';
-import { fetchAreaMedianPrice, fetchActiveListingCount, fetchListingById, fetchPriceHistory } from '@/lib/hooks/useListings';
+import { fetchActiveListingCount, fetchDistrictComparison, fetchListingById, fetchPriceHistory } from '@/lib/hooks/useListings';
 import { useOpenListingOnMap } from '@/lib/hooks/useOpenListingOnMap';
 import { isContactable } from '@/lib/listing';
 import { recordListingEvent } from '@/lib/listingEvents';
 import { logger } from '@/lib/logging/logger';
+import type { DistrictComparison } from '@/lib/market/districtComparison';
 import { getPublicPhone } from '@/lib/profile/publicContact';
 import { buildListingSharePayload } from '@/lib/shareListing';
 import { SHEET_Z_INDEX } from '@/lib/sheetChrome';
@@ -66,7 +67,7 @@ function ListingDetailScreenContent() {
   const [listing, setListing] = useState<ListingWithPhotos | null>(null);
   const [priceHistory, setPriceHistory] = useState<PriceHistoryEntry[]>([]);
   const [saveCount, setSaveCount] = useState<number | null>(null);
-  const [medianPrice, setMedianPrice] = useState<number | null>(null);
+  const [comparison, setComparison] = useState<DistrictComparison | null>(null);
   const [loading, setLoading] = useState(true);
   const [invalidId, setInvalidId] = useState(false);
   const [activeCount, setActiveCount] = useState(0);
@@ -144,8 +145,7 @@ function ListingDetailScreenContent() {
       const data = await fetchListingById(id);
       setListing(data);
       if (data) {
-        const median = await fetchAreaMedianPrice(data.district, data.rooms, data.type);
-        setMedianPrice(median);
+        setComparison(await fetchDistrictComparison(data));
         const history = await fetchPriceHistory(id);
         setPriceHistory(history as PriceHistoryEntry[]);
         const engagement = await fetchListingEngagement(id);
@@ -270,7 +270,7 @@ function ListingDetailScreenContent() {
               </Pressable>
             </View>
           </View>
-          <PriceBadge price={listing.price} medianPrice={medianPrice} />
+          <PriceBadge comparison={comparison} />
           <Badge label={t(transactionKey)} variant={badgeVariant} />
           <View style={styles.freshness}>
             <FreshnessLabel listing={listing} />
@@ -323,7 +323,7 @@ function ListingDetailScreenContent() {
           {agent ? (
             <>
               <Text style={styles.sectionTitle}>{t('listing.agent')}</Text>
-              <AgentCard agent={agent} activeCount={activeCount} />
+              <AgentCard agent={agent} activeCount={activeCount} accountType={listing.seller_type} />
             </>
           ) : null}
 
