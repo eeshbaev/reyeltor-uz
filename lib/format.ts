@@ -1,19 +1,21 @@
 import { uzsToUsd } from '@/lib/exchange/cbuRate';
 import type { PriceCurrency } from '@/types';
 
+/** Same thousands separator on every browser and phone (Intl uses spaces in some and commas in others). */
+export function formatGroupedNumber(value: number): string {
+  return Math.round(value)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
 export function formatPriceUZS(price: number): string {
-  return new Intl.NumberFormat('uz-UZ').format(price) + ' UZS';
+  return formatGroupedNumber(price) + ' UZS';
 }
 
 export function formatPriceUSD(priceUzs: number, usdRate: number): string {
   const usd = uzsToUsd(priceUzs, usdRate);
-  return (
-    new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: usd >= 1000 ? 0 : 2,
-    }).format(usd)
-  );
+  // Whole dollars everywhere; cents on a rent like $391.11 only add noise.
+  return `$${formatGroupedNumber(usd)}`;
 }
 
 export function formatListingPrice(priceUzs: number, currency: PriceCurrency, usdRate: number): string {
@@ -78,7 +80,17 @@ export function daysSince(dateIso: string): number {
   return Math.floor((Date.now() - start) / (1000 * 60 * 60 * 24));
 }
 
+const UZ_MONTHS = [
+  'yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun',
+  'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr',
+];
+
+/** Browsers format Uzbek dates inconsistently ("2026 M12 3"), so Uzbek is written out by hand. */
 export function formatDate(dateIso: string, locale = 'uz-UZ'): string {
+  if (locale.toLowerCase().startsWith('uz')) {
+    const d = new Date(dateIso);
+    return `${d.getDate()}-${UZ_MONTHS[d.getMonth()]}, ${d.getFullYear()}`;
+  }
   return new Date(dateIso).toLocaleDateString(locale, {
     year: 'numeric',
     month: 'short',

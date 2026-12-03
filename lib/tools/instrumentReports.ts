@@ -499,7 +499,7 @@ export async function buildCurrencyHistoryReportHtml(input: {
 
   const body = [
     metricsGridHtml([
-      { label: labels.currentRate, value: `${new Intl.NumberFormat('uz-UZ').format(input.usdRate)} UZS`, accent: true },
+      { label: labels.currentRate, value: `${new Intl.NumberFormat('en-US').format(input.usdRate)} UZS`, accent: true },
       { label: labels.propertyPriceUsd, value: `$${new Intl.NumberFormat('en-US').format(input.priceUsd)}` },
     ]),
     sectionHtml(
@@ -508,7 +508,7 @@ export async function buildCurrencyHistoryReportHtml(input: {
         [labels.period, labels.rate, labels.priceUzs],
         history.map((row) => [
           row.date,
-          new Intl.NumberFormat('uz-UZ').format(row.rate),
+          new Intl.NumberFormat('en-US').format(row.rate),
           formatUzs(row.priceUzs),
         ]),
       ),

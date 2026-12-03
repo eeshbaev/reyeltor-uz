@@ -283,7 +283,7 @@ export const ListingDetailSheet = forwardRef<ListingDetailSheetRef, ListingDetai
 
               <View style={styles.priceRow}>
                 <ListingStatusOverlay listing={listing} inline />
-                <PriceBadge comparison={comparison} />
+                <PriceBadge comparison={comparison} monthly={listing.type !== 'buy'} />
               </View>
               <PriceDropReveal price={listing.price} history={priceHistory} />
               <FreshnessLabel listing={listing} />

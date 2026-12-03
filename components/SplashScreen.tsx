@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Animated, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppBootIcon } from '@/components/AppBootIcon';
@@ -16,6 +17,7 @@ export interface SplashScreenProps {
  */
 export function SplashScreen({ isVisible }: SplashScreenProps) {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const scaleAnim = useRef(new Animated.Value(0.95)).current;
   const rotateAnim = useRef(new Animated.Value(0)).current;
@@ -105,7 +107,7 @@ export function SplashScreen({ isVisible }: SplashScreenProps) {
               },
             ]}
           >
-            Reyeltor
+            Reyeltor-uz
           </Animated.Text>
           <Animated.Text
             style={[
@@ -115,7 +117,7 @@ export function SplashScreen({ isVisible }: SplashScreenProps) {
               },
             ]}
           >
-            Premium Real Estate
+            {t('brand.tagline')}
           </Animated.Text>
         </View>
       </View>

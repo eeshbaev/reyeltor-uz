@@ -27,3 +27,16 @@ assert.equal(computeDistrictComparison(listing, mixed), null);
 assert.equal(computeDistrictComparison({ ...listing, area_m2: 0 }, comps(10)), null);
 
 console.log('district comparison: 6 checks passed');
+
+// City fallback: a thin district falls back to the city median and says so.
+import { computeComparisonWithFallback } from '../../lib/market/districtComparison.ts';
+const inCity = (n, district) =>
+  Array.from({ length: n }, (_, i) => ({ id: `${district}${i}`, price: 50_000_000, area_m2: 50, type: 'buy', category: 'residential', district, city: 'samarkand' }));
+const mine = { id: 'me', price: 80_000_000, area_m2: 100, type: 'buy', category: 'residential', district: 'Registon', city: 'samarkand' };
+const thin = computeComparisonWithFallback(mine, [...inCity(2, 'Registon'), ...inCity(4, 'Siyob')]);
+assert.equal(thin?.scope, 'city');
+assert.equal(thin?.count, 6);
+const dense = computeComparisonWithFallback(mine, [...inCity(5, 'Registon'), ...inCity(4, 'Siyob')]);
+assert.equal(dense?.scope, 'district');
+assert.equal(computeComparisonWithFallback(mine, inCity(3, 'Siyob')), null);
+console.log('district fallback: 3 checks passed');

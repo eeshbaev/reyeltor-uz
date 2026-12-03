@@ -251,7 +251,7 @@ export default function SettingsScreen() {
         </Group>
 
         <AppText variant="caption" color="tertiary" style={styles.footer}>
-          Reyeltor-uz {appVersion()} ({appBuild() || '?'})
+          Reyeltor-uz {appVersion()}{appBuild() ? ` (${appBuild()})` : ''}
         </AppText>
       </ScrollView>
 

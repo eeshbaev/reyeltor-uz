@@ -6,7 +6,7 @@ import {
   getDemoPriceHistory,
   isDemoId,
 } from '@/lib/demo';
-import { computeDistrictComparison, type ComparableListing, type DistrictComparison } from '@/lib/market/districtComparison';
+import { computeComparisonWithFallback, type ComparableListing, type DistrictComparison } from '@/lib/market/districtComparison';
 import { fetchPublicProfile } from '@/lib/profile/publicProfiles';
 import { supabase } from '@/lib/supabase';
 import type { ListingWithPhotos, PriceHistoryEntry } from '@/types';
@@ -86,20 +86,20 @@ export async function fetchActiveListingCount(userId: string): Promise<number> {
  */
 export async function fetchDistrictComparison(listing: ListingWithPhotos): Promise<DistrictComparison | null> {
   if (isDemoId(listing.id)) {
-    return computeDistrictComparison(listing, getDemoListings().filter((l) => l.status === 'active'));
+    return computeComparisonWithFallback(listing, getDemoListings().filter((l) => l.status === 'active'));
   }
   try {
     const { data, error } = await supabase
       .from('listings')
-      .select('id, price, area_m2, district, type, category')
-      .eq('district', listing.district)
+      .select('id, price, area_m2, district, type, category, city')
       .eq('type', listing.type)
+      .eq('city', listing.city ?? 'tashkent')
       .eq('status', 'active')
       .gt('area_m2', 0)
       .neq('id', listing.id)
       .limit(500);
     if (error || !data) return null;
-    return computeDistrictComparison(listing, data as ComparableListing[]);
+    return computeComparisonWithFallback(listing, data as ComparableListing[]);
   } catch (err) {
     console.error('Unexpected error fetching district comparison:', err);
     return null;

@@ -57,7 +57,7 @@ export function escapeHtml(text: string): string {
 }
 
 export function formatReportDecimal(value: number): string {
-  return new Intl.NumberFormat('uz-UZ', { maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
 }
 
 export function inputsHtml(rows: Array<{ label: string; value: string }>): string {

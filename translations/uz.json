@@ -25,7 +25,7 @@
       "usd": "AQSh dollari",
       "yes": "Ha",
       "no": "Yoʻq",
-      "rooms": "xonalar",
+      "rooms": "xona",
       "area": "kv.m",
       "floor": "Qavat",
       "district": "Tuman",
@@ -39,7 +39,7 @@
       "submit": "Joʻnatish",
       "publish": "Nashr Etish",
       "back": "Orqaga",
-      "memberSince": "Aʼzo Shuning Beri",
+      "memberSince": "Aʼzo boʻlgan sana",
       "lastActive": "Oxirgi Faollik",
       "noLongerAvailable": "Endi Mavjud Emas",
       "readMore": "Batafsil Oʻqish",
@@ -97,7 +97,7 @@
       "max": "Maksimal",
       "yearBuilt": "Qurilgan yili",
       "viewFromProperty": "Koʻrinish",
-      "level": "Qavat",
+      "level": "Qavat darajasi",
       "listedSince": "Eʼlon sanasi",
       "keywords": "Kalit soʻzlar",
       "keywordsPlaceholder": "masalan: metro, mebel, parking",
@@ -359,21 +359,23 @@
       "postSuccessFirst": "Birinchi eʼloningiz xaritada! Reyeltor-uzʼni biz bilan birga qurayotganingiz uchun rahmat!",
       "priceDropBadge": "{{date}} dan beri −{{percent}}%",
       "priceDropA11y": "Narx {{percent}}% tushdi, avval {{old}} edi",
-      "publishHintPriceInvalid": "Narx 0 dan katta bo'lishi kerak",
-      "publishHintAreaInvalid": "Maydon 0 dan katta bo'lishi kerak",
-      "floorAboveTotal": "Qavat umumiy qavatlar sonidan yuqori bo'lishi mumkin emas",
-      "yearInvalid": "Qurilgan yilni to'g'ri kiriting",
+      "publishHintPriceInvalid": "Narx 0 dan katta boʻlishi kerak",
+      "publishHintAreaInvalid": "Maydon 0 dan katta boʻlishi kerak",
+      "floorAboveTotal": "Qavat umumiy qavatlar sonidan yuqori boʻlishi mumkin emas",
+      "yearInvalid": "Qurilgan yilni toʻgʻri kiriting",
       "outsideCoverageTitle": "Hudud hali qamrab olinmagan",
-      "outsideCoverage": "E'lonlar faqat xaritadagi shaharlarda joylanadi. Belgini qamrab olingan shahar ichiga qo'ying.",
-      "photosAllFailed": "Rasmlarning hech biri yuklanmadi, shuning uchun e'lon chop etilmadi. Internetni tekshirib, qayta urinib ko'ring.",
-      "photosPartialTitle": "Ba'zi rasmlar yuklanmadi",
+      "outsideCoverage": "Eʼlonlar faqat xaritadagi shaharlarda joylanadi. Belgini qamrab olingan shahar ichiga qoʻying.",
+      "photosAllFailed": "Rasmlarning hech biri yuklanmadi, shuning uchun eʼlon chop etilmadi. Internetni tekshirib, qayta urinib koʻring.",
+      "photosPartialTitle": "Baʼzi rasmlar yuklanmadi",
       "publishAnyway": "Baribir chop etish",
       "nearMedian": "Tuman medianasiga yaqin",
       "belowMedian": "Tuman medianasidan {{percent}}% arzon",
       "aboveMedian": "Tuman medianasidan {{percent}}% qimmat",
       "pricePerM2": "1 m² uchun {{price}}",
-      "districtMedianBasis": "Tuman medianasi 1 m² uchun {{price}}, {{count}} ta e'lon asosida",
-      "reportedHidden": "Bir necha shikoyatdan keyin yashirildi. Biz tekshiryapmiz; muammo bo'lmasa, bepul qaytadi."
+      "districtMedianBasis": "Tuman medianasi 1 m² uchun {{price}}, {{count}} ta eʼlon asosida",
+      "reportedHidden": "Bir necha shikoyatdan keyin yashirildi. Biz tekshiryapmiz; muammo boʻlmasa, bepul qaytadi.",
+      "pricePerM2Monthly": "m² uchun {{price}} / oy",
+      "cityMedianBasis": "Shahar medianasi m² uchun {{price}}, {{count}} ta eʼlondan"
     },
     "agent": {
       "trustNew": "Yangi agent",
@@ -540,8 +542,8 @@
       "toastSavedPlain": "Saqlanganlarga qoʻshildi",
       "cheaperSinceSaved_one": "{{count}} ta uy saqlaganingizdan beri arzonlashdi",
       "cheaperSinceSaved_other": "{{count}} ta uy saqlaganingizdan beri arzonlashdi",
-      "guestSaved": "Shu qurilmada saqlandi. Akkauntingizda saqlash uchun ro'yxatdan o'ting.",
-      "guestNote": "Bular faqat shu qurilmada saqlangan. Ro'yxatdan o'ting, akkauntingizga ko'chadi."
+      "guestSaved": "Shu qurilmada saqlandi. Akkauntingizda saqlash uchun roʻyxatdan oʻting.",
+      "guestNote": "Bular faqat shu qurilmada saqlangan. Roʻyxatdan oʻting, akkauntingizga koʻchadi."
     },
     "flags": {
       "title": "Eʼlon haqida shikoyat",
@@ -672,7 +674,7 @@
         "reportFooter": "Bepul ipoteka kalkulyatori · Reyeltor-uz ilovasini yuklab oling",
         "shareMessage": "Reyeltor-uz ipoteka hisob-kitobim",
         "rateMissing": "Bankning yillik foiz stavkasini kiriting (masalan, 24).",
-        "rateRange": "Stavka 0,1% dan 60% gacha bo'lishi kerak. To'g'rilanmaguncha natija ko'rsatilmaydi."
+        "rateRange": "Stavka 0,1% dan 60% gacha boʻlishi kerak. Toʻgʻrilanmaguncha natija koʻrsatilmaydi."
       },
       "rentVsBuy": {
         "title": "Ijara yoki sotib olish",
@@ -1160,7 +1162,7 @@
         "safe": "Akkauntingizda hech narsa oʻzgarmadi."
       },
       "saveAccountType": {
-        "title": "Akkaunt turini saqlab bo'lmadi",
+        "title": "Akkaunt turini saqlab boʻlmadi",
         "safe": "Oldingi tanlovingiz saqlanib qoldi."
       }
     },
@@ -1230,7 +1232,7 @@
       "shareMessage": "Reyeltor-uz — Oʻzbekistonda ijara va sotuvdagi koʻchmas mulk jonli xaritada.",
       "shareFailed": "Ulashishni ochib boʻlmadi.",
       "saveFailed": "Sozlamani saqlab boʻlmadi.",
-      "sampleListings": "Namuna e'lonlarni ko'rsatish"
+      "sampleListings": "Namuna eʼlonlarni koʻrsatish"
     },
     "support": {
       "problemTitle": "Muammo haqida xabar berish",
@@ -1297,42 +1299,45 @@
       "owner": "Egasi",
       "realtor": "Rieltor",
       "agency": "Agentlik",
-      "profileTitle": "Men e'lon beraman",
-      "profileHint": "E'lonlaringizda ko'rsatiladi, xaridorlar kim bilan ishlashini biladi. Istalgan vaqtda o'zgartirishingiz mumkin."
+      "profileTitle": "Men eʼlon beraman",
+      "profileHint": "Eʼlonlaringizda koʻrsatiladi, xaridorlar kim bilan ishlashini biladi. Istalgan vaqtda oʻzgartirishingiz mumkin."
     },
     "samples": {
-      "inviteTitle": "{{city}}da hozircha haqiqiy e'lonlar kam",
-      "inviteBody": "E'loningizni joylang va bu yerda birinchilardan bo'ling. Birinchi e'lon bepul, yangi akkauntlarga 50 bonus tanga beriladi.",
+      "inviteTitle": "{{city}}da hozircha haqiqiy eʼlonlar kam",
+      "inviteBody": "Eʼloningizni joylang va bu yerda birinchilardan boʻling. Birinchi eʼlon bepul, yangi akkauntlarga 50 bonus tanga beriladi.",
       "hide": "Namunalarni yashirish",
-      "show": "Namunalarni ko'rsatish",
-      "post": "E'lon joylash",
+      "show": "Namunalarni koʻrsatish",
+      "post": "Eʼlon joylash",
       "dismiss": "Yopish"
     },
     "terms": {
       "title": "Foydalanish shartlari",
-      "intro": "Ushbu shartlar Reyeltor-uz'dan foydalanganingizda amal qiladi. Akkaunt ochish yoki e'lon joylash orqali siz ularga rozilik bildirasiz. Rozi bo'lmasangiz, ilovadan foydalanmang.",
+      "intro": "Ushbu shartlar Reyeltor-uzʼdan foydalanganingizda amal qiladi. Akkaunt ochish yoki eʼlon joylash orqali siz ularga rozilik bildirasiz. Rozi boʻlmasangiz, ilovadan foydalanmang.",
       "aboutTitle": "Reyeltor-uz nima",
-      "aboutBody": "Reyeltor-uz — O'zbekistonda ko'chmas mulk e'lonlarini joylash va topish uchun xarita. Reyeltor-uz rieltor sifatida ishlamaydi, e'londagi mulklarga egalik qilmaydi va foydalanuvchilar o'rtasidagi bitimlarda ishtirok etmaydi.",
+      "aboutBody": "Reyeltor-uz — Oʻzbekistonda koʻchmas mulk eʼlonlarini joylash va topish uchun xarita. Reyeltor-uz rieltor sifatida ishlamaydi, eʼlondagi mulklarga egalik qilmaydi va foydalanuvchilar oʻrtasidagi bitimlarda ishtirok etmaydi.",
       "accountsTitle": "Akkauntingiz",
-      "accountsBody": "O'z ma'lumotlaringizdan foydalaning va kirish ma'lumotlarini xavfsiz saqlang. Bir kishiga bitta akkaunt. Akkaunt turi (egasi, rieltor yoki agentlik) siz tomonidan tanlanadi va Reyeltor-uz tomonidan tekshirilmaydi.",
-      "listingsTitle": "E'lonlaringiz",
-      "listingsBody": "Faqat o'zingizga tegishli yoki taklif qilishga ruxsatingiz bor mulkni joylang. Narx, manzil, maydon va tavsifni to'g'ri ko'rsating, foydalanish huquqingiz bor rasmlardan foydalaning. Mavjudlikni yangilab boring: 90 kun davomida tasdiqlanmagan yoki tahrirlanmagan e'lonlar arxivga o'tadi.",
+      "accountsBody": "Oʻz maʼlumotlaringizdan foydalaning va kirish maʼlumotlarini xavfsiz saqlang. Bir kishiga bitta akkaunt. Akkaunt turi (egasi, rieltor yoki agentlik) siz tomonidan tanlanadi va Reyeltor-uz tomonidan tekshirilmaydi.",
+      "listingsTitle": "Eʼlonlaringiz",
+      "listingsBody": "Faqat oʻzingizga tegishli yoki taklif qilishga ruxsatingiz bor mulkni joylang. Narx, manzil, maydon va tavsifni toʻgʻri koʻrsating, foydalanish huquqingiz bor rasmlardan foydalaning. Mavjudlikni yangilab boring: 90 kun davomida tasdiqlanmagan yoki tahrirlanmagan eʼlonlar arxivga oʻtadi.",
       "prohibitedTitle": "Taqiqlanadi",
-      "prohibitedBody": "Soxta yoki takroriy e'lonlar, faqat qo'ng'iroq jalb qilish uchun qo'yilgan narxlar, ruxsatsiz boshqalarning rasmlari, spam, chalg'ituvchi yoki noqonuniy kontent, foydalanuvchilarni bezovta qilish, boshqa foydalanuvchilar ma'lumotlarini nusxalash yoki yig'ish.",
+      "prohibitedBody": "Soxta yoki takroriy eʼlonlar, faqat qoʻngʻiroq jalb qilish uchun qoʻyilgan narxlar, ruxsatsiz boshqalarning rasmlari, spam, chalgʻituvchi yoki noqonuniy kontent, foydalanuvchilarni bezovta qilish, boshqa foydalanuvchilar maʼlumotlarini nusxalash yoki yigʻish.",
       "coinsTitle": "Tangalar",
-      "coinsBody": "Tangalar — e'lon joylash uchun ilova ichidagi kreditlar. Ularning pul qiymati yo'q, ularni almashtirib, boshqaga o'tkazib yoki qaytarib bo'lmaydi. Joriy narxlar e'lon joylashdan oldin ilovada doim ko'rsatiladi.",
-      "samplesTitle": "Namuna e'lonlar",
-      "samplesBody": "\"Namuna\" belgisi qo'yilgan e'lonlar e'lonlar qanday ko'rinishini ko'rsatuvchi namunalardir. Ular haqiqiy takliflar emas va ular bilan bog'lanib bo'lmaydi. Ularni Sozlamalarda yashirishingiz mumkin.",
-      "pricesTitle": "Narxlar va bozor ma'lumotlari",
-      "pricesBody": "Narxlar — sotuvchilar belgilagan so'ralayotgan narxlar. Tuman medianalari ilovadagi e'lonlar asosida hisoblanadi, yakunlangan bitimlar asosida emas, va baholash hisoblanmaydi. Valyuta kursi Markaziy bank kursi bo'yicha taxminiy hisoblanadi.",
-      "dealsTitle": "Foydalanuvchilar o'rtasidagi bitimlar",
-      "dealsBody": "Reyeltor-uz mulklar, hujjatlar yoki foydalanuvchilarni tekshirmaydi. Pul to'lashdan oldin mulk hujjatlari va boshqa tomonning shaxsini tekshiring. Har qanday kelishuv siz va boshqa foydalanuvchi o'rtasida bo'ladi.",
-      "removalTitle": "Kontent va akkauntlarni o'chirish",
-      "removalBody": "Ushbu shartlarni buzgan yoki foydalanuvchilar shikoyat qilgan va biz tasdiqlagan e'lonlarni o'chirishimiz yoki akkauntlarni to'xtatishimiz mumkin. Akkauntingizni istalgan vaqtda Sozlamalarda o'chirishingiz mumkin.",
+      "coinsBody": "Tangalar — eʼlon joylash uchun ilova ichidagi kreditlar. Ularning pul qiymati yoʻq, ularni almashtirib, boshqaga oʻtkazib yoki qaytarib boʻlmaydi. Joriy narxlar eʼlon joylashdan oldin ilovada doim koʻrsatiladi.",
+      "samplesTitle": "Namuna eʼlonlar",
+      "samplesBody": "\"Namuna\" belgisi qoʻyilgan eʼlonlar eʼlonlar qanday koʻrinishini koʻrsatuvchi namunalardir. Ular haqiqiy takliflar emas va ular bilan bogʻlanib boʻlmaydi. Ularni Sozlamalarda yashirishingiz mumkin.",
+      "pricesTitle": "Narxlar va bozor maʼlumotlari",
+      "pricesBody": "Narxlar — sotuvchilar belgilagan soʻralayotgan narxlar. Tuman medianalari ilovadagi eʼlonlar asosida hisoblanadi, yakunlangan bitimlar asosida emas, va baholash hisoblanmaydi. Valyuta kursi Markaziy bank kursi boʻyicha taxminiy hisoblanadi.",
+      "dealsTitle": "Foydalanuvchilar oʻrtasidagi bitimlar",
+      "dealsBody": "Reyeltor-uz mulklar, hujjatlar yoki foydalanuvchilarni tekshirmaydi. Pul toʻlashdan oldin mulk hujjatlari va boshqa tomonning shaxsini tekshiring. Har qanday kelishuv siz va boshqa foydalanuvchi oʻrtasida boʻladi.",
+      "removalTitle": "Kontent va akkauntlarni oʻchirish",
+      "removalBody": "Ushbu shartlarni buzgan yoki foydalanuvchilar shikoyat qilgan va biz tasdiqlagan eʼlonlarni oʻchirishimiz yoki akkauntlarni toʻxtatishimiz mumkin. Akkauntingizni istalgan vaqtda Sozlamalarda oʻchirishingiz mumkin.",
       "liabilityTitle": "Javobgarlik",
-      "liabilityBody": "Ilova \"boricha\" taqdim etiladi. O'zbekiston Respublikasi qonunchiligi ruxsat bergan darajada Reyeltor-uz e'lonlar, foydalanuvchilar o'rtasidagi bitimlar yoki xizmatdagi uzilishlar natijasidagi zararlar uchun javobgar emas.",
-      "changesTitle": "O'zgarishlar va aloqa",
-      "changesBody": "Biz ushbu shartlarni yangilashimiz mumkin. Muhim o'zgarishlar bo'lsa, ilovada xabar beramiz. Shartlar O'zbekiston Respublikasi qonunchiligi bilan tartibga solinadi. Savollar bo'lsa, bizga yozing."
+      "liabilityBody": "Ilova \"boricha\" taqdim etiladi. Oʻzbekiston Respublikasi qonunchiligi ruxsat bergan darajada Reyeltor-uz eʼlonlar, foydalanuvchilar oʻrtasidagi bitimlar yoki xizmatdagi uzilishlar natijasidagi zararlar uchun javobgar emas.",
+      "changesTitle": "Oʻzgarishlar va aloqa",
+      "changesBody": "Biz ushbu shartlarni yangilashimiz mumkin. Muhim oʻzgarishlar boʻlsa, ilovada xabar beramiz. Shartlar Oʻzbekiston Respublikasi qonunchiligi bilan tartibga solinadi. Savollar boʻlsa, bizga yozing."
+    },
+    "brand": {
+      "tagline": "Oʻzbekiston koʻchmas mulki"
     }
   }
 }

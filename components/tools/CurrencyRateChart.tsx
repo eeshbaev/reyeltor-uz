@@ -74,7 +74,7 @@ export function CurrencyRateChart({
   }
 
   const formatRate = (value: number) =>
-    new Intl.NumberFormat('uz-UZ', { maximumFractionDigits: 0 }).format(Math.round(value));
+    new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(value));
 
   return (
     <View style={styles.wrap}>

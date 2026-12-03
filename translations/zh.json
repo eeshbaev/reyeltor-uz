@@ -373,7 +373,9 @@
       "aboveMedian": "高于区域中位数 {{percent}}%",
       "pricePerM2": "每平方米 {{price}}",
       "districtMedianBasis": "区域中位数每平方米 {{price}}，基于 {{count}} 套房源",
-      "reportedHidden": "多次举报后已隐藏，正在审核；若无问题将免费恢复。"
+      "reportedHidden": "多次举报后已隐藏，正在审核；若无问题将免费恢复。",
+      "pricePerM2Monthly": "每平方米 {{price}} / 月",
+      "cityMedianBasis": "全市中位数每平方米 {{price}}，基于 {{count}} 条房源"
     },
     "agent": {
       "trustNew": "新代理",
@@ -1331,6 +1333,9 @@
       "liabilityBody": "本应用按现状提供。在乌兹别克斯坦共和国法律允许的范围内，Reyeltor-uz 不对因房源、用户之间的交易或服务中断造成的损失负责。",
       "changesTitle": "变更与联系",
       "changesBody": "我们可能会更新本条款。如有重大变更，我们会在应用内通知您。本条款受乌兹别克斯坦共和国法律管辖。如有疑问，请给我们写信。"
+    },
+    "brand": {
+      "tagline": "乌兹别克斯坦房产"
     }
   }
 }

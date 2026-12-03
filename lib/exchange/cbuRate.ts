@@ -50,8 +50,28 @@ export async function fetchCbuUsdRate(): Promise<number> {
     await writePersistedSpot(point.rate, point.date);
     return point.rate;
   } catch {
+    // The Central Bank blocks some browsers (CORS). The server stores the same rate in fx_rates.
+    const shared = await fetchSharedUsdRate();
+    if (shared) {
+      await writePersistedSpot(shared, new Date().toISOString().slice(0, 10)).catch(() => undefined);
+      return shared;
+    }
     if (persisted) return persisted.rate;
     return FALLBACK_USD_RATE;
+  }
+}
+
+async function fetchSharedUsdRate(): Promise<number | null> {
+  try {
+    const { supabase, isSupabaseConfigured } = await import('@/lib/supabase');
+    if (!isSupabaseConfigured()) return null;
+    const { data } = await supabase.from('fx_rates').select('uzs_per_unit, source').eq('currency', 'USD').maybeSingle();
+    const rate = Number(data?.uzs_per_unit);
+    // The seeded 12,017 row is a placeholder, not a real rate.
+    if (!data || data.source === 'fallback' || !Number.isFinite(rate) || rate <= 0) return null;
+    return rate;
+  } catch {
+    return null;
   }
 }
 

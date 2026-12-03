@@ -54,7 +54,7 @@ export function DualCurrencyRange({
       return `≈ $${usd.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
     }
     const uzs = Math.round(num * usdRate);
-    return `≈ ${uzs.toLocaleString('uz-UZ')} UZS`;
+    return `≈ ${uzs.toLocaleString('en-US')} UZS`;
   };
 
   return (
@@ -70,7 +70,7 @@ export function DualCurrencyRange({
       />
       <View style={styles.rateNote}>
         <AppText variant="micro" color="accent" style={{ fontWeight: '600' }}>
-          {t('filters.cbuRate', { rate: usdRate.toLocaleString('uz-UZ') })}
+          {t('filters.cbuRate', { rate: usdRate.toLocaleString('en-US') })}
         </AppText>
       </View>
       <FilterRangeInput

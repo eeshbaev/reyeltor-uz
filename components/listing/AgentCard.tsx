@@ -44,7 +44,7 @@ export function AgentCard({ agent, activeCount = 0, accountType }: AgentCardProp
         </Text>
         <View style={styles.stats}>
           <Text style={styles.stat}>{t('agent.closeRate')}: {agent.close_rate ?? 0}%</Text>
-          <Text style={styles.stat}>{t('agent.totalPosted')}: {agent.total_posted}</Text>
+          <Text style={styles.stat}>{t('agent.totalPosted')}: {Math.max(agent.total_posted, activeCount)}</Text>
           <Text style={styles.stat}>{t('agent.currentlyActive')}: {activeCount}</Text>
         </View>
       </View>

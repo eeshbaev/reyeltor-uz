@@ -158,7 +158,9 @@ export function ToolMetricCard({
   const theme = useTheme();
   return (
     <View style={[toolMetricCardStyle(theme), style]}>
-      <Text style={toolFieldLabelStyle(theme)}>{label}</Text>
+      <Text style={toolFieldLabelStyle(theme)} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+        {label}
+      </Text>
       <AppText variant="h3" color={danger ? 'danger' : success ? 'success' : accent ? 'accent' : 'primary'}>
         {value}
       </AppText>

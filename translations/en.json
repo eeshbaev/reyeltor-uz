@@ -373,7 +373,9 @@
       "aboveMedian": "{{percent}}% above the district median",
       "pricePerM2": "{{price}} per m²",
       "districtMedianBasis": "District median {{price}} per m², based on {{count}} listings",
-      "reportedHidden": "Hidden after several reports. We are reviewing it; if it is fine, it comes back for free."
+      "reportedHidden": "Hidden after several reports. We are reviewing it; if it is fine, it comes back for free.",
+      "pricePerM2Monthly": "{{price}} per m² / month",
+      "cityMedianBasis": "City median {{price}} per m², based on {{count}} listings"
     },
     "agent": {
       "trustNew": "New agent",
@@ -1333,6 +1335,9 @@
       "liabilityBody": "The app is provided as it is. To the extent the law of the Republic of Uzbekistan allows, Reyeltor-uz is not responsible for losses arising from listings, deals between users, or interruptions of the service.",
       "changesTitle": "Changes and contact",
       "changesBody": "We may update these terms. If the changes are significant, we will tell you in the app. These terms are governed by the law of the Republic of Uzbekistan. Questions: write to us."
+    },
+    "brand": {
+      "tagline": "Real estate in Uzbekistan"
     }
   }
 }

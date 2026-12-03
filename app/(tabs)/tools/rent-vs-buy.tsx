@@ -214,7 +214,7 @@ export default function RentVsBuyScreen() {
             <MoneyInput value={monthlyRent} onChangeValue={setMonthlyRent} suffix="USD" decimals={2} />
           )}
           <AppText variant="caption" color="secondary">
-            {t('filters.cbuRate', { rate: usdRate.toLocaleString('uz-UZ') })}
+            {t('filters.cbuRate', { rate: usdRate.toLocaleString('en-US') })}
           </AppText>
           {rentCurrency === 'USD' && monthlyRent > 0 ? (
             <AppText variant="caption" color="secondary">

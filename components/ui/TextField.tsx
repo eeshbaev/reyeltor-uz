@@ -40,6 +40,7 @@ export function TextField({
       ) : null}
       <TextInput
         placeholderTextColor={theme.colors.tertiary}
+        accessibilityLabel={props.accessibilityLabel ?? label ?? props.placeholder}
         style={[
           styles.input,
           {

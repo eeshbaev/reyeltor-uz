@@ -90,8 +90,8 @@ export function calculateMovingCosts(params: MovingCostParams): MovingCostResult
       amount: renovationTotal,
       noteKey: estimated ? 'ratePerM2Estimated' : 'ratePerM2',
       noteParams: estimated
-        ? { rate: rate.toLocaleString('uz-UZ'), area, rooms }
-        : { rate: rate.toLocaleString('uz-UZ') },
+        ? { rate: rate.toLocaleString('en-US'), area, rooms }
+        : { rate: rate.toLocaleString('en-US') },
       renovationLevel,
     });
   }

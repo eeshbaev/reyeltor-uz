@@ -33,7 +33,7 @@ export function formatMarketPerSqm(
   const uzs = usdToUzs(usdPerSqm, usdRate);
   if (uzs >= 1_000_000) return `${(uzs / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
   if (uzs >= 1_000) return `${Math.round(uzs / 1_000)}K`;
-  return new Intl.NumberFormat('uz-UZ').format(uzs);
+  return new Intl.NumberFormat('en-US').format(uzs);
 }
 
 export function buildDistrictMarketLabel(

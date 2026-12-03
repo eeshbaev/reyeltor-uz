@@ -54,7 +54,14 @@ export function Chip({
   );
 
   return (
-    <Pressable onPressIn={onPressIn} onPressOut={onPressOut} onPress={handlePress}>
+    <Pressable
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      onPress={handlePress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected }}
+    >
       <Animated.View style={[styles.chip, style, { transform: [{ scale }] }]}>
         <AppText variant="caption" style={{ fontWeight: '600', color: selected ? onAccent : theme.colors.primary }}>
           {label}

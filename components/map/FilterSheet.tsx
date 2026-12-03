@@ -130,7 +130,7 @@ export const FilterSheet = forwardRef<BottomSheet, FilterSheetProps>(
               style={styles.clearPress}
             >
               <Animated.View style={[styles.clearButton, { transform: [{ scale: clearPress.scale }] }]}>
-                <AppText variant="label" style={{ fontWeight: '600' }}>
+                <AppText variant="label" numberOfLines={1} style={{ fontWeight: '600' }}>
                   {t('common.clearAll')}
                 </AppText>
               </Animated.View>

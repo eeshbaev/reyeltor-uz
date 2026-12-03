@@ -10,13 +10,15 @@ import { useTheme } from '@/lib/theme';
 
 interface PriceBadgeProps {
   comparison: DistrictComparison | null;
+  /** Rentals and leases are priced per month, so the per-m² line says so. */
+  monthly?: boolean;
 }
 
 /**
  * Price per m² against the district median of comparable listings, with the sample size.
  * Hidden when there are too few comparable listings (see lib/market/districtComparison.ts).
  */
-export function PriceBadge({ comparison }: PriceBadgeProps) {
+export function PriceBadge({ comparison, monthly = false }: PriceBadgeProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const { formatPrice } = useFormatPrice();
@@ -45,9 +47,9 @@ export function PriceBadge({ comparison }: PriceBadgeProps) {
         </AppText>
       </View>
       <AppText variant="micro" color="secondary">
-        {t('listing.pricePerM2', { price: formatPrice(Math.round(comparison.listingPerM2)) })}
+        {t(monthly ? 'listing.pricePerM2Monthly' : 'listing.pricePerM2', { price: formatPrice(Math.round(comparison.listingPerM2)) })}
         {' · '}
-        {t('listing.districtMedianBasis', { price: formatPrice(Math.round(comparison.medianPerM2)), count })}
+        {t(comparison.scope === 'city' ? 'listing.cityMedianBasis' : 'listing.districtMedianBasis', { price: formatPrice(Math.round(comparison.medianPerM2)), count })}
       </AppText>
     </View>
   );
@@ -55,7 +57,7 @@ export function PriceBadge({ comparison }: PriceBadgeProps) {
 
 function createStyles(theme: ReturnType<typeof useTheme>) {
   return StyleSheet.create({
-    wrap: { gap: spacing.xs },
+    wrap: { gap: spacing.xs, alignSelf: 'stretch' },
     badge: {
       alignSelf: 'flex-start',
       paddingHorizontal: spacing.sm + 2,

@@ -373,7 +373,9 @@
       "aboveMedian": "İlçe medyanının %{{percent}} üstünde",
       "pricePerM2": "m² başına {{price}}",
       "districtMedianBasis": "İlçe medyanı m² başına {{price}}, {{count}} ilana göre",
-      "reportedHidden": "Birkaç şikayet sonrası gizlendi. İnceliyoruz; sorun yoksa ücretsiz geri gelir."
+      "reportedHidden": "Birkaç şikayet sonrası gizlendi. İnceliyoruz; sorun yoksa ücretsiz geri gelir.",
+      "pricePerM2Monthly": "m² başına {{price}} / ay",
+      "cityMedianBasis": "Şehir medyanı m² başına {{price}}, {{count}} ilana göre"
     },
     "agent": {
       "trustNew": "Yeni Acenta",
@@ -1333,6 +1335,9 @@
       "liabilityBody": "Uygulama olduğu gibi sunulur. Özbekistan Cumhuriyeti yasalarının izin verdiği ölçüde Reyeltor-uz; ilanlardan, kullanıcılar arasındaki anlaşmalardan veya hizmet kesintilerinden doğan kayıplardan sorumlu değildir.",
       "changesTitle": "Değişiklikler ve iletişim",
       "changesBody": "Bu koşulları güncelleyebiliriz. Önemli değişiklikleri uygulamada bildiririz. Bu koşullar Özbekistan Cumhuriyeti yasalarına tabidir. Sorularınız için bize yazın."
+    },
+    "brand": {
+      "tagline": "Özbekistan'da gayrimenkul"
     }
   }
 }

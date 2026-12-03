@@ -204,6 +204,7 @@ export default function ProfileLoginScreen() {
           <TextInput
             style={styles.input}
             placeholder={t('telegramAuth.phoneOrEmailPlaceholder')}
+            accessibilityLabel={t('telegramAuth.phoneOrEmail')}
             autoCapitalize="none"
             autoCorrect={false}
             autoComplete="username"
@@ -214,6 +215,7 @@ export default function ProfileLoginScreen() {
           <TextInput
             style={styles.input}
             placeholder={t('auth.password')}
+            accessibilityLabel={t('auth.password')}
             secureTextEntry
             autoComplete="password"
             textContentType="password"

@@ -270,7 +270,7 @@ function ListingDetailScreenContent() {
               </Pressable>
             </View>
           </View>
-          <PriceBadge comparison={comparison} />
+          <PriceBadge comparison={comparison} monthly={listing.type !== 'buy'} />
           <Badge label={t(transactionKey)} variant={badgeVariant} />
           <View style={styles.freshness}>
             <FreshnessLabel listing={listing} />

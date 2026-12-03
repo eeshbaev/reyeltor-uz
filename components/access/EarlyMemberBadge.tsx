@@ -4,6 +4,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { radius } from '@/lib/design/radius';
 import { spacing } from '@/lib/design/spacing';
+import { formatDate } from '@/lib/format';
 import { useTheme } from '@/lib/theme';
 
 interface EarlyMemberBadgeProps {
@@ -13,6 +14,7 @@ interface EarlyMemberBadgeProps {
 
 export function formatMemberSince(iso: string, locale: string): string {
   try {
+    if (locale.toLowerCase().startsWith('uz')) return formatDate(iso, locale).replace(/^\d+-/, '');
     return new Date(iso).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
   } catch {
     return iso.slice(0, 7);
