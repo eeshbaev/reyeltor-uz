@@ -131,9 +131,20 @@ function selectForCity<T extends DemoLike>(
     if (realCount >= minRealPerDistrict) continue;
     let slots = Math.max(0, targetFor(district) - realCount);
     // Kinds alternate between starting with a rental and starting with a sale.
-    const sortedKinds = [...kinds.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([, list], kindIndex) => alternateTypes(list, (kindIndex + districtIndex) % 2 === 1));
+    const entries = [...kinds.entries()].sort(([a], [b]) => a.localeCompare(b));
+    let ordered = entries;
+    // A city with one district (the newer cities) shows only that district's demos. Alternate
+    // residential and commercial there, so a few demos always include both (the map opens on residential).
+    if (allDistricts.length === 1) {
+      const residential = entries.filter(([kind]) => kind.startsWith('residential:'));
+      const other = entries.filter(([kind]) => !kind.startsWith('residential:'));
+      ordered = [];
+      for (let i = 0; i < Math.max(residential.length, other.length); i++) {
+        if (residential[i]) ordered.push(residential[i]);
+        if (other[i]) ordered.push(other[i]);
+      }
+    }
+    const sortedKinds = ordered.map(([, list], kindIndex) => alternateTypes(list, (kindIndex + districtIndex) % 2 === 1));
     // Each district starts from a different kind, so the city as a whole shows every kind.
     const offset = sortedKinds.length ? districtIndex % sortedKinds.length : 0;
     const queues = [...sortedKinds.slice(offset), ...sortedKinds.slice(0, offset)];

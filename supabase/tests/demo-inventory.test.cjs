@@ -128,6 +128,11 @@ ok(allUrls.every((u) => u.startsWith('https://images.pexels.com/photos/')), 'all
 // All cities together (what the app actually shows with no real listings anywhere).
 const shownAll = selectDemoListings([], all, 'auto');
 const perCity = OTHER_CITY_DEMOS.map((p) => `${p.city} ${shownAll.filter((l) => l.district === p.district).length}`);
+const cityMixOk = OTHER_CITY_DEMOS.every((p) => {
+  const cityKinds = new Set(shownAll.filter((l) => l.district === p.district).map((l) => l.category));
+  return cityKinds.has('residential') && cityKinds.has('commercial');
+});
+ok(cityMixOk, 'each new city shows residential and commercial demos (the map opens on residential)');
 ok(shownAll.length === 10 + 5 * 9, `auto, no real listings anywhere: 10 Tashkent + ${perCity.join(', ')}`);
 ok(selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').filter((l) => l.district === 'Samarqand').length === 0
   && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 10 + 5 * 8,
