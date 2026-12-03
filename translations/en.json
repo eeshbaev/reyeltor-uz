@@ -358,7 +358,11 @@
       "invalidLink": "This listing link is invalid.",
       "postSuccessFirst": "Your first listing is live. Thank you for building Reyeltor-uz with us!",
       "priceDropBadge": "−{{percent}}% since {{date}}",
-      "priceDropA11y": "Price dropped {{percent}}%, from {{old}}"
+      "priceDropA11y": "Price dropped {{percent}}%, from {{old}}",
+      "publishHintPriceInvalid": "Price must be more than 0",
+      "publishHintAreaInvalid": "Area must be more than 0",
+      "floorAboveTotal": "Floor cannot be higher than the total number of floors",
+      "yearInvalid": "Enter a realistic year built"
     },
     "agent": {
       "trustNew": "New agent",
@@ -493,7 +497,9 @@
       "typeReferralFirstPost": "Friend's first listing",
       "typeReferralFirstFavorite": "Friend's first favorite",
       "checkInFailed": "Check-in failed. Please try again.",
-      "earnedNote": "Coins are earned in the app — there's nothing to buy."
+      "earnedNote": "Coins are earned in the app — there's nothing to buy.",
+      "checkInAlreadyClaimed": "You already checked in for this day.",
+      "checkInNotToday": "Check-in is only open on Tuesday, Thursday and Saturday (Tashkent time)."
     },
     "favorites": {
       "add": "Add to favorites",

@@ -358,7 +358,11 @@
       "invalidLink": "此房源链接无效。",
       "postSuccessFirst": "您的第一个房源已上线。感谢您与我们一起打造 Reyeltor-uz！",
       "priceDropBadge": "自 {{date}} 起 −{{percent}}%",
-      "priceDropA11y": "价格下降 {{percent}}%，原价 {{old}}"
+      "priceDropA11y": "价格下降 {{percent}}%，原价 {{old}}",
+      "publishHintPriceInvalid": "价格必须大于 0",
+      "publishHintAreaInvalid": "面积必须大于 0",
+      "floorAboveTotal": "楼层不能高于总楼层数",
+      "yearInvalid": "请输入合理的建成年份"
     },
     "agent": {
       "trustNew": "新代理",
@@ -493,7 +497,9 @@
       "typeReferralFirstPost": "首次发布推荐",
       "typeReferralFirstFavorite": "首次收藏推荐",
       "checkInFailed": "签到失败，请重试。",
-      "earnedNote": "金币通过使用应用获得——无需购买任何东西。"
+      "earnedNote": "金币通过使用应用获得——无需购买任何东西。",
+      "checkInAlreadyClaimed": "今天已经签到了。",
+      "checkInNotToday": "签到仅在周二、周四和周六（塔什干时间）开放。"
     },
     "favorites": {
       "add": "添加到收藏",

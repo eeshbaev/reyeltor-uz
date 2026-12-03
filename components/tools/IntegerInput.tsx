@@ -1,9 +1,10 @@
 import { StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { useNumericText } from '@/components/tools/useNumericText';
 import { AppText } from '@/components/ui/AppText';
 import { spacing } from '@/lib/design/spacing';
 import { toolInputStyle } from '@/lib/design/toolChrome';
 import { useTheme } from '@/lib/theme';
-import { formatIntegerInput, parseNumericInput } from '@/lib/tools/parseNumeric';
+import { formatIntegerInput, parseAmountInput } from '@/lib/tools/parseNumeric';
 
 interface IntegerInputProps extends Omit<TextInputProps, 'value' | 'onChangeText' | 'keyboardType'> {
   value: number;
@@ -23,15 +24,16 @@ export function IntegerInput({
   ...rest
 }: IntegerInputProps) {
   const theme = useTheme();
-  const display = value > 0 ? formatIntegerInput(value) : '';
+  const { text, onChangeText, onBlur } = useNumericText(value, parseAmountInput, formatIntegerInput, onChangeValue);
 
   return (
     <View style={[styles.row, containerStyle]}>
       <TextInput
         {...rest}
         style={[toolInputStyle(theme), { flex: 1 }, style]}
-        value={display}
-        onChangeText={(text) => onChangeValue(parseNumericInput(text))}
+        value={text}
+        onChangeText={onChangeText}
+        onBlur={onBlur}
         keyboardType="numeric"
         placeholder={placeholder}
         placeholderTextColor={placeholderTextColor ?? theme.colors.tertiary}

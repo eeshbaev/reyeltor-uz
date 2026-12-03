@@ -11,6 +11,7 @@ import rawQarshi from '@/lib/cities/boundaries/qarshi.json';
 import rawSamarkand from '@/lib/cities/boundaries/samarkand.json';
 import rawTermez from '@/lib/cities/boundaries/termez.json';
 import rawUrgench from '@/lib/cities/boundaries/urgench.json';
+import rawUzbekistan from '@/lib/cities/boundaries/uzbekistan.json';
 import type { MapCoverage } from '@/lib/constants';
 import { isInsidePolygon } from '@/lib/map/polygon';
 import type { MapAreaPolygon } from '@/types';
@@ -138,6 +139,16 @@ const OTHER_CITY_DISTRICT_FEATURES = OTHER_CITY_FEATURES.filter((f) => f.propert
 export function getCityDistrictCollection(): GeoJSON.FeatureCollection<GeoJSON.Polygon, DistrictProperties> {
   const otherCityDistricts = OTHER_CITY_DISTRICT_FEATURES.filter((f) => REGION_TIER_NAMES.has(f.properties.name));
   return { type: 'FeatureCollection', features: [...filterByCoverage(CITY_FEATURES, 'city'), ...otherCityDistricts] };
+}
+
+/** Whole-country outline (filled by scripts/build-city-data.mjs uzbekistan). */
+export function getCountryOutlineCollection(): GeoJSON.FeatureCollection {
+  return rawUzbekistan as GeoJSON.FeatureCollection;
+}
+
+/** One outline per city the app covers (the city-level boundary of each). */
+export function getCoveredCityOutlineCollection(): GeoJSON.FeatureCollection<GeoJSON.Polygon, DistrictProperties> {
+  return { type: 'FeatureCollection', features: OTHER_CITY_FEATURES.filter((f) => f.properties.tier === 'city').map((f) => withLabel(f, 'city')) };
 }
 
 export function getRegionDistrictCollection(): GeoJSON.FeatureCollection<GeoJSON.Polygon, DistrictProperties> {

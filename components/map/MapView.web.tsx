@@ -30,6 +30,9 @@ if (typeof document !== 'undefined') {
   maplibregl.setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
 }
 
+/** Below this zoom the map lists listings from all covered cities instead of only the selected one. */
+const COUNTRY_VIEW_MAX_ZOOM = 10;
+
 /** Panning limit: the union of every city's region, so Urganch, Nukus and Termez are not clamped out of view. */
 const ALL_CITY_REGION_BOUNDS = CITY_IDS.map((id) => CITIES[id].regionBounds).reduce<[number, number, number, number]>(
   ([w, s, e, n], [w2, s2, e2, n2]) => [Math.min(w, w2), Math.min(s, s2), Math.max(e, e2), Math.max(n, n2)],
@@ -39,6 +42,7 @@ const ALL_CITY_REGION_BOUNDS = CITY_IDS.map((id) => CITIES[id].regionBounds).red
 export const MapView = forwardRef<MapViewRef, MapViewProps>((
   {
     listings,
+    regionalListings,
     listingCategory,
     onListingPress,
     initialCenter,
@@ -134,7 +138,12 @@ export const MapView = forwardRef<MapViewRef, MapViewProps>((
     },
   }), [mapReady, mapSize]);
 
-  const index = useMemo(() => buildClusterIndex(listings), [listings]);
+  /** Zoomed out to the country view, every covered city is shown; closer in, only the selected city. */
+  const countryView = viewport.zoom < COUNTRY_VIEW_MAX_ZOOM;
+  const index = useMemo(
+    () => buildClusterIndex(countryView && regionalListings ? regionalListings : listings),
+    [countryView, listings, regionalListings],
+  );
 
   const clusters = useMemo(
     () => index.getClusters(viewport.bounds, Math.floor(viewport.zoom)),

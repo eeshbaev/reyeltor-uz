@@ -103,11 +103,11 @@ async function nominatimWay(id) {
   return item?.geojson ?? null;
 }
 
-async function nominatimPolygons(ids) {
+async function nominatimPolygons(ids, threshold = '0.0001') {
   const out = new Map();
   for (let i = 0; i < ids.length; i += 40) {
     const batch = ids.slice(i, i + 40);
-    const url = `https://nominatim.openstreetmap.org/lookup?osm_ids=${batch.map((id) => `R${id}`).join(',')}&format=json&polygon_geojson=1&polygon_threshold=0.0001`;
+    const url = `https://nominatim.openstreetmap.org/lookup?osm_ids=${batch.map((id) => `R${id}`).join(',')}&format=json&polygon_geojson=1&polygon_threshold=${threshold}`;
     const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(120_000) });
     if (!res.ok) throw new Error(`Nominatim HTTP ${res.status}`);
     for (const item of await res.json()) {
@@ -378,8 +378,23 @@ export const POIS: NeighborhoodPoi[] = ROWS.map(([id, name, nameUz, category, ki
   console.log(`  wrote ${pois.length} places`);
 }
 
+/** Whole-country outline of Uzbekistan (OSM relation 196240) -> lib/cities/boundaries/uzbekistan.json */
+async function buildCountry() {
+  const geojson = (await nominatimPolygons([196240], '0')).get(196240);
+  if (!geojson) throw new Error('Uzbekistan outline not found in OpenStreetMap');
+  const polys = geojson.type === 'Polygon' ? [geojson.coordinates] : geojson.coordinates;
+  const coordinates = polys.map((poly) => poly.map((ring) => simplify(ring, 2000, 0.0001)));
+  const geometry = { type: 'MultiPolygon', coordinates };
+  writeFileSync(join(ROOT, 'lib/cities/boundaries/uzbekistan.json'), JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { name: 'Uzbekistan' }, geometry }] }));
+  console.log(`uzbekistan: outline saved (${polys.length} parts)`);
+}
+
 async function main() {
   const arg = process.argv[2];
+  if (arg === 'uzbekistan') {
+    await buildCountry();
+    return;
+  }
   const ids = arg ? [arg] : Object.keys(CITIES);
   for (const id of ids) {
     if (!CITIES[id]) throw new Error(`Unknown city "${id}". Use one of: ${Object.keys(CITIES).join(', ')}`);

@@ -164,6 +164,7 @@ export function applyClientFilters(
   items: ListingWithPhotos[],
   filters: ListingFilters,
   usdRate = 12_017,
+  options: { anyCity?: boolean } = {},
 ): ListingWithPhotos[] {
   const priceMinUzs = filters.priceMin
     ? filterPriceToUzs(filters.priceMin, filters.priceCurrency, usdRate)
@@ -176,7 +177,7 @@ export function applyClientFilters(
   // This avoids re-enriching on every filter application (massive CPU savings)
   return items
     .filter((item) => {
-      if (cityOfListing(item) !== filters.city) return false;
+      if (!options.anyCity && cityOfListing(item) !== filters.city) return false;
       if (getListingCategory(item) !== filters.category) return false;
       if (!matchesTransaction(item, filters)) return false;
 

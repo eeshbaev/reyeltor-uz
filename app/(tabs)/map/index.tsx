@@ -60,7 +60,7 @@ export default function MapScreen() {
   const sheetRef = useRef<BottomSheet>(null);
   const mapRef = useRef<MapViewRef>(null);
   const detailRef = useRef<ListingDetailSheetRef>(null);
-  const { filters, setFilters, resetFilters, mapPoints, allListings, filteredListings, usdRate, loading, loadListingsIfNeeded, liveFetchFailed, refetch, city, setCity, cityReady } = useListingsCache();
+  const { filters, setFilters, resetFilters, mapPoints, regionalMapPoints, allListings, filteredListings, usdRate, loading, loadListingsIfNeeded, liveFetchFailed, refetch, city, setCity, cityReady } = useListingsCache();
   // New listings matching the latest map search are pushed (Favorites → Searches shows it).
   useLastSearchSync();
 
@@ -434,6 +434,7 @@ export default function MapScreen() {
         <MapView
           ref={mapRef}
           listings={mapPoints}
+          regionalListings={regionalMapPoints}
           listingCategory={filters.category}
           initialCenter={CITIES[city].center}
           drawMode={drawMode}

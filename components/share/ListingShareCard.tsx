@@ -75,7 +75,7 @@ export const ListingShareCard = forwardRef<React.ComponentRef<typeof View>, List
       <View style={styles.footer}>
         <View style={styles.brand}>
           <Image
-            source={require('../../assets/reyeltor-emblem-transparent.png')}
+            source={require('../../assets/icon.png')}
             style={styles.logo}
             contentFit="contain"
           />

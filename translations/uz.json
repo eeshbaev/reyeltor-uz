@@ -358,7 +358,11 @@
       "invalidLink": "Eʼlon havolasi notoʻgʻri.",
       "postSuccessFirst": "Birinchi eʼloningiz xaritada! Reyeltor-uzʼni biz bilan birga qurayotganingiz uchun rahmat!",
       "priceDropBadge": "{{date}} dan beri −{{percent}}%",
-      "priceDropA11y": "Narx {{percent}}% tushdi, avval {{old}} edi"
+      "priceDropA11y": "Narx {{percent}}% tushdi, avval {{old}} edi",
+      "publishHintPriceInvalid": "Narx 0 dan katta bo'lishi kerak",
+      "publishHintAreaInvalid": "Maydon 0 dan katta bo'lishi kerak",
+      "floorAboveTotal": "Qavat umumiy qavatlar sonidan yuqori bo'lishi mumkin emas",
+      "yearInvalid": "Qurilgan yilni to'g'ri kiriting"
     },
     "agent": {
       "trustNew": "Yangi agent",
@@ -493,7 +497,9 @@
       "typeReferralFirstPost": "Doʻstingizning birinchi eʼloni",
       "typeReferralFirstFavorite": "Doʻstingizning birinchi sevimlisi",
       "checkInFailed": "Belgilanish amalga oshmadi. Qayta urinib koʻring.",
-      "earnedNote": "Tangalar ilovada ishlab topiladi — hech narsa sotib olish shart emas."
+      "earnedNote": "Tangalar ilovada ishlab topiladi — hech narsa sotib olish shart emas.",
+      "checkInAlreadyClaimed": "Bu kun uchun allaqachon check-in qilgansiz.",
+      "checkInNotToday": "Check-in faqat seshanba, payshanba va shanba kunlari (Toshkent vaqti bilan) ochiq."
     },
     "favorites": {
       "add": "Sevimlilarga qoʻshish",

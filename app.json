@@ -9,10 +9,10 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#07090F",
-      "tabletSplashScreen": "./assets/splash-icon.png",
+      "tabletSplashScreen": "./assets/icon.png",
       "tabletBackgroundColor": "#07090F"
     },
     "ios": {
@@ -39,7 +39,7 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#F6EFE5",
-        "foregroundImage": "./assets/android-icon-foreground.png",
+        "foregroundImage": "./assets/icon.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },

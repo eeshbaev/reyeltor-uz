@@ -24,6 +24,8 @@ interface ListingsContextValue {
   allListings: ListingWithPhotos[];
   filteredListings: ListingWithPhotos[];
   mapPoints: MapListingPoint[];
+  /** Map points of every city, used when the map is zoomed out to the country view. */
+  regionalMapPoints: MapListingPoint[];
   loading: boolean;
   /** Map filters; `filters.city` is always the selected city. */
   filters: ListingFilters;
@@ -330,6 +332,20 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
     [allListings, filters, usdRate],
   );
 
+  const regionalMapPoints: MapListingPoint[] = useMemo(
+    () =>
+      applyClientFilters(allListings, filters, usdRate, { anyCity: true }).map((l) => ({
+        id: l.id,
+        lat: l.lat,
+        lng: l.lng,
+        price: l.price,
+        type: l.type,
+        rooms: l.rooms,
+        is_featured: l.is_featured,
+      })),
+    [allListings, filters, usdRate],
+  );
+
   const mapPoints: MapListingPoint[] = useMemo(
     () =>
       filteredListings.map((l) => ({
@@ -349,6 +365,7 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
       allListings,
       filteredListings,
       mapPoints,
+      regionalMapPoints,
       loading,
       filters,
       setFilters,
@@ -363,7 +380,7 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
       liveFetchFailed,
       usdRate,
     }),
-    [allListings, filteredListings, mapPoints, loading, filters, setFilters, city, setCity, cityReady, fetchListings, useDemo, usdRate, loadListingsIfNeeded, upsertListing, liveFetchFailed],
+    [allListings, filteredListings, mapPoints, regionalMapPoints, loading, filters, setFilters, city, setCity, cityReady, fetchListings, useDemo, usdRate, loadListingsIfNeeded, upsertListing, liveFetchFailed],
   );
 
   return <ListingsContext.Provider value={value}>{children}</ListingsContext.Provider>;

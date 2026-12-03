@@ -23,6 +23,8 @@ export interface MapViewport {
 
 export interface MapViewProps {
   listings: MapListingPoint[];
+  /** All cities' points, shown instead of `listings` when zoomed out to the country view. */
+  regionalListings?: MapListingPoint[];
   listingCategory: ListingCategory;
   onListingPress: (id: string) => void;
   initialCenter?: { latitude: number; longitude: number; zoom: number };

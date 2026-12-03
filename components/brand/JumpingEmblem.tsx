@@ -14,10 +14,10 @@ import Animated, {
 import { FrostedView } from '@/components/ui/FrostedView';
 import { useReduceMotion } from '@/lib/hooks/useReduceMotion';
 
-const INLINE_EMBLEM_SOURCE = require('../../assets/reyeltor-emblem-inline.png');
-const EMBLEM_SOURCE = require('../../assets/reyeltor-emblem-transparent.png');
+const INLINE_EMBLEM_SOURCE = require('../../assets/icon.png');
+const EMBLEM_SOURCE = require('../../assets/icon.png');
 /** Original flat pin asset (798×990 cropped). */
-const INLINE_ASPECT = 798 / 990;
+const INLINE_ASPECT = 1; // main logo is square
 
 const LAND_SPRING = { damping: 9, stiffness: 320, mass: 0.55 };
 const ENTRANCE_SPRING = { damping: 14, stiffness: 140, mass: 0.85 };

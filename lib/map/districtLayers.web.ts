@@ -1,7 +1,12 @@
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl';
 import type { MapCoverage } from '@/lib/constants';
 import { CITY_BOUNDARY_STYLE, REGION_BOUNDARY_STYLE } from '@/lib/map/boundaryConstants';
-import { getCityDistrictCollection, getRegionDistrictCollection } from '@/lib/map/districtBoundaries';
+import {
+  getCityDistrictCollection,
+  getCountryOutlineCollection,
+  getCoveredCityOutlineCollection,
+  getRegionDistrictCollection,
+} from '@/lib/map/districtBoundaries';
 
 const CITY_SOURCE_ID = 'tashkent-city-districts';
 const REGION_SOURCE_ID = 'tashkent-region-districts';
@@ -9,14 +14,22 @@ const CITY_FILL_LAYER_ID = 'tashkent-city-fill';
 const CITY_LINE_LAYER_ID = 'tashkent-city-line';
 const REGION_FILL_LAYER_ID = 'tashkent-region-fill';
 const REGION_LINE_LAYER_ID = 'tashkent-region-line';
+const COUNTRY_SOURCE_ID = 'uzbekistan-country';
+const COUNTRY_FILL_LAYER_ID = 'uzbekistan-country-fill';
+const COUNTRY_LINE_LAYER_ID = 'uzbekistan-country-line';
+const COVERED_CITY_SOURCE_ID = 'covered-city-outlines';
+const COVERED_CITY_LINE_LAYER_ID = 'covered-city-line';
 
 const ALL_LAYER_IDS = [
+  COVERED_CITY_LINE_LAYER_ID,
+  COUNTRY_LINE_LAYER_ID,
+  COUNTRY_FILL_LAYER_ID,
   CITY_LINE_LAYER_ID,
   REGION_LINE_LAYER_ID,
   CITY_FILL_LAYER_ID,
   REGION_FILL_LAYER_ID,
 ];
-const ALL_SOURCE_IDS = [CITY_SOURCE_ID, REGION_SOURCE_ID];
+const ALL_SOURCE_IDS = [CITY_SOURCE_ID, REGION_SOURCE_ID, COUNTRY_SOURCE_ID, COVERED_CITY_SOURCE_ID];
 
 function addBoundaryLayers(map: MapLibreMap, coverage: MapCoverage) {
   const cityData = getCityDistrictCollection();
@@ -25,6 +38,29 @@ function addBoundaryLayers(map: MapLibreMap, coverage: MapCoverage) {
 
   map.addSource(CITY_SOURCE_ID, { type: 'geojson', data: cityData });
   map.addSource(REGION_SOURCE_ID, { type: 'geojson', data: regionData });
+  map.addSource(COUNTRY_SOURCE_ID, { type: 'geojson', data: getCountryOutlineCollection() });
+  map.addSource(COVERED_CITY_SOURCE_ID, { type: 'geojson', data: getCoveredCityOutlineCollection() });
+
+  map.addLayer({
+    id: COUNTRY_FILL_LAYER_ID,
+    type: 'fill',
+    source: COUNTRY_SOURCE_ID,
+    paint: {
+      'fill-color': '#2563eb',
+      'fill-opacity': 0.025,
+    },
+  });
+
+  map.addLayer({
+    id: COUNTRY_LINE_LAYER_ID,
+    type: 'line',
+    source: COUNTRY_SOURCE_ID,
+    paint: {
+      'line-color': '#475569',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.2, 9, 1.8],
+      'line-opacity': 0.7,
+    },
+  });
 
   map.addLayer({
     id: REGION_FILL_LAYER_ID,
@@ -42,7 +78,7 @@ function addBoundaryLayers(map: MapLibreMap, coverage: MapCoverage) {
     source: CITY_SOURCE_ID,
     paint: {
       'fill-color': '#2563eb',
-      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.04, 11, 0.07, 14, 0.1],
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 11, 0.04, 14, 0.1],
     },
   });
 
@@ -55,6 +91,17 @@ function addBoundaryLayers(map: MapLibreMap, coverage: MapCoverage) {
       'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 12, 1.6, 16, 2],
       'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.5, 12, 0.7, 15, 0.85],
       'line-dasharray': [2, 1.5],
+    },
+  });
+
+  map.addLayer({
+    id: COVERED_CITY_LINE_LAYER_ID,
+    type: 'line',
+    source: COVERED_CITY_SOURCE_ID,
+    paint: {
+      'line-color': '#1e3a8a',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.6, 9, 2.4, 13, 3],
+      'line-opacity': 0.9,
     },
   });
 
@@ -78,6 +125,7 @@ export function syncDistrictLayers(map: MapLibreMap, coverage: MapCoverage) {
   if (map.getSource(CITY_SOURCE_ID)) {
     (map.getSource(CITY_SOURCE_ID) as GeoJSONSource).setData(cityData);
     (map.getSource(REGION_SOURCE_ID) as GeoJSONSource).setData(regionData);
+    (map.getSource(COVERED_CITY_SOURCE_ID) as GeoJSONSource | undefined)?.setData(getCoveredCityOutlineCollection());
     return;
   }
 

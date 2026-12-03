@@ -358,7 +358,11 @@
       "invalidLink": "Bu ilan bağlantısı geçersiz.",
       "postSuccessFirst": "İlk ilanınız yayında. Reyeltor-uz’u bizimle birlikte büyüttüğünüz için teşekkürler!",
       "priceDropBadge": "{{date}} tarihinden beri −%{{percent}}",
-      "priceDropA11y": "Fiyat %{{percent}} düştü, önceki {{old}}"
+      "priceDropA11y": "Fiyat %{{percent}} düştü, önceki {{old}}",
+      "publishHintPriceInvalid": "Fiyat 0'dan büyük olmalı",
+      "publishHintAreaInvalid": "Alan 0'dan büyük olmalı",
+      "floorAboveTotal": "Kat, toplam kat sayısından yüksek olamaz",
+      "yearInvalid": "Gerçekçi bir inşa yılı girin"
     },
     "agent": {
       "trustNew": "Yeni Acenta",
@@ -493,7 +497,9 @@
       "typeReferralFirstPost": "İlk İlan Referralı",
       "typeReferralFirstFavorite": "İlk Favori Referralı",
       "checkInFailed": "Giriş kaydı yapılamadı. Lütfen tekrar deneyin.",
-      "earnedNote": "Coin’ler uygulamada kazanılır — satın almanız gereken hiçbir şey yok."
+      "earnedNote": "Coin’ler uygulamada kazanılır — satın almanız gereken hiçbir şey yok.",
+      "checkInAlreadyClaimed": "Bu gün için zaten check-in yaptınız.",
+      "checkInNotToday": "Check-in yalnızca salı, perşembe ve cumartesi günleri (Taşkent saati) açıktır."
     },
     "favorites": {
       "add": "Favorilere Ekle",

@@ -21,8 +21,10 @@ import { quickShare } from '@/lib/growth/quickShare';
 import { getOrCreateReferralCode } from '@/lib/growth/referral';
 import { buildReferralShareText } from '@/lib/growth/shareMessage';
 import i18nInstance from '@/lib/i18n';
+import { serverErrorCode } from '@/lib/serverErrors';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
+import { tashkentToday, tashkentWeekday } from '@/lib/time/tashkent';
 import type { CoinTransaction } from '@/types';
 
 export default function CoinsScreen() {
@@ -37,8 +39,9 @@ export default function CoinsScreen() {
   const [loading, setLoading] = useState(true);
   const [referralCode, setReferralCode] = useState<string | null>(null);
 
-  const today = new Date().toISOString().slice(0, 10);
-  const dayOfWeek = new Date().getDay();
+  // Tashkent time, the same clock the database uses to validate check-ins.
+  const today = tashkentToday();
+  const dayOfWeek = tashkentWeekday();
   const canCheckIn = CHECKIN_DAYS.includes(dayOfWeek) && !checkedInToday;
 
   const load = useCallback(async () => {
@@ -80,7 +83,19 @@ export default function CoinsScreen() {
         .insert({ user_id: session.user.id, checked_in_on: today });
 
       // The database validates the day and awards the coin in the same transaction.
-      if (logError) throw logError;
+      if (logError) {
+        const code = serverErrorCode(logError);
+        if (code === 'checkin_already_claimed') {
+          Alert.alert(t('common.error'), t('coins.checkInAlreadyClaimed'));
+          await load();
+          return;
+        }
+        if (code === 'checkin_not_available_today' || code === 'checkin_invalid_date') {
+          Alert.alert(t('common.error'), t('coins.checkInNotToday'));
+          return;
+        }
+        throw logError;
+      }
 
       await refreshProfile();
       await load();

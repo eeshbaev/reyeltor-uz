@@ -98,3 +98,9 @@ export function enrichListing(listing: ListingWithPhotos): ListingWithPhotos {
     users: listing.users,
   };
 }
+
+/** Sold, rented, expired, or removed listings: the seller can no longer be contacted about them. */
+export function isContactable(listing: { status?: ListingStatus | null } | null | undefined): boolean {
+  if (!listing) return false;
+  return listing.status == null || listing.status === 'active';
+}

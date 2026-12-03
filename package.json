@@ -87,7 +87,7 @@
     "verify:supabase": "node scripts/verify-supabase.mjs",
     "verify:production": "node scripts/verify-production.mjs",
     "test:db": "node supabase/tests/saved-searches.sql-test.mjs",
-    "test:logic": "node --experimental-strip-types supabase/tests/telegram-auth.logic-test.mjs && node --experimental-strip-types supabase/tests/alerts-copy.test.mjs && node --experimental-strip-types supabase/tests/saved-search-alerts.plan-test.mjs && node supabase/tests/demo-inventory.test.cjs",
+    "test:logic": "node --experimental-strip-types supabase/tests/telegram-auth.logic-test.mjs && node --experimental-strip-types supabase/tests/alerts-copy.test.mjs && node --experimental-strip-types supabase/tests/saved-search-alerts.plan-test.mjs && node supabase/tests/demo-inventory.test.cjs && node --experimental-strip-types supabase/tests/number-input.test.mjs",
     "check": "tsc --noEmit -p . && eslint . --max-warnings 0 && npm run test:logic"
   },
   "private": true

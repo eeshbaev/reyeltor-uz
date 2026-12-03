@@ -1,9 +1,10 @@
 import { StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { useNumericText } from '@/components/tools/useNumericText';
 import { AppText } from '@/components/ui/AppText';
 import { spacing } from '@/lib/design/spacing';
 import { toolInputStyle } from '@/lib/design/toolChrome';
 import { useTheme } from '@/lib/theme';
-import { formatDecimalInput, formatIntegerInput, parseNumericInput } from '@/lib/tools/parseNumeric';
+import { formatDecimalInput, formatIntegerInput, parseAmountInput, parseDecimalInput } from '@/lib/tools/parseNumeric';
 
 interface MoneyInputProps extends Omit<TextInputProps, 'value' | 'onChangeText' | 'keyboardType'> {
   value: number;
@@ -26,12 +27,9 @@ export function MoneyInput({
   ...rest
 }: MoneyInputProps) {
   const theme = useTheme();
-  const display =
-    value > 0
-      ? decimals > 0
-        ? formatDecimalInput(value, decimals)
-        : formatIntegerInput(value)
-      : '';
+  const parse = decimals > 0 ? parseDecimalInput : parseAmountInput;
+  const format = (v: number) => (decimals > 0 ? formatDecimalInput(v, decimals) : formatIntegerInput(v));
+  const { text, onChangeText, onBlur } = useNumericText(value, parse, format, onChangeValue);
 
   return (
     <View style={[styles.row, containerStyle]}>
@@ -42,8 +40,9 @@ export function MoneyInput({
           { flex: 1 },
           style,
         ]}
-        value={display}
-        onChangeText={(text) => onChangeValue(parseNumericInput(text))}
+        value={text}
+        onChangeText={onChangeText}
+        onBlur={onBlur}
         keyboardType={decimals > 0 ? 'decimal-pad' : 'numeric'}
         placeholder={placeholder}
         placeholderTextColor={placeholderTextColor ?? theme.colors.tertiary}

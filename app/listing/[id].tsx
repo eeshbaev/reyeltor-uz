@@ -39,6 +39,7 @@ import { useFormatPrice } from '@/lib/hooks/useFormatPrice';
 import { useListingFavorite } from '@/lib/hooks/useListingFavorite';
 import { fetchAreaMedianPrice, fetchActiveListingCount, fetchListingById, fetchPriceHistory } from '@/lib/hooks/useListings';
 import { useOpenListingOnMap } from '@/lib/hooks/useOpenListingOnMap';
+import { isContactable } from '@/lib/listing';
 import { recordListingEvent } from '@/lib/listingEvents';
 import { logger } from '@/lib/logging/logger';
 import { getPublicPhone } from '@/lib/profile/publicContact';
@@ -125,6 +126,7 @@ function ListingDetailScreenContent() {
   }, [listing]);
 
   const handleCallAgent = useCallback(() => {
+    if (!isContactable(listing)) return;
     const publicPhone = getPublicPhone(listing?.users ?? null);
     if (publicPhone) {
       if (listing) void recordListingEvent(listing.id, 'contact_call');
@@ -326,7 +328,7 @@ function ListingDetailScreenContent() {
           ) : null}
 
           <View style={styles.actions}>
-            {getPublicPhone(agent) ? (
+            {getPublicPhone(agent) && isContactable(listing) ? (
               <Pressable style={styles.actionBtn} onPress={handleCallAgent}>
                 <Text style={styles.actionText}>{t('common.call')}</Text>
               </Pressable>

@@ -47,6 +47,7 @@ import { serverErrorCode } from '@/lib/serverErrors';
 import { uploadLocalImage } from '@/lib/storage/uploadLocalImage';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
+import { parseAmountInput } from '@/lib/tools/parseNumeric';
 import type { Listing, ListingCategory, ListingType, ListingWithPhotos, PropertyLevel, PropertyView } from '@/types';
 
 interface PostFormState {
@@ -70,6 +71,11 @@ interface PostFormState {
 
 interface PostListingFormProps {
   bottomPadding?: number;
+}
+
+/** Years a building could plausibly have been finished in (new builds may be listed a year ahead). */
+function isPlausibleYear(year: number): boolean {
+  return year >= 1800 && year <= new Date().getFullYear() + 1;
 }
 
 export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormProps) {
@@ -295,10 +301,16 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
   const publishDisabledReason = useMemo(() => {
     if (photos.length === 0) return t('listing.publishHintPhotos');
     if (!form.price.trim()) return t('listing.publishHintPrice');
+    if (parseAmountInput(form.price) <= 0) return t('listing.publishHintPriceInvalid');
     if (!form.area_m2.trim()) return t('listing.publishHintArea');
+    if (parseAmountInput(form.area_m2) <= 0) return t('listing.publishHintAreaInvalid');
+    if (form.floor && form.total_floors && parseAmountInput(form.floor) > parseAmountInput(form.total_floors)) {
+      return t('listing.floorAboveTotal');
+    }
+    if (form.year_built && !isPlausibleYear(parseAmountInput(form.year_built))) return t('listing.yearInvalid');
     if (!form.district.trim()) return t('listing.publishHintDistrict');
     return undefined;
-  }, [form.area_m2, form.district, form.price, photos.length, t]);
+  }, [form.area_m2, form.district, form.floor, form.price, form.total_floors, form.year_built, photos.length, t]);
 
   const canSubmit = !publishDisabledReason && canAfford;
 
@@ -307,14 +319,14 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     category: form.category,
     property_type: form.property_type,
     bathrooms: form.bathrooms,
-    year_built: form.year_built ? Number(form.year_built) : null,
+    year_built: form.year_built ? parseAmountInput(form.year_built) : null,
     property_views: form.property_views,
     level: form.level,
-    price: Number(form.price),
+    price: parseAmountInput(form.price),
     rooms: form.category === 'commercial' ? 0 : form.rooms,
-    area_m2: Number(form.area_m2),
-    floor: form.floor ? Number(form.floor) : null,
-    total_floors: form.total_floors ? Number(form.total_floors) : null,
+    area_m2: parseAmountInput(form.area_m2),
+    floor: form.floor ? parseAmountInput(form.floor) : null,
+    total_floors: form.total_floors ? parseAmountInput(form.total_floors) : null,
     district: form.district,
     lat: form.lat,
     lng: form.lng,
@@ -411,7 +423,7 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     setSubmitting(false);
     hapticSuccess();
 
-    upsertListing(enrichListing({ ...listing, status: 'active', listing_photos: photosForCache }));
+    upsertListing(enrichListing({ ...listing, listing_photos: photosForCache }));
     void refetch();
 
     router.replace({

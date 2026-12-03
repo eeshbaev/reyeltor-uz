@@ -34,6 +34,7 @@ import { quickShare } from '@/lib/growth/quickShare';
 import { hapticLight } from '@/lib/haptics';
 import { useFormatPrice } from '@/lib/hooks/useFormatPrice';
 import { fetchAreaMedianPrice, fetchActiveListingCount, fetchListingById, fetchPriceHistory } from '@/lib/hooks/useListings';
+import { isContactable } from '@/lib/listing';
 import { recordListingEvent } from '@/lib/listingEvents';
 import { TAB_BAR_CLEARANCE } from '@/lib/navigation/tabBarMetrics';
 import { getPublicPhone } from '@/lib/profile/publicContact';
@@ -244,7 +245,7 @@ export const ListingDetailSheet = forwardRef<ListingDetailSheetRef, ListingDetai
           </View>
           <View style={styles.body}>
               <View style={styles.actionRow}>
-                {getPublicPhone(agent) ? (
+                {getPublicPhone(agent) && isContactable(listing) ? (
                   <TouchableOpacity
                     style={[styles.actionPrimary, { backgroundColor: theme.colors.accent }]}
                     onPress={() => {

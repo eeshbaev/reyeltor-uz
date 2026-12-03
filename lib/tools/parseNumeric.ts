@@ -1,7 +1,33 @@
-export function parseNumericInput(value: string): number {
-  const cleaned = value.replace(/[^\d.]/g, '');
-  const n = parseFloat(cleaned);
+/**
+ * Parses what a user typed into a whole-amount field (prices in UZS, areas, years).
+ * Spaces, dots and commas are thousands separators here: "1 500 000", "1.500.000", "1,500,000" → 1500000.
+ */
+export function parseAmountInput(value: string): number {
+  const digits = value.replace(/\D/g, '');
+  if (!digits) return 0;
+  const n = Number(digits);
   return Number.isFinite(n) ? n : 0;
+}
+
+/**
+ * Parses a decimal field (interest rates, USD amounts with cents).
+ * Both "." and "," are accepted as the decimal separator: "12.5" and "12,5" → 12.5.
+ */
+export function parseDecimalInput(value: string): number {
+  const cleaned = value.replace(/[\s'\u00a0]/g, '').replace(',', '.');
+  const firstDot = cleaned.indexOf('.');
+  const normalized =
+    firstDot === -1
+      ? cleaned.replace(/\D/g, '')
+      : `${cleaned.slice(0, firstDot).replace(/\D/g, '')}.${cleaned.slice(firstDot + 1).replace(/\D/g, '')}`;
+  if (!normalized || normalized === '.') return 0;
+  const n = parseFloat(normalized);
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** Route parameters and whole-number fields. */
+export function parseNumericInput(value: string): number {
+  return parseAmountInput(value);
 }
 
 /** Format a whole number with thousands separators for text inputs. */
