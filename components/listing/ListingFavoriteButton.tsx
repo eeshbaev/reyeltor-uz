@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { AppText } from '@/components/ui/AppText';
 import { FrostedView } from '@/components/ui/FrostedView';
@@ -66,7 +66,8 @@ export function ListingFavoriteButton({
   }
 
   if (variant === 'overlay') {
-    if (gestureHandler) {
+    // On web the RNGH touchable renders a <button> inside the card's <button>, which is invalid HTML.
+    if (gestureHandler && Platform.OS !== 'web') {
       return (
         <TouchableOpacity
           onPress={toggleFavorite}
