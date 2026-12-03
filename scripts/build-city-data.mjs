@@ -88,6 +88,11 @@ async function overpassFetch(query, label) {
 /** Polygons by relation id, from Nominatim (it assembles the rings for us). */
 /** City areas that OSM stores as a place way rather than an admin relation (name -> way id). */
 const CITY_WAY_OVERRIDES = { urgench: { Urganch: 110132970 } };
+/** Districts whose OSM name is spelled differently (Karakalpak); name -> relation id. */
+const RELATION_OVERRIDES = {
+  nukus: { Nukus: 7284021, "Boʻzatov": 10041797, "Qanliqoʻl": 2094502 },
+  termez: { Termiz: 15352026 },
+};
 
 async function nominatimWay(id) {
   const url = `https://nominatim.openstreetmap.org/lookup?osm_ids=W${id}&format=json&polygon_geojson=1&polygon_threshold=0.0001`;
@@ -222,6 +227,11 @@ async function buildBoundaries(cityId) {
   const chosen = new Map();
   const unmatched = [];
   for (const entry of entries) {
+    const forced = RELATION_OVERRIDES[cityId]?.[entry.name];
+    if (forced) {
+      chosen.set(entry.name, { ...entry, id: forced, osmName: `R${forced} (override)` });
+      continue;
+    }
     const hits = rels.filter((r) => matches(entry.want, r.tags ?? {}));
     // Prefer the exact kind (city vs tuman), then the lower admin level (bigger unit).
     hits.sort((a, b) => {

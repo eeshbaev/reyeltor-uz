@@ -8,7 +8,8 @@ import { ListingBubble } from './ListingBubble';
 import { buildClusterIndex, MapMarkersLayer } from './MapMarkersLayer.web';
 import { NeighborhoodMarkersLayer } from './NeighborhoodMarkersLayer.web';
 import type { MapViewProps, MapViewRef } from './types';
-import { TASHKENT_CENTER, TASHKENT_MAP_MAX_BOUNDS } from '@/lib/constants';
+import { CITIES, CITY_IDS } from '@/lib/cities';
+import { TASHKENT_CENTER } from '@/lib/constants';
 import { getCategoryColors } from '@/lib/design/categoryColors';
 import { getVisibleMapLandmarks } from '@/lib/map/ambientMapLayers';
 import { syncDistrictLayers } from '@/lib/map/districtLayers.web';
@@ -21,6 +22,18 @@ import { AMBIENT_MAP_MIN_ZOOM, POI_AMBIENT_TAP_MIN_ZOOM, POI_MAP_MIN_ZOOM } from
 import { useTheme } from '@/lib/theme';
 import type { MapAreaPolygon } from '@/types';
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+// The map's background worker is served from /public (copied from maplibre-gl's dist folder),
+// because Metro cannot bundle it and the inline worker failed to load in the browser.
+if (typeof document !== 'undefined') {
+  maplibregl.setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
+}
+
+/** Panning limit: the union of every city's region, so Urganch, Nukus and Termez are not clamped out of view. */
+const ALL_CITY_REGION_BOUNDS = CITY_IDS.map((id) => CITIES[id].regionBounds).reduce<[number, number, number, number]>(
+  ([w, s, e, n], [w2, s2, e2, n2]) => [Math.min(w, w2), Math.min(s, s2), Math.max(e, e2), Math.max(n, n2)],
+  [180, 90, -180, -90],
+);
 
 export const MapView = forwardRef<MapViewRef, MapViewProps>((
   {
@@ -150,7 +163,7 @@ export const MapView = forwardRef<MapViewRef, MapViewProps>((
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const [west, south, east, north] = TASHKENT_MAP_MAX_BOUNDS;
+    const [west, south, east, north] = ALL_CITY_REGION_BOUNDS;
 
     const map = new maplibregl.Map({
       container: containerRef.current,
