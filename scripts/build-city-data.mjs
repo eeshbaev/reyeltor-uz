@@ -457,10 +457,112 @@ async function runSurvey(only) {
   console.log(`\nSurvey saved to .city-cache/survey.json (${Object.keys(out).length} cities).`);
 }
 
+
+// ---------- areas (mahallas / named neighbourhoods) ----------
+
+function pointInRing(lng, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function cityRings(cityId) {
+  const geo = JSON.parse(readFileSync(join(ROOT, `lib/cities/boundaries/${cityId}.json`), 'utf8'));
+  const rings = [];
+  for (const f of geo.features.filter((x) => x.properties.tier === 'city')) {
+    const g = f.geometry;
+    if (g.type === 'Polygon') rings.push(g.coordinates[0]);
+    else if (g.type === 'MultiPolygon') for (const poly of g.coordinates) rings.push(poly[0]);
+  }
+  return rings;
+}
+
+const centerOf = (e) => (e.center ? { lat: e.center.lat, lng: e.center.lon } : e.lat != null ? { lat: e.lat, lng: e.lon } : null);
+const areaName = (t) => (t['name:uz'] || t.name || t['name:ru'] || '').trim();
+const normName = (n) => n.toLowerCase().normalize('NFC').replace(/[ʻʼ'‘’`´]/g, '').replace(/\b(mahallasi|mahalla|mfy|massivi|massiv|kvartali)\b/g, '').replace(/\s+/g, ' ').trim();
+
+/**
+ * Areas of one city. Where OpenStreetMap has official mahalla boundaries (admin level 10, 20 or more
+ * inside the city) those are used; otherwise the named neighbourhoods, quarters and residential
+ * areas. Nothing is invented: every area is an OpenStreetMap object inside the city outline.
+ * Written to lib/cities/areas/<city>.json as name + centre point.
+ */
+async function buildAreas(cityId) {
+  const B = cityBbox(cityId);
+  console.log(`\n${cityId}: areas (bbox ${B})`);
+  const rings = cityRings(cityId);
+  const inside = (c) => !!c && rings.some((r) => pointInRing(c.lng, c.lat, r));
+  const admin = await overpass(
+    `[out:json][timeout:120];relation["boundary"="administrative"]["admin_level"="10"](${B});out tags center;`,
+    'mahalla relations',
+    `areas-${cityId}-admin10`,
+  );
+  const places = await overpass(
+    `[out:json][timeout:120];nwr["place"~"^(suburb|quarter|neighbourhood|borough|city_block)$"]["name"](${B});out tags center;`,
+    'named places',
+    `survey-${cityId}-places`,
+  );
+  const residential = await overpass(
+    `[out:json][timeout:120];nwr["landuse"="residential"]["name"](${B});out tags center;`,
+    'named residential areas',
+    `survey-${cityId}-residential`,
+  );
+  const toAreas = (list, kind) =>
+    list
+      .map((e) => ({ name: areaName(e.tags ?? {}), kind, c: centerOf(e) }))
+      .filter((a) => a.name && inside(a.c));
+  const mahallas = toAreas(admin, 'mahalla');
+  let source;
+  let areas;
+  if (mahallas.length >= 20) {
+    source = 'mahalla';
+    areas = mahallas;
+  } else {
+    source = 'named';
+    areas = [...toAreas(places, 'place'), ...toAreas(residential, 'residential')];
+  }
+  const seen = new Set();
+  const out = [];
+  for (const a of areas.sort((x, y) => x.name.localeCompare(y.name))) {
+    const key = normName(a.name);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push({ name: a.name, kind: a.kind, lat: Number(a.c.lat.toFixed(5)), lng: Number(a.c.lng.toFixed(5)) });
+  }
+  const dir = join(ROOT, 'lib/cities/areas');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, `${cityId}.json`), JSON.stringify({ city: cityId, source, areas: out }, null, 1));
+  console.log(`  ${cityId}: ${out.length} areas (${source})`);
+  return { id: cityId, source, count: out.length };
+}
+
+async function runAreas(only) {
+  const ids = only ? [only] : Object.keys(CITIES);
+  const summary = [];
+  for (const id of ids) {
+    if (!CITIES[id]) throw new Error(`Unknown city "${id}"`);
+    try {
+      summary.push(await buildAreas(id));
+    } catch (error) {
+      console.error(`\n${id}: areas stopped (${error.message ?? error}). Run again; finished cities are kept.`);
+    }
+  }
+  console.log('\nAreas written to lib/cities/areas/:');
+  for (const r of summary) console.log(`  ${r.id}: ${r.count} (${r.source})`);
+}
+
 async function main() {
   const arg = process.argv[2];
   if (arg === 'survey') {
     await runSurvey(process.argv[3]);
+    return;
+  }
+  if (arg === 'areas') {
+    await runAreas(process.argv[3]);
     return;
   }
   if (arg === 'uzbekistan') {
