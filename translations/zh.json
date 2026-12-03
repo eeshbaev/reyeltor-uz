@@ -362,7 +362,12 @@
       "publishHintPriceInvalid": "价格必须大于 0",
       "publishHintAreaInvalid": "面积必须大于 0",
       "floorAboveTotal": "楼层不能高于总楼层数",
-      "yearInvalid": "请输入合理的建成年份"
+      "yearInvalid": "请输入合理的建成年份",
+      "outsideCoverageTitle": "该地区暂未覆盖",
+      "outsideCoverage": "房源只能发布在地图上的城市内。请将标记移动到已覆盖的城市中。",
+      "photosAllFailed": "照片全部上传失败，因此未发布房源。请检查网络后重试。",
+      "photosPartialTitle": "部分照片上传失败",
+      "publishAnyway": "仍然发布"
     },
     "agent": {
       "trustNew": "新代理",

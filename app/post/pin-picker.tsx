@@ -206,6 +206,10 @@ export default function PinPickerScreen() {
         <Button
           label={t('listing.confirmPin')}
           onPress={() => {
+            if (!cityAtPoint(pin.lat, pin.lng)) {
+              Alert.alert(t('listing.outsideCoverageTitle'), t('listing.outsideCoverage'));
+              return;
+            }
             savePin(pin.lat, pin.lng, displayAddress);
             router.back();
           }}

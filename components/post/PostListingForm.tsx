@@ -47,7 +47,7 @@ import { serverErrorCode } from '@/lib/serverErrors';
 import { uploadLocalImage } from '@/lib/storage/uploadLocalImage';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
-import { parseAmountInput } from '@/lib/tools/parseNumeric';
+import { parseAmountInput, parseDecimalInput } from '@/lib/tools/parseNumeric';
 import type { Listing, ListingCategory, ListingType, ListingWithPhotos, PropertyLevel, PropertyView } from '@/types';
 
 interface PostFormState {
@@ -59,6 +59,7 @@ interface PostFormState {
   property_views: PropertyView[];
   level: PropertyLevel | null;
   price: string;
+  price_currency: 'UZS' | 'USD';
   rooms: number;
   area_m2: string;
   floor: string;
@@ -83,7 +84,7 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
   const theme = useTheme();
   const router = useRouter();
   const { session, profile, refreshProfile } = useAuth();
-  const { refetch, upsertListing, city: mapCity } = useListingsCache();
+  const { refetch, upsertListing, city: mapCity, usdRate } = useListingsCache();
   const { formatPrice } = useFormatPrice();
   const categoryColors = useMemo(
     () => getCategoryColors(theme.scheme, 'residential'),
@@ -116,6 +117,7 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     property_views: [],
     level: null,
     price: '',
+    price_currency: 'UZS',
     rooms: 2,
     area_m2: '',
     floor: '',
@@ -242,6 +244,10 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     try {
       const coords = await requestCurrentLocation();
       if (!coords) return;
+      if (!cityAtPoint(coords.lat, coords.lng)) {
+        Alert.alert(t('listing.outsideCoverageTitle'), t('listing.outsideCoverage'));
+        return;
+      }
       const geocoded = await reverseGeocode(coords.lat, coords.lng, i18n.language);
       applyExactCoords(
         coords.lat,
@@ -298,19 +304,25 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
 
   const canAfford = (profile?.coin_balance ?? 0) >= cost;
 
+  // USD amounts may have cents; UZS amounts are whole numbers. The listing always stores its UZS value.
+  const priceAmount =
+    form.price_currency === 'USD' ? parseDecimalInput(form.price) : parseAmountInput(form.price);
+  const uzsPrice = form.price_currency === 'USD' ? Math.round(priceAmount * usdRate) : priceAmount;
+
   const publishDisabledReason = useMemo(() => {
     if (photos.length === 0) return t('listing.publishHintPhotos');
     if (!form.price.trim()) return t('listing.publishHintPrice');
-    if (parseAmountInput(form.price) <= 0) return t('listing.publishHintPriceInvalid');
+    if (priceAmount <= 0) return t('listing.publishHintPriceInvalid');
     if (!form.area_m2.trim()) return t('listing.publishHintArea');
     if (parseAmountInput(form.area_m2) <= 0) return t('listing.publishHintAreaInvalid');
     if (form.floor && form.total_floors && parseAmountInput(form.floor) > parseAmountInput(form.total_floors)) {
       return t('listing.floorAboveTotal');
     }
     if (form.year_built && !isPlausibleYear(parseAmountInput(form.year_built))) return t('listing.yearInvalid');
+    if (!cityAtPoint(form.lat, form.lng)) return t('listing.outsideCoverage');
     if (!form.district.trim()) return t('listing.publishHintDistrict');
     return undefined;
-  }, [form.area_m2, form.district, form.floor, form.price, form.total_floors, form.year_built, photos.length, t]);
+  }, [form.area_m2, form.district, form.floor, form.lat, form.lng, form.price, form.total_floors, form.year_built, photos.length, priceAmount, t]);
 
   const canSubmit = !publishDisabledReason && canAfford;
 
@@ -322,7 +334,9 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     year_built: form.year_built ? parseAmountInput(form.year_built) : null,
     property_views: form.property_views,
     level: form.level,
-    price: parseAmountInput(form.price),
+    price: uzsPrice,
+    price_currency: form.price_currency ?? 'UZS',
+    price_original: priceAmount,
     rooms: form.category === 'commercial' ? 0 : form.rooms,
     area_m2: parseAmountInput(form.area_m2),
     floor: form.floor ? parseAmountInput(form.floor) : null,
@@ -467,6 +481,41 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     await finishPublish(updated as ListingWithPhotos, [...existingPhotos, ...added], false);
   };
 
+  /** Uploads photos into a pending folder before the listing exists. Each photo gets one retry. */
+  const uploadPendingPhotos = async (batchId: string) => {
+    const userId = session?.user?.id ?? 'anonymous';
+    const paths: string[] = [];
+    let failed = 0;
+    for (let i = 0; i < photos.length; i++) {
+      const path = `pending/${userId}/${batchId}/${i}.jpg`;
+      let upload = await uploadLocalImage(path, photos[i].uri, 'image/jpeg');
+      if (!upload.ok) upload = await uploadLocalImage(path, photos[i].uri, 'image/jpeg');
+      if (upload.ok) paths.push(path);
+      else {
+        failed++;
+        console.warn('Listing photo upload failed:', upload.message);
+      }
+    }
+    return { paths, failed };
+  };
+
+  const removePendingPhotos = async (paths: string[]) => {
+    if (paths.length === 0) return;
+    try {
+      await supabase.storage.from('reyeltor-listings').remove(paths);
+    } catch (error) {
+      console.warn('Could not remove pending photos:', error);
+    }
+  };
+
+  const confirmPartialPhotos = (failed: number, total: number) =>
+    new Promise<boolean>((resolve) => {
+      Alert.alert(t('listing.photosPartialTitle'), t('listing.photosPartialFailed', { failed, total }), [
+        { text: t('common.cancel'), style: 'cancel', onPress: () => resolve(false) },
+        { text: t('listing.publishAnyway'), onPress: () => resolve(true) },
+      ]);
+    });
+
   const handleSubmit = async () => {
     if (!session?.user?.id || !canSubmit) return;
     setSubmitting(true);
@@ -485,17 +534,31 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
       }
     }
 
-    const priorActiveCount = await fetchActiveListingCount(session.user.id);
-    const { data: listing, error } = await supabase
-      .from('listings')
-      .insert({ user_id: session.user.id, ...fields })
-      .select()
-      .single();
+    // Photos first: a listing is only created once at least one photo is uploaded.
+    const batchId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const { paths, failed } = await uploadPendingPhotos(batchId);
+    if (paths.length === 0) {
+      setSubmitting(false);
+      Alert.alert(t('common.error'), t('listing.photosAllFailed'));
+      return;
+    }
+    if (failed > 0 && !(await confirmPartialPhotos(failed, photos.length))) {
+      await removePendingPhotos(paths);
+      setSubmitting(false);
+      return;
+    }
 
-    // Coins are charged by the database in the same transaction as the insert
-    // (supabase/patch-saved-searches-v1.sql), so a listing is never created without payment.
+    const priorActiveCount = await fetchActiveListingCount(session.user.id);
+    // One database call: the listing, its photo rows, and the coin charge happen together.
+    const { data: created, error } = await supabase.rpc('create_listing_with_photos', {
+      p_listing: fields,
+      p_photo_paths: paths,
+    });
+    const listing = created as ListingWithPhotos | null;
+
     if (error || !listing) {
       setSubmitting(false);
+      await removePendingPhotos(paths);
       const code = serverErrorCode(error);
       if (code === 'insufficient_coins') {
         await refreshProfile();
@@ -508,12 +571,16 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
       return;
     }
 
-    const uploadedPhotos = await uploadPhotos(listing.id, 0);
-    const failedUploads = photos.length - uploadedPhotos.length;
-    if (failedUploads > 0) {
-      Alert.alert(t('common.error'), t('listing.photosPartialFailed', { failed: failedUploads, total: photos.length }));
+    const uploadedPhotos = paths.map((storage_path, index) => ({
+      id: `${listing.id}-${index}`,
+      listing_id: listing.id,
+      storage_path,
+      order_index: index,
+    }));
+    if (failed > 0) {
+      Alert.alert(t('common.error'), t('listing.photosPartialFailed', { failed, total: photos.length }));
     }
-    await finishPublish(listing as ListingWithPhotos, uploadedPhotos, priorActiveCount === 0);
+    await finishPublish(listing, uploadedPhotos, priorActiveCount === 0);
   };
 
   if (loading) {
@@ -607,10 +674,23 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
       </PostFormSection>
 
       <PostFormSection title={t('listing.propertyInfo')}>
+        <PostFormChipRow>
+          {(['UZS', 'USD'] as const).map((currency) => (
+            <PostFormChip
+              key={currency}
+              label={currency}
+              selected={(form.price_currency ?? 'UZS') === currency}
+              activeColor={theme.colors.accent}
+              activeTextColor={theme.colors.onAccent}
+              onPress={() => updateForm({ price_currency: currency })}
+            />
+          ))}
+        </PostFormChipRow>
+
         <PostFormField
           label={t('listing.price')}
           placeholder={t('listing.pricePlaceholder')}
-          keyboardType="numeric"
+          keyboardType={form.price_currency === 'USD' ? 'decimal-pad' : 'numeric'}
           value={form.price}
           onChangeText={(price) => updateForm({ price })}
         />

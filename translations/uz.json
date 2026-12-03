@@ -362,7 +362,12 @@
       "publishHintPriceInvalid": "Narx 0 dan katta bo'lishi kerak",
       "publishHintAreaInvalid": "Maydon 0 dan katta bo'lishi kerak",
       "floorAboveTotal": "Qavat umumiy qavatlar sonidan yuqori bo'lishi mumkin emas",
-      "yearInvalid": "Qurilgan yilni to'g'ri kiriting"
+      "yearInvalid": "Qurilgan yilni to'g'ri kiriting",
+      "outsideCoverageTitle": "Hudud hali qamrab olinmagan",
+      "outsideCoverage": "E'lonlar faqat xaritadagi shaharlarda joylanadi. Belgini qamrab olingan shahar ichiga qo'ying.",
+      "photosAllFailed": "Rasmlarning hech biri yuklanmadi, shuning uchun e'lon chop etilmadi. Internetni tekshirib, qayta urinib ko'ring.",
+      "photosPartialTitle": "Ba'zi rasmlar yuklanmadi",
+      "publishAnyway": "Baribir chop etish"
     },
     "agent": {
       "trustNew": "Yangi agent",

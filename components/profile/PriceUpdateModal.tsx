@@ -9,33 +9,38 @@ import { radius } from '@/lib/design/radius';
 import { spacing } from '@/lib/design/spacing';
 import { useFormatPrice } from '@/lib/hooks/useFormatPrice';
 import { useTheme } from '@/lib/theme';
+import { parseAmountInput, parseDecimalInput } from '@/lib/tools/parseNumeric';
+import type { PriceCurrency } from '@/types';
 import type { ListingWithPhotos } from '@/types';
 
 interface PriceUpdateModalProps {
   listing: ListingWithPhotos | null;
   saving?: boolean;
   onCancel: () => void;
-  onSave: (priceUzs: number) => void;
+  onSave: (amount: number, currency: PriceCurrency) => void;
 }
 
 function groupDigits(value: string): string {
   return value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 }
 
-/** Edit a listing's price (UZS). Saving also counts as confirming the property is available. */
+/** Edit a listing's price in the currency it was posted in. Saving also confirms the property is available. */
 export function PriceUpdateModal({ listing, saving = false, onCancel, onSave }: PriceUpdateModalProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { formatPrice } = useFormatPrice();
+  const currency: PriceCurrency = listing?.price_currency === 'USD' ? 'USD' : 'UZS';
   const [value, setValue] = useState('');
 
   useEffect(() => {
-    setValue(listing ? groupDigits(String(listing.price)) : '');
-  }, [listing]);
+    if (!listing) return setValue('');
+    setValue(currency === 'USD' ? String(listing.price_original ?? '') : groupDigits(String(listing.price)));
+  }, [listing, currency]);
 
-  const next = Number(value.replace(/\D/g, ''));
-  const valid = Number.isFinite(next) && next > 0 && next !== listing?.price;
+  const next = currency === 'USD' ? parseDecimalInput(value) : parseAmountInput(value);
+  const unchanged = currency === 'USD' ? next === (listing?.price_original ?? 0) : next === listing?.price;
+  const valid = Number.isFinite(next) && next > 0 && !unchanged;
 
   return (
     <Modal visible={listing !== null} transparent animationType="fade" onRequestClose={onCancel}>
@@ -50,18 +55,18 @@ export function PriceUpdateModal({ listing, saving = false, onCancel, onSave }: 
           <AppText variant="h3">{t('priceUpdate.title')}</AppText>
           {listing ? (
             <AppText variant="caption" color="secondary" style={styles.current}>
-              {t('priceUpdate.current', { price: formatPrice(listing.price) })}
+              {t('priceUpdate.current', { price: formatPrice(listing.price) })} {currency === 'USD' ? '· USD' : ''}
             </AppText>
           ) : null}
           <TextField
             label={t('listing.price')}
             value={value}
-            onChangeText={(text) => setValue(groupDigits(text))}
-            keyboardType="number-pad"
+            onChangeText={(text) => setValue(currency === 'USD' ? text.replace(/[^\d.,]/g, '') : groupDigits(text))}
+            keyboardType={currency === 'USD' ? 'decimal-pad' : 'number-pad'}
             autoFocus
             helperText={t('priceUpdate.hint')}
           />
-          <Button label={t('common.save')} onPress={() => onSave(next)} disabled={!valid} loading={saving} />
+          <Button label={t('common.save')} onPress={() => onSave(next, currency)} disabled={!valid} loading={saving} />
           <Pressable style={styles.cancel} onPress={onCancel} disabled={saving}>
             <AppText variant="label" color="secondary">
               {t('common.cancel')}

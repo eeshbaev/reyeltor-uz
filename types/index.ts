@@ -50,6 +50,8 @@ export type UserPurpose = 'investor' | 'realtor' | 'rent' | 'buy';
 export interface Listing {
   id: string;
   user_id: string;
+  price_currency?: PriceCurrency;
+  price_original?: number | null;
   type: ListingType;
   category?: ListingCategory;
   property_type?: string | null;

@@ -362,7 +362,12 @@
       "publishHintPriceInvalid": "Fiyat 0'dan büyük olmalı",
       "publishHintAreaInvalid": "Alan 0'dan büyük olmalı",
       "floorAboveTotal": "Kat, toplam kat sayısından yüksek olamaz",
-      "yearInvalid": "Gerçekçi bir inşa yılı girin"
+      "yearInvalid": "Gerçekçi bir inşa yılı girin",
+      "outsideCoverageTitle": "Bölge henüz kapsanmıyor",
+      "outsideCoverage": "İlanlar yalnızca haritadaki şehirlere eklenebilir. İşaretçiyi kapsanan bir şehrin içine taşıyın.",
+      "photosAllFailed": "Hiçbir fotoğraf yüklenemedi, bu yüzden ilan yayımlanmadı. Bağlantınızı kontrol edip tekrar deneyin.",
+      "photosPartialTitle": "Bazı fotoğraflar yüklenemedi",
+      "publishAnyway": "Yine de yayımla"
     },
     "agent": {
       "trustNew": "Yeni Acenta",

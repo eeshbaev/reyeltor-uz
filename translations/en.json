@@ -362,7 +362,12 @@
       "publishHintPriceInvalid": "Price must be more than 0",
       "publishHintAreaInvalid": "Area must be more than 0",
       "floorAboveTotal": "Floor cannot be higher than the total number of floors",
-      "yearInvalid": "Enter a realistic year built"
+      "yearInvalid": "Enter a realistic year built",
+      "outsideCoverageTitle": "Area not covered yet",
+      "outsideCoverage": "Listings can only be placed in the cities on the map. Move the pin inside a covered city.",
+      "photosAllFailed": "None of the photos could be uploaded, so the listing was not published. Check your connection and try again.",
+      "photosPartialTitle": "Some photos failed",
+      "publishAnyway": "Publish anyway"
     },
     "agent": {
       "trustNew": "New agent",

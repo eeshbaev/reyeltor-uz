@@ -15,6 +15,7 @@ import { AppText } from '@/components/ui/AppText';
 import { ListingCardSkeleton } from '@/components/ui/Skeleton';
 import { getCoinCost } from '@/lib/coins';
 import { useAuth } from '@/lib/context/AuthContext';
+import { useListingsCache } from '@/lib/context/ListingsContext';
 import { spacing } from '@/lib/design/spacing';
 import { useContentColumn } from '@/lib/design/windowClass';
 import { showActionError } from '@/lib/error/actionError';
@@ -25,6 +26,7 @@ import { scheduleListingNotifications } from '@/lib/notifications';
 import { serverErrorCode } from '@/lib/serverErrors';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
+import type { PriceCurrency } from '@/types';
 import type { ArchivedReason, Listing, ListingWithPhotos } from '@/types';
 
 export default function MyListingsScreen() {
@@ -35,6 +37,7 @@ export default function MyListingsScreen() {
   const router = useRouter();
   const column = useContentColumn();
   const { session, profile, refreshProfile } = useAuth();
+  const { usdRate } = useListingsCache();
   const [tab, setTab] = useState<MyListingsTab>('active');
   const [active, setActive] = useState<ListingWithPhotos[]>([]);
   const [archived, setArchived] = useState<ListingWithPhotos[]>([]);
@@ -45,11 +48,16 @@ export default function MyListingsScreen() {
   const [priceListing, setPriceListing] = useState<ListingWithPhotos | null>(null);
   const [savingPrice, setSavingPrice] = useState(false);
 
-  const updatePrice = async (listing: ListingWithPhotos, price: number) => {
+  const updatePrice = async (listing: ListingWithPhotos, amount: number, currency: PriceCurrency) => {
     setSavingPrice(true);
+    // The database keeps the UZS value (used by filters and alerts) and the amount the seller typed.
+    const price = currency === 'USD' ? Math.round(amount * usdRate) : amount;
     // Price edits renew expiry (on_listing_edited), are logged in price history (favoriters get
     // the existing price-change alert), and an owner updating the price is also confirming availability.
-    const { error } = await supabase.from('listings').update({ price }).eq('id', listing.id);
+    const { error } = await supabase
+      .from('listings')
+      .update({ price, price_currency: currency, price_original: amount })
+      .eq('id', listing.id);
     if (!error) {
       await supabase.rpc('confirm_listing_available', { p_listing_id: listing.id });
     }
@@ -263,7 +271,7 @@ export default function MyListingsScreen() {
         listing={priceListing}
         saving={savingPrice}
         onCancel={() => setPriceListing(null)}
-        onSave={(price) => priceListing && void updatePrice(priceListing, price)}
+        onSave={(amount, currency) => priceListing && void updatePrice(priceListing, amount, currency)}
       />
     </View>
   );
