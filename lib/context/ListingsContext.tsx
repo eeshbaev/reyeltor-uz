@@ -10,6 +10,7 @@ import { fetchCbuUsdRate } from '@/lib/exchange/cbuRate';
 import { syncCbuRateHistory } from '@/lib/exchange/cbuRateHistory';
 import { applyClientFilters } from '@/lib/filters';
 import { enrichListing } from '@/lib/listing';
+import { listingPriceUzs } from '@/lib/listingPrice';
 import {
   ensureMarketDataBootstrapped,
   hydrateMarketDataFromStorage,
@@ -364,7 +365,7 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
         id: l.id,
         lat: l.lat,
         lng: l.lng,
-        price: l.price,
+        price: listingPriceUzs(l, usdRate),
         type: l.type,
         rooms: l.rooms,
         is_featured: l.is_featured,
@@ -378,12 +379,12 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
         id: l.id,
         lat: l.lat,
         lng: l.lng,
-        price: l.price,
+        price: listingPriceUzs(l, usdRate),
         type: l.type,
         rooms: l.rooms,
         is_featured: l.is_featured,
       })),
-    [filteredListings],
+    [filteredListings, usdRate],
   );
 
   const value = useMemo(
