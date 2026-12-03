@@ -27,6 +27,10 @@ const CITIES = {
   namangan: { iso: 'UZ-NG', bbox: '40.92,71.54,41.09,71.79' },
   andijan: { iso: 'UZ-AN', bbox: '40.70,72.24,40.86,72.45' },
   fergana: { iso: 'UZ-FA', bbox: '40.31,71.69,40.46,71.89' },
+  qarshi: { iso: 'UZ-QA', bbox: '38.80,65.72,38.92,65.86' },
+  navoi: { iso: 'UZ-NW', bbox: '40.06,65.30,40.16,65.44' },
+  nukus: { iso: 'UZ-QR', bbox: '42.42,59.54,42.52,59.68' },
+  termez: { iso: 'UZ-SU', bbox: '37.18,67.22,37.27,67.36' },
 };
 
 const OVERPASS = [

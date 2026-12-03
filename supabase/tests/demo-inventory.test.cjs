@@ -28,8 +28,9 @@ for (const [name, rel] of Object.entries(files)) {
 }
 fs.copyFileSync(path.join(ROOT, 'lib/map/tashkent-districts.json'), path.join(OUT, 'districts.json'));
 fs.copyFileSync(path.join(ROOT, 'lib/cities/cityDistricts.json'), path.join(OUT, 'cityDistricts.json'));
-for (const city of ['samarkand', 'bukhara', 'namangan', 'andijan', 'fergana']) {
-  fs.copyFileSync(path.join(ROOT, `lib/cities/boundaries/${city}.json`), path.join(OUT, `boundaries-${city}.json`));
+for (const city of ['samarkand', 'bukhara', 'namangan', 'andijan', 'fergana', 'qarshi', 'navoi', 'nukus', 'termez']) {
+  const file = path.join(ROOT, `lib/cities/boundaries/${city}.json`);
+  if (fs.existsSync(file)) fs.copyFileSync(file, path.join(OUT, `boundaries-${city}.json`));
 }
 
 const { generateDemoListings, DEMO_DISTRICT_VOLUMES, OTHER_CITY_DEMOS } = require(path.join(OUT, 'generated.js'));
@@ -64,7 +65,7 @@ const km = (lat1, lng1, lat2, lng2) => Math.hypot((lat1 - lat2) * 111, (lng1 - l
 // Once a city's outline exists, its demos lie inside the outline; until then, inside the city radius.
 ok(OTHER_CITY_DEMOS.every((p) => {
   const file = path.join(ROOT, `lib/cities/boundaries/${p.city}.json`);
-  const feature = (JSON.parse(fs.readFileSync(file, 'utf8')).features ?? []).find((f) => f.properties.name === p.district);
+  const feature = (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).features ?? [] : []).find((f) => f.properties.name === p.district);
   return others.filter((l) => l.district === p.district).every((l) => (feature
     ? inside(l.lng, l.lat, feature.geometry.coordinates[0])
     : km(l.lat, l.lng, p.center[1], p.center[0]) <= p.radiusKm + 0.01));
@@ -127,9 +128,9 @@ ok(allUrls.every((u) => u.startsWith('https://images.pexels.com/photos/')), 'all
 // All cities together (what the app actually shows with no real listings anywhere).
 const shownAll = selectDemoListings([], all, 'auto');
 const perCity = OTHER_CITY_DEMOS.map((p) => `${p.city} ${shownAll.filter((l) => l.district === p.district).length}`);
-ok(shownAll.length === 10 + 5 * 5, `auto, no real listings anywhere: 10 Tashkent + ${perCity.join(', ')}`);
+ok(shownAll.length === 10 + 5 * 9, `auto, no real listings anywhere: 10 Tashkent + ${perCity.join(', ')}`);
 ok(selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').filter((l) => l.district === 'Samarqand').length === 0
-  && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 10 + 5 * 4,
+  && selectDemoListings([...Array(15).fill({ district: 'Samarqand' })], all, 'auto').length === 10 + 5 * 8,
   'a city with real supply drops its demos without touching other cities');
 // As lib/demo/index.ts does it: photos are unique within each city (one city is on screen at a time).
 const tashkentShown = shownAll.filter((l) => !otherDistricts.has(l.district));

@@ -52,6 +52,10 @@ export const OTHER_CITY_DEMOS: Array<{ city: string; district: string; count: nu
   { city: 'namangan', district: 'Namangan', count: 60, center: [71.6726, 40.9983], radiusKm: 4.5, priceFactor: 0.5 },
   { city: 'andijan', district: 'Andijon', count: 60, center: [72.3442, 40.7821], radiusKm: 4, priceFactor: 0.5 },
   { city: 'fergana', district: 'Fargʻona', count: 60, center: [71.7864, 40.3864], radiusKm: 4, priceFactor: 0.5 },
+  { city: 'qarshi', district: 'Qarshi', count: 60, center: [65.7887, 38.8606], radiusKm: 4, priceFactor: 0.5 },
+  { city: 'navoi', district: 'Navoiy', count: 60, center: [65.3686, 40.103], radiusKm: 4, priceFactor: 0.5 },
+  { city: 'nukus', district: 'Nukus', count: 60, center: [59.6103, 42.4602], radiusKm: 4, priceFactor: 0.5 },
+  { city: 'termez', district: 'Termiz', count: 60, center: [67.2783, 37.2242], radiusKm: 4, priceFactor: 0.5 },
 ];
 
 const USD_RATE = 12_017;

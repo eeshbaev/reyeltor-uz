@@ -140,5 +140,88 @@
       "Uchkoʻprik",
       "Yozyovon"
     ]
+  },
+  "qarshi": {
+    "city": [
+      "Qarshi"
+    ],
+    "region": [
+      "Beshkent",
+      "Chiroqchi",
+      "Dehqonobod",
+      "Gʻuzor",
+      "Kasbi",
+      "Kitob",
+      "Koʻkdala",
+      "Koson",
+      "Mirishkor",
+      "Muborak",
+      "Nishon",
+      "Qamashi",
+      "Qarshi tumani",
+      "Shahrisabz tumani",
+      "Yakkabogʻ"
+    ]
+  },
+  "navoi": {
+    "city": [
+      "Navoiy"
+    ],
+    "region": [
+      "Karmana",
+      "Konimex",
+      "Navbahor",
+      "Nurota",
+      "Qiziltepa",
+      "Tomdi",
+      "Uchquduq",
+      "Xatirchi",
+      "Gʻozgʻon",
+      "Zarafshon"
+    ]
+  },
+  "nukus": {
+    "city": [
+      "Nukus"
+    ],
+    "region": [
+      "Amudaryo tumani",
+      "Beruniy",
+      "Boʻzatov",
+      "Chimboy",
+      "Ellikqala",
+      "Kegeyli",
+      "Qanliqoʻl",
+      "Qoraoʻzak",
+      "Qoʻngʻirot",
+      "Moʻynoq",
+      "Nukus tumani",
+      "Shumanay",
+      "Taxiatosh",
+      "Taxtakoʻpir",
+      "Toʻrtkoʻl",
+      "Xoʻjayli"
+    ]
+  },
+  "termez": {
+    "city": [
+      "Termiz"
+    ],
+    "region": [
+      "Angor",
+      "Bandixon",
+      "Boysun",
+      "Denov",
+      "Jarqoʻrgʻon",
+      "Muzrabot",
+      "Oltinsoy",
+      "Qiziriq",
+      "Qumqoʻrgʻon",
+      "Sariosiyo",
+      "Sherobod",
+      "Shoʻrchi",
+      "Termiz tumani",
+      "Uzun"
+    ]
   }
 }

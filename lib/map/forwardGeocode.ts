@@ -18,6 +18,10 @@ const GEOCODER_CITY_NAME: Record<CityId, string> = {
   namangan: 'Namangan',
   andijan: 'Andijan',
   fergana: 'Fergana',
+  qarshi: 'Qarshi',
+  navoi: 'Navoi',
+  nukus: 'Nukus',
+  termez: 'Termez',
 };
 
 function pickLang(language: string): string {

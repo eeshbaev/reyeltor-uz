@@ -8,7 +8,18 @@ import cityDistricts from './cityDistricts.json';
  * Boundaries and nearby places for the newer cities come from OpenStreetMap:
  *   node scripts/build-city-data.mjs
  */
-export const CITY_IDS = ['tashkent', 'samarkand', 'bukhara', 'namangan', 'andijan', 'fergana'] as const;
+export const CITY_IDS = [
+  'tashkent',
+  'samarkand',
+  'bukhara',
+  'namangan',
+  'andijan',
+  'fergana',
+  'qarshi',
+  'navoi',
+  'nukus',
+  'termez',
+] as const;
 export type CityId = (typeof CITY_IDS)[number];
 
 export const DEFAULT_CITY: CityId = 'tashkent';
@@ -94,6 +105,42 @@ export const CITIES: Record<CityId, CityConfig> = {
     regionBounds: [70.6, 39.9, 72.3, 40.7],
     cityDistricts: LISTS.fergana.city,
     regionDistricts: LISTS.fergana.region,
+  },
+  qarshi: {
+    id: 'qarshi',
+    center: { latitude: 38.8606, longitude: 65.7887, zoom: 13 },
+    regionCenter: { latitude: 38.85, longitude: 65.8, zoom: 9.5 },
+    bounds: [65.72, 38.8, 65.86, 38.92],
+    regionBounds: [65.0, 37.9, 67.8, 39.6],
+    cityDistricts: LISTS.qarshi.city,
+    regionDistricts: LISTS.qarshi.region,
+  },
+  navoi: {
+    id: 'navoi',
+    center: { latitude: 40.103, longitude: 65.3686, zoom: 13 },
+    regionCenter: { latitude: 40.2, longitude: 65.5, zoom: 9 },
+    bounds: [65.3, 40.06, 65.44, 40.16],
+    regionBounds: [63.0, 39.9, 67.3, 42.2],
+    cityDistricts: LISTS.navoi.city,
+    regionDistricts: LISTS.navoi.region,
+  },
+  nukus: {
+    id: 'nukus',
+    center: { latitude: 42.4602, longitude: 59.6103, zoom: 13 },
+    regionCenter: { latitude: 42.0, longitude: 58.5, zoom: 8.5 },
+    bounds: [59.54, 42.42, 59.68, 42.52],
+    regionBounds: [56.0, 40.0, 61.3, 45.6],
+    cityDistricts: LISTS.nukus.city,
+    regionDistricts: LISTS.nukus.region,
+  },
+  termez: {
+    id: 'termez',
+    center: { latitude: 37.2242, longitude: 67.2783, zoom: 13 },
+    regionCenter: { latitude: 37.7, longitude: 67.6, zoom: 9 },
+    bounds: [67.22, 37.18, 67.36, 37.27],
+    regionBounds: [66.8, 37.1, 68.4, 39.2],
+    cityDistricts: LISTS.termez.city,
+    regionDistricts: LISTS.termez.region,
   },
 };
 

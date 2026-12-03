@@ -36,6 +36,10 @@ export const DEMO_CITY_TOTALS: Record<string, number> = {
   namangan: 5,
   andijan: 5,
   fergana: 5,
+  qarshi: 5,
+  navoi: 5,
+  nukus: 5,
+  termez: 5,
 };
 
 const CITY_OF_DISTRICT = new Map<string, string>(
