@@ -2358,7 +2358,19 @@ $$;
 
 -- 2. Prices: no upper limit (bigint). A listing keeps its UZS value in "price" (used by filters,
 --    alerts and matching) and the amount the seller typed in "price_original" + "price_currency".
+-- on_listing_edited watches the price column, so it is recreated around the type change.
+drop trigger if exists on_listing_edited on public.listings;
 alter table public.listings alter column price type bigint;
+create trigger on_listing_edited
+  before update on public.listings
+  for each row
+  when (old.description is distinct from new.description
+    or old.price is distinct from new.price
+    or old.rooms is distinct from new.rooms
+    or old.area_m2 is distinct from new.area_m2
+    or old.floor is distinct from new.floor
+    or old.district is distinct from new.district)
+  execute function public.reset_listing_expiry();
 alter table public.price_history alter column old_price type bigint;
 alter table public.price_history alter column new_price type bigint;
 alter table public.listings add column if not exists price_currency text not null default 'UZS';
