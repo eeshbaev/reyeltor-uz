@@ -114,7 +114,8 @@ function parseName(raw) {
       kind = k;
     }
   }
-  return { base: s, kind };
+  // "Past Dargʻom" (OSM) and "Pastdargʻom" (app) are the same district.
+  return { base: s.replace(/ /g, ""), kind };
 }
 
 function namesOf(tags) {
