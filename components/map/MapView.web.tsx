@@ -8,10 +8,11 @@ import { ListingBubble } from './ListingBubble';
 import { buildClusterIndex, MapMarkersLayer } from './MapMarkersLayer.web';
 import { NeighborhoodMarkersLayer } from './NeighborhoodMarkersLayer.web';
 import type { MapViewProps, MapViewRef } from './types';
-import { CITIES, CITY_IDS } from '@/lib/cities';
+import { CITIES, CITY_IDS, cityAtPoint } from '@/lib/cities';
 import { TASHKENT_CENTER } from '@/lib/constants';
 import { getCategoryColors } from '@/lib/design/categoryColors';
 import { getVisibleMapLandmarks } from '@/lib/map/ambientMapLayers';
+import { CITY_POI_MIN_ZOOM, getVisibleCityPois } from '@/lib/map/cityPois';
 import { syncDistrictLayers } from '@/lib/map/districtLayers.web';
 import { polygonBounds } from '@/lib/map/polygon';
 import { syncSearchAreaLayer } from '@/lib/map/searchAreaLayer.web';
@@ -148,6 +149,12 @@ export const MapView = forwardRef<MapViewRef, MapViewProps>((
   const visibleLandmarks = useMemo(() => {
     if (drawMode || viewport.zoom < AMBIENT_MAP_MIN_ZOOM) return [];
     return getVisibleMapLandmarks(viewport.bounds, viewport.zoom);
+  }, [drawMode, viewport.bounds, viewport.zoom]);
+
+  const cityPoiMarkers = useMemo(() => {
+    if (drawMode || viewport.zoom < CITY_POI_MIN_ZOOM) return [];
+    // Tashkent keeps its own landmark layer; every other city gets its places here.
+    return getVisibleCityPois(viewport.bounds, viewport.zoom, 70, (poi) => cityAtPoint(poi.lat, poi.lng) !== 'tashkent');
   }, [drawMode, viewport.bounds, viewport.zoom]);
 
   useEffect(() => {
@@ -301,6 +308,11 @@ export const MapView = forwardRef<MapViewRef, MapViewProps>((
                 getScreenPosition={getScreenPosition}
                 interactive={viewport.zoom >= POI_AMBIENT_TAP_MIN_ZOOM}
               />
+            </div>
+          ) : null}
+          {contextPois.length === 0 && cityPoiMarkers.length > 0 ? (
+            <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 2 }}>
+              <NeighborhoodMarkersLayer pois={cityPoiMarkers} getScreenPosition={getScreenPosition} variant="context" />
             </div>
           ) : null}
           {contextPois.length > 0 ? (

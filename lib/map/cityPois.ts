@@ -82,6 +82,7 @@ export function getVisibleCityPois(
   bounds: [number, number, number, number],
   zoom: number,
   max = 70,
+  include: (poi: NeighborhoodPoi) => boolean = () => true,
 ): NeighborhoodPoi[] {
   if (zoom < CITY_POI_MIN_ZOOM) return [];
   const [west, south, east, north] = bounds;
@@ -93,7 +94,8 @@ export function getVisibleCityPois(
       poi.lng >= west - padLng &&
       poi.lng <= east + padLng &&
       poi.lat >= south - padLat &&
-      poi.lat <= north + padLat,
+      poi.lat <= north + padLat &&
+      include(poi),
   ).sort((a, b) => a.minZoom - b.minZoom);
 
   const cell = 44;

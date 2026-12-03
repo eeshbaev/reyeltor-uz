@@ -132,8 +132,12 @@ function filterByCoverage(features: DistrictPolygon[], coverage: MapCoverage): D
   });
 }
 
+/** Districts of the newer cities are shown at city zoom too (Tashkent keeps its own city districts). */
+const OTHER_CITY_DISTRICT_FEATURES = OTHER_CITY_FEATURES.filter((f) => f.properties.tier !== 'city').map((f) => withLabel(f, 'region'));
+
 export function getCityDistrictCollection(): GeoJSON.FeatureCollection<GeoJSON.Polygon, DistrictProperties> {
-  return { type: 'FeatureCollection', features: filterByCoverage(CITY_FEATURES, 'city') };
+  const otherCityDistricts = OTHER_CITY_DISTRICT_FEATURES.filter((f) => REGION_TIER_NAMES.has(f.properties.name));
+  return { type: 'FeatureCollection', features: [...filterByCoverage(CITY_FEATURES, 'city'), ...otherCityDistricts] };
 }
 
 export function getRegionDistrictCollection(): GeoJSON.FeatureCollection<GeoJSON.Polygon, DistrictProperties> {
