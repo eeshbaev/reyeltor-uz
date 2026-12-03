@@ -64,7 +64,8 @@ from public.users u
 where u.id = l.user_id and l.seller_type is distinct from u.account_type;
 
 -- 2. Public profile shows the account type.
-create or replace view public.public_profiles
+drop view if exists public.public_profiles;
+create view public.public_profiles
 with (security_barrier = true)
 as
 select

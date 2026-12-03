@@ -166,7 +166,8 @@ create index if not exists price_history_listing_idx on public.price_history (li
 -- 5. Email visibility ------------------------------------------------------------
 alter table public.users add column if not exists email_visible boolean not null default true;
 
-create or replace view public.public_profiles
+drop view if exists public.public_profiles;
+create view public.public_profiles
 with (security_barrier = true)
 as
 select

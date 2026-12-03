@@ -1239,7 +1239,8 @@ alter table public.users add column if not exists email_visible boolean not null
 
 -- Runs with the owner's rights (not security_invoker) so it can show other sellers,
 -- but only the columns listed here.
-create or replace view public.public_profiles
+drop view if exists public.public_profiles;
+create view public.public_profiles
 with (security_barrier = true)
 as
 select
@@ -1545,7 +1546,8 @@ create index if not exists price_history_listing_idx on public.price_history (li
 -- 5. Email visibility ------------------------------------------------------------
 alter table public.users add column if not exists email_visible boolean not null default true;
 
-create or replace view public.public_profiles
+drop view if exists public.public_profiles;
+create view public.public_profiles
 with (security_barrier = true)
 as
 select
@@ -2602,7 +2604,8 @@ from public.users u
 where u.id = l.user_id and l.seller_type is distinct from u.account_type;
 
 -- 2. Public profile shows the account type.
-create or replace view public.public_profiles
+drop view if exists public.public_profiles;
+create view public.public_profiles
 with (security_barrier = true)
 as
 select

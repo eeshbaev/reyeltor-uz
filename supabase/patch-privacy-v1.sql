@@ -24,7 +24,8 @@ alter table public.users add column if not exists email_visible boolean not null
 
 -- Runs with the owner's rights (not security_invoker) so it can show other sellers,
 -- but only the columns listed here.
-create or replace view public.public_profiles
+drop view if exists public.public_profiles;
+create view public.public_profiles
 with (security_barrier = true)
 as
 select
