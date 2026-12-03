@@ -151,6 +151,18 @@ Deno.serve(async (req) => {
     }
   }
 
+  // Pending uploads nobody published within 24 hours (patch-fixes-v1.sql). Ignored if the patch is not applied.
+  const { data: stalePending, error: staleError } = await admin.rpc('stale_pending_photos', { p_limit: 500 });
+  if (staleError) {
+    console.warn('stale_pending_photos failed:', staleError.message);
+  } else {
+    const stale = ((stalePending ?? []) as { name: string }[]).map((r) => r.name);
+    for (let i = 0; i < stale.length; i += 100) {
+      const { error } = await admin.storage.from('reyeltor-listings').remove(stale.slice(i, i + 100));
+      if (error) console.warn('pending cleanup failed:', error.message);
+    }
+  }
+
   // Availability check-ins: owners whose listing was last confirmed 14+ days ago,
   // reminded at most once per 14-day period per listing.
   const { data: unconfirmed } = await admin
@@ -263,6 +275,35 @@ Deno.serve(async (req) => {
       `delete10-${row.id}`,
       (pref as PreferenceRow | null)?.listings_enabled ?? true,
     );
+  }
+
+  // Listings hidden after reports (patch-fixes-v1.sql): tell the owner once.
+  const { data: reportedRows } = await admin
+    .from('listings')
+    .select('id, user_id')
+    .eq('reported_hidden', true)
+    .is('reported_notified_at', null)
+    .limit(200);
+
+  for (const row of reportedRows ?? []) {
+    const { data: pref } = await admin
+      .from('notification_preferences')
+      .select('*')
+      .eq('user_id', row.user_id)
+      .maybeSingle();
+
+    const copy = getPushCopy('reported', (pref as PreferenceRow | null)?.locale);
+    sent += await sendToUser(
+      admin,
+      row.user_id,
+      'listings',
+      copy.title,
+      copy.body,
+      { category: 'listings', route: '/profile/my-listings' },
+      `reported-${row.id}`,
+      (pref as PreferenceRow | null)?.listings_enabled ?? true,
+    );
+    await admin.from('listings').update({ reported_notified_at: new Date().toISOString() }).eq('id', row.id);
   }
 
   // Price drops on favorites are sent every 5 minutes by saved-search-alerts (≥3% only).

@@ -52,7 +52,7 @@ export function MyListingCard({
 }: MyListingCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { formatPrice } = useFormatPrice();
+  const { formatPrice, uzsOf } = useFormatPrice();
   const styles = useMemo(() => createStyles(theme), [theme]);
 
   const photo = [...(listing.listing_photos ?? [])].sort((a, b) => a.order_index - b.order_index)[0];
@@ -86,7 +86,7 @@ export function MyListingCard({
 
       <View style={styles.body}>
         <AppText variant="h3" style={styles.price}>
-          {formatPrice(listing.price)}
+          {formatPrice(uzsOf(listing))}
         </AppText>
         <AppText variant="caption" color="secondary" style={styles.meta}>
           {listing.rooms} {t('common.rooms')} · {listing.district}
@@ -185,6 +185,10 @@ export function MyListingCard({
               </Pressable>
             ) : null}
           </View>
+        ) : listing.reported_hidden ? (
+          <AppText variant="caption" color="secondary" style={styles.reportedNote}>
+            {t('listing.reportedHidden')}
+          </AppText>
         ) : (
           <Pressable
             style={[styles.reactivateBtn, !canReactivate && styles.reactivateDisabled]}
@@ -325,6 +329,7 @@ function createStyles(theme: ReturnType<typeof useTheme>) {
       flex: 0,
       width: 48,
     },
+    reportedNote: { flex: 1, lineHeight: 18 },
     reactivateBtn: {
       flexDirection: 'row',
       alignItems: 'center',

@@ -372,7 +372,8 @@
       "belowMedian": "低于区域中位数 {{percent}}%",
       "aboveMedian": "高于区域中位数 {{percent}}%",
       "pricePerM2": "每平方米 {{price}}",
-      "districtMedianBasis": "区域中位数每平方米 {{price}}，基于 {{count}} 套房源"
+      "districtMedianBasis": "区域中位数每平方米 {{price}}，基于 {{count}} 套房源",
+      "reportedHidden": "多次举报后已隐藏，正在审核；若无问题将免费恢复。"
     },
     "agent": {
       "trustNew": "新代理",
@@ -537,7 +538,9 @@
       "toastSaveFailed": "收藏失败——请检查网络。没有任何更改。",
       "toastRemoveFailed": "移除失败——请检查网络。该房源仍在收藏中。",
       "toastSavedPlain": "已加入收藏",
-      "cheaperSinceSaved_other": "{{count}} 套房源比您收藏时更便宜了"
+      "cheaperSinceSaved_other": "{{count}} 套房源比您收藏时更便宜了",
+      "guestSaved": "已保存在此设备。注册后可保存到账号。",
+      "guestNote": "这些仅保存在此设备。注册后会移入你的账号。"
     },
     "flags": {
       "title": "举报",
@@ -666,7 +669,9 @@
         "reportGenerated": "生成时间",
         "reportTagline": "乌兹别克斯坦房产 — 搜索、发布、计算",
         "reportFooter": "免费按揭计算器 · 下载应用：Reyeltor-uz",
-        "shareMessage": "我的按揭计算 — 来自 Reyeltor-uz"
+        "shareMessage": "我的按揭计算 — 来自 Reyeltor-uz",
+        "rateMissing": "请输入银行年利率（例如 24）。",
+        "rateRange": "利率须在 0.1% 到 60% 之间，修正前不显示结果。"
       },
       "rentVsBuy": {
         "title": "租 vs 买",

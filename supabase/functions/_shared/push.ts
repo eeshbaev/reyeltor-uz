@@ -5,7 +5,7 @@ export interface PushCopy {
   body: string;
 }
 
-type PushMessageKey = 'expiry15' | 'expiry5' | 'delete10' | 'priceDrop' | 'reengagement' | 'confirmAvailability';
+type PushMessageKey = 'expiry15' | 'expiry5' | 'delete10' | 'priceDrop' | 'reengagement' | 'confirmAvailability' | 'reported';
 
 const MESSAGES: Record<PushMessageKey, Record<PushLocale, PushCopy>> = {
   expiry15: {
@@ -48,6 +48,20 @@ const MESSAGES: Record<PushMessageKey, Record<PushLocale, PushCopy>> = {
     ru: {
       title: 'Объявление будет удалено',
       body: 'Архивное объявление исчезнет через 10 дней. Активируйте снова.',
+    },
+  },
+  reported: {
+    en: {
+      title: 'Your listing is hidden for review',
+      body: 'Several people reported it. We will review it, and you can restore it for free if it is fine.',
+    },
+    uz: {
+      title: 'Eʼlon tekshiruv uchun yashirildi',
+      body: 'Bir necha foydalanuvchi shikoyat qildi. Biz koʻrib chiqamiz; muammo boʻlmasa, bepul tiklanadi.',
+    },
+    ru: {
+      title: 'Объявление скрыто на проверку',
+      body: 'На него пожаловались несколько человек. Мы проверим, и если всё в порядке, вернём бесплатно.',
     },
   },
   priceDrop: {

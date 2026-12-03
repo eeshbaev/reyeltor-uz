@@ -246,7 +246,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     try {
       // 1. Remove this user's files while their storage policies still allow it
-      //    (listing photos live under "<listing id>/", the avatar under "avatars/<user id>/").
+      //    (listing photos live under "<listing id>/", the avatar under "avatars/<user id>/", unfinished uploads under "pending/<user id>/").
       const { data: userListings } = await supabase
         .from('listings')
         .select('id, listing_photos(storage_path)')
@@ -257,6 +257,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .filter((p) => p && !p.includes(':') && !p.startsWith('http'));
       const { data: avatarFiles } = await supabase.storage.from(LISTINGS_STORAGE_BUCKET).list(`avatars/${userId}`);
       for (const f of avatarFiles ?? []) paths.push(`avatars/${userId}/${f.name}`);
+      // Photos uploaded for a publish that never finished live under "pending/<user id>/<batch>/".
+      const { data: pendingBatches } = await supabase.storage.from(LISTINGS_STORAGE_BUCKET).list(`pending/${userId}`);
+      for (const batch of pendingBatches ?? []) {
+        const { data: batchFiles } = await supabase.storage
+          .from(LISTINGS_STORAGE_BUCKET)
+          .list(`pending/${userId}/${batch.name}`);
+        for (const f of batchFiles ?? []) paths.push(`pending/${userId}/${batch.name}/${f.name}`);
+      }
       for (let i = 0; i < paths.length; i += 100) {
         await supabase.storage.from(LISTINGS_STORAGE_BUCKET).remove(paths.slice(i, i + 100));
       }

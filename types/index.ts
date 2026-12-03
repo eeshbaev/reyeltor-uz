@@ -89,6 +89,8 @@ export interface Listing {
   expires_at: string;
   archived_at: string | null;
   deletes_at: string | null;
+  /** Server-set: hidden after reports, waiting for review. */
+  reported_hidden?: boolean;
 }
 
 export type PropertyView = 'city' | 'mountain' | 'river' | 'park' | 'road' | 'playground';

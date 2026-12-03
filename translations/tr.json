@@ -372,7 +372,8 @@
       "belowMedian": "İlçe medyanının %{{percent}} altında",
       "aboveMedian": "İlçe medyanının %{{percent}} üstünde",
       "pricePerM2": "m² başına {{price}}",
-      "districtMedianBasis": "İlçe medyanı m² başına {{price}}, {{count}} ilana göre"
+      "districtMedianBasis": "İlçe medyanı m² başına {{price}}, {{count}} ilana göre",
+      "reportedHidden": "Birkaç şikayet sonrası gizlendi. İnceliyoruz; sorun yoksa ücretsiz geri gelir."
     },
     "agent": {
       "trustNew": "Yeni Acenta",
@@ -538,7 +539,9 @@
       "toastRemoveFailed": "Kaldırılamadı — bağlantınızı kontrol edin. Hâlâ kayıtlı.",
       "toastSavedPlain": "Kaydedilenlere eklendi",
       "cheaperSinceSaved_one": "{{count}} ev kaydettiğinizden beri ucuzladı",
-      "cheaperSinceSaved_other": "{{count}} ev kaydettiğinizden beri ucuzladı"
+      "cheaperSinceSaved_other": "{{count}} ev kaydettiğinizden beri ucuzladı",
+      "guestSaved": "Bu cihazda kaydedildi. Hesabınızda saklamak için kayıt olun.",
+      "guestNote": "Bunlar yalnızca bu cihazda kayıtlı. Kayıt olun, hesabınıza taşınsın."
     },
     "flags": {
       "title": "Bildir",
@@ -667,7 +670,9 @@
         "reportGenerated": "Oluşturuldu",
         "reportTagline": "Özbekistan emlak — ara, ilan ver, hesapla",
         "reportFooter": "Ücretsiz ipotek hesaplayıcı · Uygulama: Reyeltor-uz",
-        "shareMessage": "Reyeltor-uz ipotek hesaplamam"
+        "shareMessage": "Reyeltor-uz ipotek hesaplamam",
+        "rateMissing": "Bankanın yıllık faiz oranını girin (örneğin 24).",
+        "rateRange": "Oran %0,1 ile %60 arasında olmalı. Düzeltilene kadar sonuç gösterilmez."
       },
       "rentVsBuy": {
         "title": "Kira mı Satın Alma mı",

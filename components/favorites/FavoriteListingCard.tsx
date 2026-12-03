@@ -30,7 +30,7 @@ interface FavoriteListingCardProps {
 export function FavoriteListingCard({ listing, onPress, unavailable }: FavoriteListingCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { formatPrice } = useFormatPrice();
+  const { formatPrice, uzsOf } = useFormatPrice();
   const press = useAnimatedPress(unavailable ? undefined : onPress);
   const category = getListingCategory(listing);
   const categoryColors = getCategoryColors(theme.scheme, category);
@@ -95,7 +95,7 @@ export function FavoriteListingCard({ listing, onPress, unavailable }: FavoriteL
 
             <View style={styles.heroCopy} pointerEvents="none">
               <AppText variant="h2" style={styles.heroPrice} numberOfLines={1}>
-                {formatPrice(listing.price)}
+                {formatPrice(uzsOf(listing))}
               </AppText>
               <View style={styles.locationRow}>
                 <Ionicons name="location-outline" size={13} color="rgba(255,255,255,0.9)" />

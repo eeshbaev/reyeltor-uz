@@ -30,14 +30,15 @@ export function ListingFavoriteButton({
   const accessibilityLabel = isFavorite ? t('favorites.remove') : t('favorites.add');
   const iconColor = isFavorite ? theme.colors.danger : variant === 'overlay' ? fixedColors.white : theme.colors.text;
   const iconName = isFavorite ? 'heart' : 'heart-outline';
+  // On web the RNGH touchable renders a <button>; Pressable renders a div with role=button, so nesting is valid.
+  const Touch = Platform.OS === 'web' ? Pressable : TouchableOpacity;
   const actionLabel = isFavorite ? t('favorites.remove') : t('common.save');
 
   if (variant === 'action') {
     return (
-      <TouchableOpacity
+      <Touch
         style={[styles.action, { borderColor: theme.colors.border }]}
         onPress={toggleFavorite}
-        activeOpacity={0.85}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
         accessibilityState={{ selected: isFavorite }}
@@ -46,22 +47,21 @@ export function ListingFavoriteButton({
         <AppText variant="label" numberOfLines={1}>
           {actionLabel}
         </AppText>
-      </TouchableOpacity>
+      </Touch>
     );
   }
 
   if (variant === 'actionIcon') {
     return (
-      <TouchableOpacity
+      <Touch
         style={[styles.actionIcon, { borderColor: theme.colors.border }]}
         onPress={toggleFavorite}
-        activeOpacity={0.85}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
         accessibilityState={{ selected: isFavorite }}
       >
         <Ionicons name={iconName} size={18} color={iconColor} />
-      </TouchableOpacity>
+      </Touch>
     );
   }
 

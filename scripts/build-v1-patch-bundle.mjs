@@ -25,6 +25,7 @@ const ORDER = [
   'patch-access-v1.sql',
   'patch-phase2-v1.sql',
   'patch-trust-v1.sql',
+  'patch-fixes-v1.sql',
 ];
 
 const parts = ORDER.map((name) => `-- >>>>>>>>>>>>>>>> ${name} <<<<<<<<<<<<<<<<\n${fs.readFileSync(path.join(dir, name), 'utf8').trim()}\n`);

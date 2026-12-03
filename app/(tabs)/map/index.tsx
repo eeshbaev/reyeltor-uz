@@ -42,6 +42,8 @@ import { mapOverlayTop } from '@/lib/mapChrome';
 import { buildDistrictMarketLabelForCategory } from '@/lib/market/tashkentDistrictMarket';
 import { DEFAULT_FILTERS, type ListingCategory, type ListingFilters, type ListingType, type MapAreaPolygon } from '@/types';
 
+const INVITE_DISMISSED_KEY = 'reyeltor.firstListerInviteDismissedAt';
+
 export default function MapScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -63,6 +65,18 @@ export default function MapScreen() {
   const detailRef = useRef<ListingDetailSheetRef>(null);
   const { filters, setFilters, resetFilters, mapPoints, regionalMapPoints, allListings, filteredListings, usdRate, loading, loadListingsIfNeeded, liveFetchFailed, refetch, city, setCity, cityReady, showSamples, setShowSamples, realListingCount } = useListingsCache();
   const [inviteDismissed, setInviteDismissed] = useState(false);
+  // Closing the thin-city card is remembered for 7 days.
+  useEffect(() => {
+    void AsyncStorage.getItem(INVITE_DISMISSED_KEY)
+      .then((raw) => {
+        if (raw && Date.now() - Number(raw) < 7 * 86_400_000) setInviteDismissed(true);
+      })
+      .catch(() => undefined);
+  }, []);
+  const dismissInvite = useCallback(() => {
+    setInviteDismissed(true);
+    void AsyncStorage.setItem(INVITE_DISMISSED_KEY, String(Date.now())).catch(() => undefined);
+  }, []);
   // New listings matching the latest map search are pushed (Favorites → Searches shows it).
   useLastSearchSync();
 
@@ -581,14 +595,14 @@ export default function MapScreen() {
         </Pressable>
       ) : null}
 
-      {!liveFetchFailed && !mapChromeHidden && !drawMode && !inviteDismissed && realListingCount < FIRST_LISTER_THRESHOLD ? (
+      {!liveFetchFailed && !mapChromeHidden && !drawMode && !showNoResults && !inviteDismissed && realListingCount < FIRST_LISTER_THRESHOLD ? (
         <FirstListerInvite
           style={[styles.liveNotice, { bottom: zoomControlsBottom }]}
           cityName={t(`cities.${city}`)}
           showSamples={showSamples}
           onPost={() => router.push('/(tabs)/post')}
           onToggleSamples={() => setShowSamples(!showSamples)}
-          onDismiss={() => setInviteDismissed(true)}
+          onDismiss={dismissInvite}
         />
       ) : null}
 

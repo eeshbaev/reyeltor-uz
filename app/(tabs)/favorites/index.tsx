@@ -13,6 +13,7 @@ import { ListingDetailSheet, type ListingDetailSheetRef } from '@/components/lis
 import { TAB_BAR_CLEARANCE } from '@/components/navigation/FloatingTabBar';
 import { SavedSearchesPanel } from '@/components/savedSearches/SavedSearchesPanel';
 import { AppText } from '@/components/ui/AppText';
+import { Button } from '@/components/ui/Button';
 import { ScrollView } from '@/components/ui/GestureScrollView';
 import { FavoriteListingCardSkeleton } from '@/components/ui/Skeleton';
 import { useAuth } from '@/lib/context/AuthContext';
@@ -48,16 +49,15 @@ export default function FavoritesScreen() {
   useSheetOverlay('favorites-detail', detailOpen || neighborhoodOpen);
 
   const loadFavorites = useCallback(async () => {
-    if (!session?.user?.id) {
-      setListings([]);
-      setLoading(false);
-      return;
-    }
-
     setLoading(true);
     try {
-      const next = await loadFavoriteListings(session.user.id);
+      // Guests see the favourites saved on this device; signing in merges them into the account.
+      const next = await loadFavoriteListings(session?.user?.id);
       setListings(next);
+      if (!session?.user?.id) {
+        setCheaperCount(0);
+        return;
+      }
       const prices = new Map(next.filter((l) => !l.unavailable).map((l) => [l.id, l.price] as const));
       void countCheaperSinceSaved(session.user.id, prices)
         .then(setCheaperCount)
@@ -115,7 +115,7 @@ export default function FavoritesScreen() {
     );
   }
 
-  if (!session) {
+  if (!session && (tab === 'searches' || (!loading && listings.length === 0))) {
     return (
       <FavoritesEmptyState
         onSignIn={openGuestSignIn}
@@ -158,7 +158,14 @@ export default function FavoritesScreen() {
         renderScrollComponent={ScrollView}
         ListHeaderComponent={header}
         ListFooterComponent={
-          savedCount > 0 && savedCount < 4 ? (
+          !session ? (
+            <View style={[styles.footerTip, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }]}>
+              <AppText variant="caption" color="secondary" style={styles.footerTipText}>
+                {t('favorites.guestNote')}
+              </AppText>
+              <Button label={t('auth.register')} variant="secondary" onPress={openGuestSignIn} style={styles.guestBtn} />
+            </View>
+          ) : savedCount > 0 && savedCount < 4 ? (
             <View style={[styles.footerTip, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }]}>
               <AppText variant="caption" color="secondary" style={styles.footerTipText}>
                 {t('favorites.compareHint')}
@@ -195,6 +202,7 @@ export default function FavoritesScreen() {
 }
 
 const styles = StyleSheet.create({
+  guestBtn: { marginTop: spacing.sm },
   gridCell: { flex: 1, paddingHorizontal: spacing.xs },
   screen: {
     flex: 1,

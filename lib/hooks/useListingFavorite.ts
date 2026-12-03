@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { showToast } from '@/components/ui/Toast';
 import { useAuth } from '@/lib/context/AuthContext';
 import { useGuestFavoriteAuth } from '@/lib/context/GuestFavoriteAuthContext';
-import { subscribeFavoritesChanged } from '@/lib/favorites/events';
+import { notifyFavoritesChanged, subscribeFavoritesChanged } from '@/lib/favorites/events';
 import { removeListingFavorite, saveListingFavorite } from '@/lib/favorites/saveListingFavorite';
-import { isLocallyFavorited, usesLocalFavoriteStorage } from '@/lib/favorites/storage';
+import { isLocallyFavorited, setLocalFavorite, usesLocalFavoriteStorage } from '@/lib/favorites/storage';
 import { hapticLight } from '@/lib/haptics';
 import { supabase } from '@/lib/supabase';
 
@@ -23,12 +23,8 @@ export function useListingFavorite(listingId: string | null) {
       return;
     }
 
-    if (!session?.user?.id) {
-      setIsFavorite(false);
-      return;
-    }
-
-    if (usesLocalFavoriteStorage(listingId)) {
+    if (!session?.user?.id || usesLocalFavoriteStorage(listingId)) {
+      // Guests keep favourites on the device; signing in merges them into the account.
       const local = await isLocallyFavorited(listingId);
       setIsFavorite(local);
       return;
@@ -64,7 +60,16 @@ export function useListingFavorite(listingId: string | null) {
     if (!listingId) return;
 
     if (!session?.user?.id) {
-      openGuestFavoriteAuth(listingId);
+      const wasSaved = isFavorite;
+      setIsFavorite(!wasSaved);
+      hapticLight();
+      await setLocalFavorite(listingId, !wasSaved);
+      notifyFavoritesChanged();
+      showToast({
+        message: t(wasSaved ? 'favorites.toastRemoved' : 'favorites.guestSaved'),
+        actionLabel: wasSaved ? undefined : t('auth.register'),
+        onAction: wasSaved ? undefined : () => openGuestFavoriteAuth(listingId),
+      });
       return;
     }
 

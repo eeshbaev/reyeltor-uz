@@ -30,6 +30,7 @@ import {
 } from '@/lib/tools/mortgage';
 import { buildMortgageReportHtml } from '@/lib/tools/mortgageReport';
 import { formatDecimalInput, parseNumericInput } from '@/lib/tools/parseNumeric';
+import { rateStatus } from '@/lib/tools/rateRange';
 
 const TERM_PRESETS = [5, 10, 15, 20, 25, 30];
 
@@ -43,11 +44,14 @@ export default function MortgageCalculatorScreen() {
   const initialPrice = routePrice ? parseNumericInput(routePrice) : 0;
   const [price, setPrice] = useState(initialPrice);
   const [downPayment, setDownPayment] = useState(initialPrice > 0 ? Math.round(initialPrice * 0.2) : 0);
-  const [rate, setRate] = useState(24);
+  const [rate, setRate] = useState(0);
   const [termYears, setTermYears] = useState(20);
   const [paymentType, setPaymentType] = useState<'annuity' | 'differential'>('annuity');
   const [extraPayment, setExtraPayment] = useState(0);
   const [showFullSchedule, setShowFullSchedule] = useState(false);
+
+  const rateState = rateStatus(rate);
+  const rateOk = rateState === 'ok';
 
   const downPercent = useMemo(() => {
     if (price <= 0 || downPayment <= 0) return 0;
@@ -55,8 +59,8 @@ export default function MortgageCalculatorScreen() {
   }, [price, downPayment]);
 
   const loanParams: LoanParams = useMemo(
-    () => ({ price, downPayment, annualRate: rate, termYears, type: paymentType }),
-    [price, downPayment, rate, termYears, paymentType],
+    () => ({ price: rateOk ? price : 0, downPayment, annualRate: rate, termYears, type: paymentType }),
+    [price, downPayment, rate, rateOk, termYears, paymentType],
   );
 
   const result = useMemo(() => calculateLoan(loanParams), [loanParams]);
@@ -158,7 +162,12 @@ export default function MortgageCalculatorScreen() {
         </View>
 
         <ToolField label={t('tools.mortgage.rate')}>
-          <PercentInput value={rate} onChangeValue={setRate} placeholder="24" />
+          <PercentInput value={rate} onChangeValue={setRate} placeholder="24" accessibilityLabel={t('tools.mortgage.rate')} />
+          {rateState !== 'ok' && (rateState === 'range' || price > 0) ? (
+            <AppText variant="caption" color="danger">
+              {t(rateState === 'range' ? 'tools.mortgage.rateRange' : 'tools.mortgage.rateMissing')}
+            </AppText>
+          ) : null}
         </ToolField>
 
         <ToolField label={t('tools.mortgage.term')}>

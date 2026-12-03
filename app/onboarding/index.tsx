@@ -76,7 +76,7 @@ export default function OnboardingScreen() {
         <PurposePicker onDone={(purposes, filters) => void handlePurposes(purposes, filters)} />
       )}
       <View style={styles.languageBar} pointerEvents="box-none">
-        <LanguageTopBar />
+        <LanguageTopBar onBack={step === 'promise' ? undefined : () => setStep(step === 'goal' ? 'city' : 'promise')} />
       </View>
     </View>
   );

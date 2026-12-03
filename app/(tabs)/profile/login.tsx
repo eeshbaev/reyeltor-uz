@@ -206,7 +206,6 @@ export default function ProfileLoginScreen() {
             placeholder={t('telegramAuth.phoneOrEmailPlaceholder')}
             autoCapitalize="none"
             autoCorrect={false}
-            keyboardType="email-address"
             autoComplete="username"
             textContentType="username"
             value={identifier}

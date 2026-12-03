@@ -31,6 +31,7 @@ import { useTheme } from '@/lib/theme';
 import { buildRentVsBuyReportHtml } from '@/lib/tools/instrumentReports';
 import { parseNumericInput } from '@/lib/tools/parseNumeric';
 import { formatDecimalInput } from '@/lib/tools/parseNumeric';
+import { rateStatus } from '@/lib/tools/rateRange';
 import {
   calculateRentVsBuy,
   getTashkentAnnualAppreciation,
@@ -57,7 +58,7 @@ export default function RentVsBuyScreen() {
   const [rentCurrency, setRentCurrency] = useState<PriceCurrency>('UZS');
   const [propertyPrice, setPropertyPrice] = useState(initialPrice);
   const [downPayment, setDownPayment] = useState(initialPrice > 0 ? Math.round(initialPrice * 0.2) : 0);
-  const [annualLoanRate, setAnnualLoanRate] = useState(24);
+  const [annualLoanRate, setAnnualLoanRate] = useState(0);
   const [termYears, setTermYears] = useState(20);
   const [yearsToStay, setYearsToStay] = useState(7);
   const [showAllYears, setShowAllYears] = useState(false);
@@ -87,11 +88,14 @@ export default function RentVsBuyScreen() {
     [monthlyRent, rentCurrency, usdRate],
   );
 
+  const rateState = rateStatus(annualLoanRate);
+  const rateOk = rateState === 'ok';
+
   const result = useMemo(
     () =>
       calculateRentVsBuy({
         monthlyRent: monthlyRentUzs,
-        propertyPrice,
+        propertyPrice: rateOk ? propertyPrice : 0,
         downPayment,
         annualLoanRate,
         termYears,
@@ -99,7 +103,7 @@ export default function RentVsBuyScreen() {
         annualRentIncrease,
         yearsToStay,
       }),
-    [monthlyRentUzs, propertyPrice, downPayment, annualLoanRate, termYears, yearsToStay, annualAppreciation, annualRentIncrease],
+    [monthlyRentUzs, propertyPrice, rateOk, downPayment, annualLoanRate, termYears, yearsToStay, annualAppreciation, annualRentIncrease],
   );
 
   const visibleYears = showAllYears ? result.yearlyData : result.yearlyData.slice(0, 5);
@@ -228,7 +232,12 @@ export default function RentVsBuyScreen() {
           </AppText>
         </ToolField>
         <ToolField label={t('tools.mortgage.rate')}>
-          <PercentInput value={annualLoanRate} onChangeValue={setAnnualLoanRate} placeholder="24" />
+          <PercentInput value={annualLoanRate} onChangeValue={setAnnualLoanRate} placeholder="24" accessibilityLabel={t('tools.mortgage.rate')} />
+          {rateState !== 'ok' && (rateState === 'range' || propertyPrice > 0) ? (
+            <AppText variant="caption" color="danger">
+              {t(rateState === 'range' ? 'tools.mortgage.rateRange' : 'tools.mortgage.rateMissing')}
+            </AppText>
+          ) : null}
         </ToolField>
         <ToolField label={t('tools.mortgage.term')}>
           <View style={toolScreenStyles.pills}>
@@ -264,7 +273,7 @@ export default function RentVsBuyScreen() {
         </ToolField>
       </ToolCard>
 
-      {propertyPrice > 0 && monthlyRentUzs > 0 ? (
+      {rateOk && propertyPrice > 0 && monthlyRentUzs > 0 ? (
         <>
           <AppText variant="caption" color="secondary" style={toolScreenStyles.resultsNote}>
             {t('tools.rentVsBuy.resultsInUzs')}

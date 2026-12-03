@@ -62,7 +62,7 @@ function ListingCardComponent({
 }: ListingCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { formatPrice } = useFormatPrice();
+  const { formatPrice, uzsOf } = useFormatPrice();
   // FIX #5: Add defensive sorting for undefined order_index
   const photos = useMemo(
     () => {
@@ -255,7 +255,7 @@ function ListingCardComponent({
           <View style={styles.imageScrim} pointerEvents="none" />
           <View style={styles.mapFooter} pointerEvents="none">
             <AppText variant="label" style={styles.mapPrice} numberOfLines={1}>
-              {formatPrice(listing.price)}
+              {formatPrice(uzsOf(listing))}
             </AppText>
             {mapMeta ? (
               <AppText variant="micro" style={styles.mapMeta} numberOfLines={1}>
@@ -301,7 +301,7 @@ function ListingCardComponent({
           </AppText>
         ) : null}
         <AppText variant={compact ? 'label' : 'h3'} style={compact ? styles.compactPrice : undefined}>
-          {formatPrice(listing.price)}
+          {formatPrice(uzsOf(listing))}
         </AppText>
         <View style={styles.pills}>
           {listing.rooms > 0 ? (

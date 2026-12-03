@@ -40,7 +40,7 @@ export default function ListingPerformanceScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { profile } = useAuth();
-  const { formatPrice } = useFormatPrice();
+  const { formatPrice, uzsOf } = useFormatPrice();
   const [listing, setListing] = useState<ListingWithPhotos | null>(null);
   const [perf, setPerf] = useState<ListingPerformance | null>(null);
   const [loading, setLoading] = useState(true);
@@ -105,7 +105,7 @@ export default function ListingPerformanceScreen() {
                 contentFit="cover"
               />
               <View style={styles.summaryCopy}>
-                <AppText variant="h3" numberOfLines={1}>{formatPrice(listing.price)}</AppText>
+                <AppText variant="h3" numberOfLines={1}>{formatPrice(uzsOf(listing))}</AppText>
                 <AppText variant="caption" color="secondary" numberOfLines={1}>
                   {listing.district} · {listing.area_m2} {t('common.area')}
                 </AppText>

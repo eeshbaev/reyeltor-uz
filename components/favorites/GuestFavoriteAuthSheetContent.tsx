@@ -67,11 +67,12 @@ export function GuestFavoriteAuthSheetContent({
       <FrostedView style={[styles.formCard, { borderColor: theme.colors.border }]}>
         <View style={styles.fields}>
           <TextField
-            placeholder={t('auth.email')}
+            placeholder={t('telegramAuth.phoneOrEmailPlaceholder')}
+            accessibilityLabel={t('telegramAuth.phoneOrEmail')}
             autoCapitalize="none"
-            keyboardType="email-address"
-            autoComplete="email"
-            textContentType="emailAddress"
+            autoCorrect={false}
+            autoComplete="username"
+            textContentType="username"
             value={email}
             onChangeText={onEmailChange}
           />

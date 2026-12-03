@@ -21,7 +21,8 @@ import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GuestFavoriteAuthSheetContent } from '@/components/favorites/GuestFavoriteAuthSheetContent';
 import { resolveWelcomeDisplayName } from '@/lib/auth/displayName';
-import { mapAuthFlowError } from '@/lib/auth/errors';
+import { isValidLoginIdentifier, loginWithPassword } from '@/lib/auth/telegramAuth';
+import { telegramErrorMessage } from '@/lib/auth/telegramMessages';
 import { AuthRequestTimeoutError, withAuthTimeout } from '@/lib/auth/timeouts';
 import { resolvePostLoginRoute, withWelcomeReturnTo } from '@/lib/auth/welcomeNavigation';
 import { useAuth } from '@/lib/context/AuthContext';
@@ -32,9 +33,9 @@ import { saveListingFavorite } from '@/lib/favorites/saveListingFavorite';
 import { BOTTOM_SHEET_GESTURE_PROPS } from '@/lib/gestures';
 import { getRegisteredFullName } from '@/lib/onboarding/storage';
 import { SHEET_Z_INDEX } from '@/lib/sheetChrome';
-import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
-import { isValidEmail, isValidPassword } from '@/lib/validation';
+import { isValidPassword } from '@/lib/validation';
 
 interface GuestFavoriteAuthContextValue {
   pendingListingId: string | null;
@@ -116,7 +117,7 @@ export function GuestFavoriteAuthProvider({ children }: { children: ReactNode })
   }, []);
 
   const handleLogin = async () => {
-    if (!isValidEmail(email) || !isValidPassword(password)) {
+    if (!isValidLoginIdentifier(email) || !isValidPassword(password)) {
       setError(t('auth.loginError'));
       return;
     }
@@ -128,14 +129,9 @@ export function GuestFavoriteAuthProvider({ children }: { children: ReactNode })
     setLoginLoading(true);
     setError('');
     try {
-      const { error: authError } = await withAuthTimeout(
-        supabase.auth.signInWithPassword({ email: email.trim(), password }),
-      );
-      if (authError) {
-        setError(t(`auth.${mapAuthFlowError(authError)}`));
-      }
+      await withAuthTimeout(loginWithPassword(email, password));
     } catch (caught) {
-      setError(t(caught instanceof AuthRequestTimeoutError ? 'auth.networkTimeout' : 'auth.serverUnreachable'));
+      setError(caught instanceof AuthRequestTimeoutError ? t('auth.networkTimeout') : telegramErrorMessage(t, caught));
     } finally {
       setLoginLoading(false);
     }
@@ -195,7 +191,7 @@ export function GuestFavoriteAuthProvider({ children }: { children: ReactNode })
     setLoginLoading(false);
   }, [pendingListingId, segments]);
 
-  const canSubmit = isValidEmail(email) && isValidPassword(password);
+  const canSubmit = isValidLoginIdentifier(email) && isValidPassword(password);
 
   const handleRegisterPress = () => {
     preservePendingRef.current = true;

@@ -29,7 +29,7 @@ export function ShareCardModal({ listing, onClose, onShared }: ShareCardModalPro
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { formatPrice } = useFormatPrice();
+  const { formatPrice, uzsOf } = useFormatPrice();
   const cardRef = useRef<React.ComponentRef<typeof View>>(null);
   const [photoReady, setPhotoReady] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -104,7 +104,7 @@ export function ShareCardModal({ listing, onClose, onShared }: ShareCardModalPro
               <ListingShareCard
                 ref={cardRef}
                 listing={listing}
-                price={formatPrice(listing.price)}
+                price={formatPrice(uzsOf(listing))}
                 url={url}
                 onPhotoReady={() => setPhotoReady(true)}
               />

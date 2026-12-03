@@ -56,7 +56,7 @@ function ListingDetailScreenContent() {
   const { t, i18n } = useTranslation();
   const { session } = useAuth();
   const { usdRate } = useListingsCache();
-  const { formatPrice } = useFormatPrice();
+  const { formatPrice, uzsOf } = useFormatPrice();
   const openListingOnMap = useOpenListingOnMap();
   const router = useRouter();
   const sheetRef = useRef<BottomSheet>(null);
@@ -248,7 +248,7 @@ function ListingDetailScreenContent() {
       <ScrollView style={styles.container} contentContainerStyle={[{ paddingBottom: Math.max(insets.bottom, spacing.md) + spacing.xl }, column]}>
         <View style={styles.body}>
           <View style={styles.priceRow}>
-            <Text style={styles.price}>{formatPrice(listing.price)}</Text>
+            <Text style={styles.price}>{formatPrice(uzsOf(listing))}</Text>
             <View style={styles.iconRow}>
               {demo ? null : (
               <Pressable

@@ -29,7 +29,7 @@ export function PriceUpdateModal({ listing, saving = false, onCancel, onSave }: 
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { formatPrice } = useFormatPrice();
+  const { formatPrice, uzsOf } = useFormatPrice();
   const currency: PriceCurrency = listing?.price_currency === 'USD' ? 'USD' : 'UZS';
   const [value, setValue] = useState('');
 
@@ -55,7 +55,7 @@ export function PriceUpdateModal({ listing, saving = false, onCancel, onSave }: 
           <AppText variant="h3">{t('priceUpdate.title')}</AppText>
           {listing ? (
             <AppText variant="caption" color="secondary" style={styles.current}>
-              {t('priceUpdate.current', { price: formatPrice(listing.price) })} {currency === 'USD' ? '· USD' : ''}
+              {t('priceUpdate.current', { price: formatPrice(uzsOf(listing)) })} {currency === 'USD' ? '· USD' : ''}
             </AppText>
           ) : null}
           <TextField

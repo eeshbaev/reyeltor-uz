@@ -39,7 +39,7 @@ export async function loadFavoriteListings(userId?: string | null): Promise<Favo
   }
 
   if (!userId) {
-    return [];
+    return [...merged.values()];
   }
 
   const { data } = await supabase.from('favorites').select('listing_id').eq('user_id', userId);

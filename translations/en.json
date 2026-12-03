@@ -372,7 +372,8 @@
       "belowMedian": "{{percent}}% below the district median",
       "aboveMedian": "{{percent}}% above the district median",
       "pricePerM2": "{{price}} per m²",
-      "districtMedianBasis": "District median {{price}} per m², based on {{count}} listings"
+      "districtMedianBasis": "District median {{price}} per m², based on {{count}} listings",
+      "reportedHidden": "Hidden after several reports. We are reviewing it; if it is fine, it comes back for free."
     },
     "agent": {
       "trustNew": "New agent",
@@ -538,7 +539,9 @@
       "toastRemoveFailed": "Couldn't remove this home — check your connection. It's still saved.",
       "toastSavedPlain": "Saved to your homes",
       "cheaperSinceSaved_one": "{{count}} home is cheaper than when you saved it",
-      "cheaperSinceSaved_other": "{{count}} homes are cheaper than when you saved them"
+      "cheaperSinceSaved_other": "{{count}} homes are cheaper than when you saved them",
+      "guestSaved": "Saved on this device. Register to keep it in your account.",
+      "guestNote": "These are saved on this device only. Register and they move into your account."
     },
     "flags": {
       "title": "Report listing",
@@ -667,7 +670,9 @@
         "reportGenerated": "Generated",
         "reportTagline": "Uzbekistan real estate — search, list, and calculate",
         "reportFooter": "Free mortgage calculator · Get the app at Reyeltor-uz",
-        "shareMessage": "My mortgage calculation from Reyeltor-uz"
+        "shareMessage": "My mortgage calculation from Reyeltor-uz",
+        "rateMissing": "Enter the bank's annual rate (for example 24).",
+        "rateRange": "The rate must be between 0.1% and 60%. No result until it is fixed."
       },
       "rentVsBuy": {
         "title": "Rent vs Buy",

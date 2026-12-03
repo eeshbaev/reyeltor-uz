@@ -23,6 +23,7 @@ import { formatListingPrice } from '@/lib/format';
 import { useTheme } from '@/lib/theme';
 import { calculateAffordability } from '@/lib/tools/affordability';
 import { buildAffordabilityReportHtml } from '@/lib/tools/instrumentReports';
+import { rateStatus } from '@/lib/tools/rateRange';
 
 const TERM_PRESETS = [5, 10, 15, 20, 25, 30];
 
@@ -37,7 +38,7 @@ export default function AffordabilityScreen() {
   const [monthlyDebtPayments, setMonthlyDebtPayments] = useState(0);
   const [savedDownPayment, setSavedDownPayment] = useState(0);
   const [targetPropertyPrice, setTargetPropertyPrice] = useState(0);
-  const [annualRate, setAnnualRate] = useState(24);
+  const [annualRate, setAnnualRate] = useState(0);
   const [termYears, setTermYears] = useState(20);
   const [monthlySavings, setMonthlySavings] = useState(0);
 
@@ -46,10 +47,13 @@ export default function AffordabilityScreen() {
     [usdRate],
   );
 
+  const rateState = rateStatus(annualRate);
+  const rateOk = rateState === 'ok';
+
   const result = useMemo(
     () =>
       calculateAffordability({
-        monthlyIncome,
+        monthlyIncome: rateOk ? monthlyIncome : 0,
         monthlyLivingExpenses,
         monthlyDebtPayments,
         savedDownPayment,
@@ -58,7 +62,7 @@ export default function AffordabilityScreen() {
         monthlySavings,
         targetPropertyPrice,
       }),
-    [monthlyIncome, monthlyLivingExpenses, monthlyDebtPayments, savedDownPayment, annualRate, termYears, monthlySavings, targetPropertyPrice],
+    [monthlyIncome, monthlyLivingExpenses, monthlyDebtPayments, savedDownPayment, annualRate, rateOk, termYears, monthlySavings, targetPropertyPrice],
   );
 
   const formatMonths = useCallback(
@@ -172,7 +176,12 @@ export default function AffordabilityScreen() {
           </AppText>
         </ToolField>
         <ToolField label={t('tools.mortgage.rate')}>
-          <PercentInput value={annualRate} onChangeValue={setAnnualRate} placeholder="24" />
+          <PercentInput value={annualRate} onChangeValue={setAnnualRate} placeholder="24" accessibilityLabel={t('tools.mortgage.rate')} />
+          {rateState !== 'ok' && (rateState === 'range' || monthlyIncome > 0) ? (
+            <AppText variant="caption" color="danger">
+              {t(rateState === 'range' ? 'tools.mortgage.rateRange' : 'tools.mortgage.rateMissing')}
+            </AppText>
+          ) : null}
         </ToolField>
         <ToolField label={t('tools.mortgage.term')}>
           <View style={toolScreenStyles.pills}>
