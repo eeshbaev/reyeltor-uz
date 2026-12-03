@@ -389,8 +389,80 @@ async function buildCountry() {
   console.log(`uzbekistan: outline saved (${polys.length} parts)`);
 }
 
+// ---------- survey: what OpenStreetMap has inside each city (read-only, writes .city-cache/survey.json) ----------
+
+function cityBbox(cityId) {
+  const geo = JSON.parse(readFileSync(join(ROOT, `lib/cities/boundaries/${cityId}.json`), 'utf8'));
+  const outline = geo.features.find((f) => f.properties.tier === 'city');
+  const ring = outline ? outline.geometry.coordinates[0] : null;
+  if (!ring) return CITIES[cityId].bbox;
+  const lngs = ring.map((p) => p[0]);
+  const lats = ring.map((p) => p[1]);
+  const pad = 0.03; // a little beyond the outline, which may be out of date
+  return [Math.min(...lats) - pad, Math.min(...lngs) - pad, Math.max(...lats) + pad, Math.max(...lngs) + pad].map((v) => v.toFixed(4)).join(',');
+}
+
+async function surveyCity(cityId) {
+  const B = cityBbox(cityId);
+  console.log(`\n${cityId}: survey (bbox ${B})`);
+  const admin = await overpass(
+    `[out:json][timeout:120];relation["boundary"="administrative"]["admin_level"~"^(7|8|9|10|11)$"](${B});out tags;`,
+    'admin areas',
+    `survey-${cityId}-admin`,
+  );
+  const places = await overpass(
+    `[out:json][timeout:120];nwr["place"~"^(suburb|quarter|neighbourhood|borough|city_block)$"](${B});out tags center;`,
+    'named places',
+    `survey-${cityId}-places`,
+  );
+  const residential = await overpass(
+    `[out:json][timeout:120];nwr["landuse"="residential"]["name"](${B});out tags center;`,
+    'named residential areas',
+    `survey-${cityId}-residential`,
+  );
+  const name = (t) => t['name:uz'] || t.name || t['name:ru'] || '?';
+  const byLevel = {};
+  for (const e of admin) {
+    const level = e.tags?.admin_level ?? '?';
+    (byLevel[level] ??= []).push(name(e.tags ?? {}));
+  }
+  const byPlace = {};
+  for (const e of places) (byPlace[e.tags?.place ?? '?'] ??= []).push(name(e.tags ?? {}));
+  const summary = {
+    bbox: B,
+    adminByLevel: Object.fromEntries(Object.entries(byLevel).map(([k, v]) => [k, { count: v.length, sample: v.slice(0, 15) }])),
+    placesByType: Object.fromEntries(Object.entries(byPlace).map(([k, v]) => [k, { count: v.length, sample: v.slice(0, 15) }])),
+    namedResidential: { count: residential.length, sample: residential.slice(0, 15).map((e) => name(e.tags ?? {})) },
+  };
+  for (const [level, v] of Object.entries(summary.adminByLevel)) console.log(`  admin level ${level}: ${v.count}`);
+  for (const [type, v] of Object.entries(summary.placesByType)) console.log(`  place=${type}: ${v.count}`);
+  console.log(`  named residential areas: ${summary.namedResidential.count}`);
+  return summary;
+}
+
+async function runSurvey(only) {
+  const ids = only ? [only] : Object.keys(CITIES);
+  const file = join(CACHE, 'survey.json');
+  const out = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  for (const id of ids) {
+    if (!CITIES[id]) throw new Error(`Unknown city "${id}"`);
+    try {
+      out[id] = await surveyCity(id);
+      mkdirSync(CACHE, { recursive: true });
+      writeFileSync(file, JSON.stringify(out, null, 2));
+    } catch (error) {
+      console.error(`\n${id}: survey stopped (${error.message ?? error}). Run again later; finished cities are kept.`);
+    }
+  }
+  console.log(`\nSurvey saved to .city-cache/survey.json (${Object.keys(out).length} cities).`);
+}
+
 async function main() {
   const arg = process.argv[2];
+  if (arg === 'survey') {
+    await runSurvey(process.argv[3]);
+    return;
+  }
   if (arg === 'uzbekistan') {
     await buildCountry();
     return;
