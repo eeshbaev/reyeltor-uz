@@ -316,12 +316,19 @@ export function generateDemoListings(): ListingWithPhotos[] {
     } else {
       const propertyType = weighted(COMMERCIAL_TYPES);
       const forLease = rand() < 0.6;
+      // Sizes that fit each kind of property (a hotel room is not 500 m²; a warehouse is not 40 m²).
       const area =
-        propertyType === 'warehouse' || propertyType === 'industrial'
-          ? int(250, 2500)
-          : propertyType === 'business'
-            ? int(150, 900)
-            : int(25, 320);
+        propertyType === 'warehouse'
+          ? int(300, 2000)
+          : propertyType === 'industrial'
+            ? int(400, 3000)
+            : propertyType === 'hospitality'
+              ? int(80, 400)
+              : propertyType === 'business'
+                ? int(60, 300)
+                : propertyType === 'retail'
+                  ? int(30, 200)
+                  : int(40, 250);
       const usd = forLease ? comMarket.leasePerSqmUsd * area * noise : comMarket.salePerSqmUsd * area * noise;
       const price = forLease
         ? Math.round((usd * USD_RATE) / 100_000) * 100_000
