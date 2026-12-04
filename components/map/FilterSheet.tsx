@@ -9,6 +9,7 @@ import BottomSheet, {
 import { useTranslation } from 'react-i18next';
 import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AreaFilterSection } from '@/components/filters/AreaFilterSection';
 import { CommercialFilterFields } from '@/components/filters/CommercialFilterFields';
 import { FilterSection } from '@/components/filters/FilterSection';
 import { FilterSegmentedControl } from '@/components/filters/FilterSegmentedControl';
@@ -232,7 +233,7 @@ export const FilterSheet = forwardRef<BottomSheet, FilterSheetProps>(
                 { value: 'all' as const, label: t('accountType.everyone') },
                 { value: 'owner' as const, label: t('accountType.owner') },
                 { value: 'realtor' as const, label: t('accountType.realtor') },
-                { value: 'agency' as const, label: t('accountType.agency') },
+                { value: 'investor' as const, label: t('accountType.investor') },
               ]}
               value={filters.sellerType ?? 'all'}
               onChange={(sellerType) => onChange({ ...filters, sellerType: sellerType ?? 'all' })}
@@ -241,6 +242,13 @@ export const FilterSheet = forwardRef<BottomSheet, FilterSheetProps>(
               activeTextColor={categoryOnAccent}
             />
           </FilterSection>
+
+          <AreaFilterSection
+            filters={filters}
+            onChange={onChange}
+            activeColor={categoryAccent}
+            activeTextColor={categoryOnAccent}
+          />
 
           {filters.category === 'residential' ? (
             <ResidentialFilterFields key="residential-filters" filters={filters} onChange={onChange} usdRate={usdRate} />

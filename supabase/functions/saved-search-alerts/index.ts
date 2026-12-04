@@ -63,6 +63,9 @@ async function refreshUsdRate(admin: Admin): Promise<void> {
     await admin
       .from('fx_rates')
       .upsert({ currency: 'USD', uzs_per_unit: rate, source: 'cbu', updated_at: new Date().toISOString() });
+    // Dollar listings follow the new rate (patch-fixes-v1.sql). Ignored if the patch is not applied.
+    const { error: repriceError } = await admin.rpc('reprice_usd_listings');
+    if (repriceError) console.warn('reprice_usd_listings failed:', repriceError.message);
   } catch (error) {
     // Keep the last known rate; matching still works.
     console.warn('CBU rate refresh failed:', error);

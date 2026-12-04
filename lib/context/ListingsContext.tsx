@@ -96,7 +96,7 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
   const setCity = useCallback((next: CityId) => {
     setCityState(next);
     // A drawn area or district choice belongs to the old city.
-    setRawFilters((prev) => ({ ...prev, mapArea: null, districts: [] }));
+    setRawFilters((prev) => ({ ...prev, mapArea: null, districts: [], areas: [] }));
     void AsyncStorage.setItem(CITY_KEY, next).catch(() => undefined);
   }, []);
 

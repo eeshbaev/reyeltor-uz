@@ -156,7 +156,10 @@
         "hospitality": "Mehmonxona / restoran",
         "institutional": "Muassasa",
         "warehouse": "Ombor"
-      }
+      },
+      "areas": "Mahalla",
+      "areasHint": "Shu shahar mahallalari",
+      "areasSearch": "Mahalla qidirish"
     },
     "auth": {
       "login": "Kirish",
@@ -1300,9 +1303,9 @@
       "everyone": "Hammasi",
       "owner": "Egasi",
       "realtor": "Rieltor",
-      "agency": "Agentlik",
       "profileTitle": "Men eʼlon beraman",
-      "profileHint": "Eʼlonlaringizda koʻrsatiladi, xaridorlar kim bilan ishlashini biladi. Istalgan vaqtda oʻzgartirishingiz mumkin."
+      "profileHint": "Eʼlonlaringizda koʻrsatiladi, xaridorlar kim bilan ishlashini biladi. Istalgan vaqtda oʻzgartirishingiz mumkin.",
+      "investor": "Investor"
     },
     "samples": {
       "inviteTitle": "{{city}}da hozircha haqiqiy eʼlonlar kam",
@@ -1318,7 +1321,7 @@
       "aboutTitle": "Reyeltor-uz nima",
       "aboutBody": "Reyeltor-uz — Oʻzbekistonda koʻchmas mulk eʼlonlarini joylash va topish uchun xarita. Reyeltor-uz rieltor sifatida ishlamaydi, eʼlondagi mulklarga egalik qilmaydi va foydalanuvchilar oʻrtasidagi bitimlarda ishtirok etmaydi.",
       "accountsTitle": "Akkauntingiz",
-      "accountsBody": "Oʻz maʼlumotlaringizdan foydalaning va kirish maʼlumotlarini xavfsiz saqlang. Bir kishiga bitta akkaunt. Akkaunt turi (egasi, rieltor yoki agentlik) siz tomonidan tanlanadi va Reyeltor-uz tomonidan tekshirilmaydi.",
+      "accountsBody": "Oʻz maʼlumotlaringizdan foydalaning va kirish maʼlumotlarini xavfsiz saqlang. Bir kishiga bitta akkaunt. Akkaunt turi (egasi, rieltor yoki investor) siz tomonidan tanlanadi va Reyeltor-uz tomonidan tekshirilmaydi.",
       "listingsTitle": "Eʼlonlaringiz",
       "listingsBody": "Faqat oʻzingizga tegishli yoki taklif qilishga ruxsatingiz bor mulkni joylang. Narx, manzil, maydon va tavsifni toʻgʻri koʻrsating, foydalanish huquqingiz bor rasmlardan foydalaning. Mavjudlikni yangilab boring: 90 kun davomida tasdiqlanmagan yoki tahrirlanmagan eʼlonlar arxivga oʻtadi.",
       "prohibitedTitle": "Taqiqlanadi",

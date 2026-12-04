@@ -6,5 +6,6 @@ export function buildFiltersForMapArea(base: ListingFilters, area: MapAreaPolygo
     ...base,
     mapArea: area,
     districts: [],
+    areas: [],
   };
 }

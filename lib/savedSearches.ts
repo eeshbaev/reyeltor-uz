@@ -38,7 +38,7 @@ export function normalizeSavedFilters(filters: Partial<ListingFilters> | null | 
 /** Normalized filters with sorted lists, as stored in the database (so equal searches compare equal). */
 export function canonicalSavedFilters(filters: Partial<ListingFilters> | null | undefined): ListingFilters {
   const normalized = normalizeSavedFilters(filters);
-  return { ...normalized, districts: [...normalized.districts].sort(), views: [...normalized.views].sort() };
+  return { ...normalized, districts: [...normalized.districts].sort(), areas: [...(normalized.areas ?? [])].sort(), views: [...normalized.views].sort() };
 }
 
 /** Stable key for "is this exact search already saved?" checks. */
@@ -47,6 +47,7 @@ export function savedFiltersKey(filters: ListingFilters): string {
   return JSON.stringify({
     ...normalized,
     districts: [...normalized.districts].sort(),
+    areas: [...(normalized.areas ?? [])].sort(),
     views: [...normalized.views].sort(),
   });
 }
@@ -128,6 +129,7 @@ export function isAlertableSearch(filters: ListingFilters): boolean {
   const f = normalizeSavedFilters(filters);
   return (
     f.districts.length > 0 ||
+    (f.areas?.length ?? 0) > 0 ||
     Boolean(f.priceMin.trim() || f.priceMax.trim()) ||
     f.roomsMin != null ||
     Boolean(f.propertyType && f.propertyType !== 'any') ||

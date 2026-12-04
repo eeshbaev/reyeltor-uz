@@ -10,7 +10,7 @@ import type { AccountType } from '@/types';
 const ICONS: Record<AccountType, keyof typeof Ionicons.glyphMap> = {
   owner: 'home-outline',
   realtor: 'person-outline',
-  agency: 'business-outline',
+  investor: 'trending-up-outline',
 };
 
 interface AccountTypeBadgeProps {
@@ -19,7 +19,7 @@ interface AccountTypeBadgeProps {
   onImage?: boolean;
 }
 
-/** "Owner" / "Realtor" / "Agency" — the seller's self-declared account type. */
+/** "Owner" / "Realtor" / "Investor" — the seller's self-declared account type. */
 export function AccountTypeBadge({ type, onImage = false }: AccountTypeBadgeProps) {
   const { t } = useTranslation();
   const theme = useTheme();

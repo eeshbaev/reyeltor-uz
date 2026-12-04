@@ -39,7 +39,7 @@ export interface User {
   coin_balance: number;
   /** Why the user is here (personalization only — never restricts features). */
   purposes?: UserPurpose[];
-  /** Owner, realtor or agency: self-declared, shown as a badge on listings. */
+  /** Owner, realtor or investor: self-declared, shown as a badge on listings. */
   account_type?: AccountType;
   /** Set by the server for people who joined during early access (patch-access-v1.sql). */
   early_member_since?: string | null;
@@ -50,8 +50,8 @@ export interface User {
 export type UserPurpose = 'investor' | 'realtor' | 'rent' | 'buy';
 
 /** Who posts: self-declared on the profile, not verified (patch-trust-v1.sql). */
-export type AccountType = 'owner' | 'realtor' | 'agency';
-export const ACCOUNT_TYPES: readonly AccountType[] = ['owner', 'realtor', 'agency'] as const;
+export type AccountType = 'owner' | 'realtor' | 'investor';
+export const ACCOUNT_TYPES: readonly AccountType[] = ['owner', 'realtor', 'investor'] as const;
 
 export interface Listing {
   id: string;
@@ -222,6 +222,8 @@ export interface ListingFilters {
   listedSinceDays: number | null;
   keywords: string;
   districts: string[];
+  /** Mahallas / neighbourhoods of a regional city (lib/cities/areas). Optional for older saved searches. */
+  areas?: string[];
   mapArea: MapAreaPolygon | null;
   /** Posted by: everyone, or only owners / realtors / agencies. Optional for searches saved before it existed. */
   sellerType?: 'all' | AccountType;
@@ -247,6 +249,7 @@ export const DEFAULT_FILTERS: ListingFilters = {
   listedSinceDays: null,
   keywords: '',
   districts: [],
+  areas: [],
   mapArea: null,
   sellerType: 'all',
 };

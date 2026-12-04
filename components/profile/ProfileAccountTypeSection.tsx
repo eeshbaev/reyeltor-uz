@@ -14,7 +14,7 @@ interface ProfileAccountTypeSectionProps {
   onSaved: () => Promise<void> | void;
 }
 
-/** Owner, realtor or agency: self-declared. Shown as a badge on the user's listings. */
+/** Owner, realtor or investor: self-declared. Shown as a badge on the user's listings. */
 export function ProfileAccountTypeSection({ userId, accountType, onSaved }: ProfileAccountTypeSectionProps) {
   const { t } = useTranslation();
   const [selected, setSelected] = useState<AccountType>(accountType ?? 'owner');

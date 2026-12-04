@@ -3,6 +3,7 @@ import { propertyTypeMatches } from '@/lib/constants/filterOptions';
 import { filterPriceToUzs } from '@/lib/exchange/cbuRate';
 import { normalizePropertyTypeKey } from '@/lib/i18n/filterLabels';
 import { getListingCategory, getListingPropertyType } from '@/lib/listing';
+import { listingPriceUzs } from '@/lib/listingPrice';
 import { isInsidePolygon } from '@/lib/map/polygon';
 import type { ListingFilters, ListingWithPhotos } from '@/types';
 import { DEFAULT_FILTERS } from '@/types';
@@ -23,13 +24,14 @@ export function countActiveFilters(filters: ListingFilters): number {
   if (filters.listedSinceDays != null) count += 1;
   if (filters.keywords.trim()) count += 1;
   if (filters.districts.length > 0) count += 1;
+  if ((filters.areas ?? []).length > 0) count += 1;
   if (filters.mapArea) count += 1;
   if (filters.sellerType && filters.sellerType !== 'all') count += 1;
   return count;
 }
 
 export function hasAreaSearch(filters: ListingFilters): boolean {
-  return Boolean(filters.mapArea) || filters.districts.length > 0;
+  return Boolean(filters.mapArea) || filters.districts.length > 0 || (filters.areas ?? []).length > 0;
 }
 
 /** Compare search filters without expensive JSON serialization */
@@ -69,6 +71,7 @@ export function resetSearchFiltersPreservingArea(filters: ListingFilters): Listi
     category: filters.category,
     mapArea: filters.mapArea,
     districts: filters.districts,
+    areas: filters.areas ?? [],
   };
 }
 
@@ -78,6 +81,7 @@ export function resetAreaSearch(filters: ListingFilters): ListingFilters {
     ...filters,
     mapArea: null,
     districts: [],
+    areas: [],
   };
 }
 
@@ -186,8 +190,10 @@ export function applyClientFilters(
       }
       if (!matchesTransaction(item, filters)) return false;
 
-      if (priceMinUzs != null && item.price < priceMinUzs) return false;
-      if (priceMaxUzs != null && item.price > priceMaxUzs) return false;
+      // Dollar listings are compared at today's rate, whatever rate they were posted at.
+      const itemPrice = listingPriceUzs(item, usdRate);
+      if (priceMinUzs != null && itemPrice < priceMinUzs) return false;
+      if (priceMaxUzs != null && itemPrice > priceMaxUzs) return false;
 
       if (filters.category === 'residential') {
         if (filters.roomsMin != null && item.rooms < filters.roomsMin) return false;
@@ -222,6 +228,8 @@ export function applyClientFilters(
         const needles = filters.keywords.toLowerCase().split(/\s+/).filter(Boolean);
         if (!needles.every((word) => haystack.includes(word))) return false;
       }
+
+      if ((filters.areas ?? []).length > 0 && !(filters.areas ?? []).includes(item.area ?? '')) return false;
 
       if (filters.mapArea) {
         if (!isInsidePolygon(filters.mapArea, item.lat, item.lng)) return false;
