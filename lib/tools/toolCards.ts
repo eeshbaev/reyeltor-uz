@@ -29,7 +29,7 @@ export const TOOL_CARDS = [
     titleKey: 'tools.movingCosts.title',
     descKey: 'tools.movingCosts.description',
     route: '/(tabs)/tools/moving-costs' as const,
-    image: require('../../assets/tools/moving-costs.jpg'),
+    image: { uri: 'https://images.pexels.com/photos/4246110/pexels-photo-4246110.jpeg?auto=compress&cs=tinysrgb&w=1200' },
   },
   {
     key: 'renovation',
@@ -37,7 +37,7 @@ export const TOOL_CARDS = [
     titleKey: 'tools.renovation.title',
     descKey: 'tools.renovation.description',
     route: '/(tabs)/tools/renovation' as const,
-    image: require('../../assets/tools/renovation.jpg'),
+    image: { uri: 'https://images.pexels.com/photos/5691533/pexels-photo-5691533.jpeg?auto=compress&cs=tinysrgb&w=1200' },
   },
   {
     key: 'districtComparison',
@@ -45,7 +45,7 @@ export const TOOL_CARDS = [
     titleKey: 'tools.districtComparison.title',
     descKey: 'tools.districtComparison.description',
     route: '/(tabs)/tools/district-comparison' as const,
-    image: require('../../assets/tools/district-comparison.jpg'),
+    image: { uri: 'https://images.pexels.com/photos/37405548/pexels-photo-37405548.jpeg?auto=compress&cs=tinysrgb&w=1200' },
   },
   {
     key: 'currencyHistory',
