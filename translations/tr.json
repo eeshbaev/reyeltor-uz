@@ -1303,9 +1303,9 @@
       "everyone": "Herkes",
       "owner": "Mal sahibi",
       "realtor": "Emlakçı",
+      "agency": "Ajans",
       "profileTitle": "İlan veren olarak",
-      "profileHint": "İlanlarınızda gösterilir, alıcılar kiminle görüştüğünü bilir. İstediğiniz zaman değiştirebilirsiniz.",
-      "investor": "Yatırımcı"
+      "profileHint": "İlanlarınızda gösterilir, alıcılar kiminle görüştüğünü bilir. İstediğiniz zaman değiştirebilirsiniz."
     },
     "samples": {
       "inviteTitle": "{{city}} için henüz az gerçek ilan var",
@@ -1321,7 +1321,7 @@
       "aboutTitle": "Reyeltor-uz nedir",
       "aboutBody": "Reyeltor-uz, Özbekistan'da emlak ilanlarının yayımlandığı ve bulunduğu bir haritadır. Reyeltor-uz emlakçı olarak hareket etmez, ilandaki mülklerin sahibi değildir ve kullanıcılar arasındaki anlaşmaların tarafı değildir.",
       "accountsTitle": "Hesabınız",
-      "accountsBody": "Kendi bilgilerinizi kullanın ve giriş bilgilerinizi güvende tutun. Kişi başına bir hesap. Hesap türünüzü (mal sahibi, emlakçı veya yatırımcı) siz seçersiniz; Reyeltor-uz bunu doğrulamaz.",
+      "accountsBody": "Kendi bilgilerinizi kullanın ve giriş bilgilerinizi güvende tutun. Kişi başına bir hesap. Hesap türünüzü (mal sahibi, emlakçı veya ajans) siz seçersiniz; Reyeltor-uz bunu doğrulamaz.",
       "listingsTitle": "İlanlarınız",
       "listingsBody": "Yalnızca sahibi olduğunuz veya sunmaya yetkili olduğunuz mülkleri ilan edin. Fiyat, konum, alan ve açıklamayı doğru verin ve kullanma hakkınız olan fotoğrafları kullanın. Müsaitliği güncel tutun: 90 gün boyunca onaylanmayan veya düzenlenmeyen ilanlar arşivlenir.",
       "prohibitedTitle": "Yasak olanlar",

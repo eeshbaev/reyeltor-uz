@@ -1301,9 +1301,9 @@
       "everyone": "全部",
       "owner": "业主",
       "realtor": "经纪人",
+      "agency": "中介公司",
       "profileTitle": "我的发布身份",
-      "profileHint": "会显示在您的房源上，让买家了解对方身份。可随时更改。",
-      "investor": "投资者"
+      "profileHint": "会显示在您的房源上，让买家了解对方身份。可随时更改。"
     },
     "samples": {
       "inviteTitle": "{{city}}的真实房源还不多",
@@ -1319,7 +1319,7 @@
       "aboutTitle": "Reyeltor-uz 是什么",
       "aboutBody": "Reyeltor-uz 是一张供用户在乌兹别克斯坦发布和查找房产信息的地图。Reyeltor-uz 不担任房产经纪人，不拥有所列房产，也不是用户之间任何交易的一方。",
       "accountsTitle": "您的账户",
-      "accountsBody": "请使用您本人的信息并妥善保管登录信息。每人限一个账户。账户类型（业主、经纪人或投资者）由您自行选择，Reyeltor-uz 不做核实。",
+      "accountsBody": "请使用您本人的信息并妥善保管登录信息。每人限一个账户。账户类型（业主、经纪人或中介公司）由您自行选择，Reyeltor-uz 不做核实。",
       "listingsTitle": "您的房源",
       "listingsBody": "只发布您拥有或有权出售/出租的房产。请如实填写价格、位置、面积和描述，并使用您有权使用的照片。请保持房源状态最新：90 天内未确认或未编辑的房源将被归档。",
       "prohibitedTitle": "禁止行为",

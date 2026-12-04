@@ -39,7 +39,7 @@ export interface User {
   coin_balance: number;
   /** Why the user is here (personalization only — never restricts features). */
   purposes?: UserPurpose[];
-  /** Owner, realtor or investor: self-declared, shown as a badge on listings. */
+  /** Owner, realtor or agency: self-declared, shown as a badge on listings. */
   account_type?: AccountType;
   /** Set by the server for people who joined during early access (patch-access-v1.sql). */
   early_member_since?: string | null;
@@ -47,11 +47,11 @@ export interface User {
   created_at: string;
 }
 
-export type UserPurpose = 'investor' | 'realtor' | 'rent' | 'buy';
+export type UserPurpose = 'agency' | 'realtor' | 'rent' | 'buy';
 
 /** Who posts: self-declared on the profile, not verified (patch-trust-v1.sql). */
-export type AccountType = 'owner' | 'realtor' | 'investor';
-export const ACCOUNT_TYPES: readonly AccountType[] = ['owner', 'realtor', 'investor'] as const;
+export type AccountType = 'owner' | 'realtor' | 'agency';
+export const ACCOUNT_TYPES: readonly AccountType[] = ['owner', 'realtor', 'agency'] as const;
 
 export interface Listing {
   id: string;

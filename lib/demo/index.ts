@@ -75,12 +75,12 @@ function allDemoListings(): DemoListing[] {
   return demoCache;
 }
 
-/** Stable owner / realtor / investor mix for sample listings (about 40 / 45 / 15). */
+/** Stable owner / realtor / agency mix for sample listings (about 40 / 45 / 15). */
 function demoSellerType(id: string): AccountType {
   let hash = 0;
   for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
   const bucket = hash % 20;
-  return bucket < 8 ? 'owner' : bucket < 17 ? 'realtor' : 'investor';
+  return bucket < 8 ? 'owner' : bucket < 17 ? 'realtor' : 'agency';
 }
 
 export function getDemoListings(): DemoListing[] {

@@ -1303,9 +1303,9 @@
       "everyone": "Everyone",
       "owner": "Owner",
       "realtor": "Realtor",
+      "agency": "Agency",
       "profileTitle": "I post as",
-      "profileHint": "Shown on your listings so buyers know who they are dealing with. You can change it any time.",
-      "investor": "Investor"
+      "profileHint": "Shown on your listings so buyers know who they are dealing with. You can change it any time."
     },
     "samples": {
       "inviteTitle": "Few real listings in {{city}} yet",
@@ -1321,7 +1321,7 @@
       "aboutTitle": "What Reyeltor-uz is",
       "aboutBody": "Reyeltor-uz is a map where people publish and find property listings in Uzbekistan. Reyeltor-uz does not act as a realtor, does not own the listed properties, and is not a party to any deal between users.",
       "accountsTitle": "Your account",
-      "accountsBody": "Use your own details and keep your login secure. One account per person. Your account type (owner, realtor or investor) is chosen by you and is not checked by Reyeltor-uz.",
+      "accountsBody": "Use your own details and keep your login secure. One account per person. Your account type (owner, realtor or agency) is chosen by you and is not checked by Reyeltor-uz.",
       "listingsTitle": "Your listings",
       "listingsBody": "Only post property that you own or are allowed to offer. Give an accurate price, location, size and description, and use photos you have the right to use. Keep availability up to date: listings are archived if they are not confirmed or edited for 90 days.",
       "prohibitedTitle": "Not allowed",

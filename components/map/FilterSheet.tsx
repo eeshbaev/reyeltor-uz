@@ -233,7 +233,7 @@ export const FilterSheet = forwardRef<BottomSheet, FilterSheetProps>(
                 { value: 'all' as const, label: t('accountType.everyone') },
                 { value: 'owner' as const, label: t('accountType.owner') },
                 { value: 'realtor' as const, label: t('accountType.realtor') },
-                { value: 'investor' as const, label: t('accountType.investor') },
+                { value: 'agency' as const, label: t('accountType.agency') },
               ]}
               value={filters.sellerType ?? 'all'}
               onChange={(sellerType) => onChange({ ...filters, sellerType: sellerType ?? 'all' })}

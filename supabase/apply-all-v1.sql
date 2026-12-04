@@ -2539,7 +2539,7 @@ grant execute on function public.create_listing_with_photos(jsonb, text[]) to au
 
 -- >>>>>>>>>>>>>>>> patch-trust-v1.sql <<<<<<<<<<<<<<<<
 -- =============================================================================
--- Trust (Phase B): self-declared account types (owner, realtor, investor).
+-- Trust (Phase B): self-declared account types (owner, realtor, agency).
 -- Run AFTER the other -v1 patches. Safe to re-run.
 -- =============================================================================
 
@@ -2671,7 +2671,7 @@ begin
     return false;
   end if;
 
-  -- Posted by: the seller's self-declared account type (owner, realtor, investor).
+  -- Posted by: the seller's self-declared account type (owner, realtor, agency).
   if coalesce(nullif(f ->> 'sellerType', ''), 'all') <> 'all'
      and coalesce(to_jsonb(l) ->> 'seller_type', 'owner') is distinct from f ->> 'sellerType' then
     return false;
@@ -3158,20 +3158,6 @@ $$;
 
 revoke all on function public.reprice_usd_listings() from public, anon, authenticated;
 grant execute on function public.reprice_usd_listings() to service_role;
-
--- "Agency" seller type replaced by "Investor"; existing agencies become realtors.
-alter table public.users drop constraint if exists users_account_type_valid;
-alter table public.listings drop constraint if exists listings_seller_type_valid;
-alter table public.users disable trigger user;
-update public.users set account_type = 'realtor' where account_type = 'agency';
-alter table public.users enable trigger user;
-alter table public.listings disable trigger user;
-update public.listings set seller_type = 'realtor' where seller_type = 'agency';
-alter table public.listings enable trigger user;
-alter table public.users add constraint users_account_type_valid
-  check (account_type in ('owner', 'realtor', 'investor'));
-alter table public.listings add constraint listings_seller_type_valid
-  check (seller_type in ('owner', 'realtor', 'investor'));
 
 -- Saved-search alerts understand the area filter.
 create or replace function public.listing_matches_saved_search(

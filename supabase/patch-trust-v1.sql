@@ -1,5 +1,5 @@
 -- =============================================================================
--- Trust (Phase B): self-declared account types (owner, realtor, investor).
+-- Trust (Phase B): self-declared account types (owner, realtor, agency).
 -- Run AFTER the other -v1 patches. Safe to re-run.
 -- =============================================================================
 
@@ -131,7 +131,7 @@ begin
     return false;
   end if;
 
-  -- Posted by: the seller's self-declared account type (owner, realtor, investor).
+  -- Posted by: the seller's self-declared account type (owner, realtor, agency).
   if coalesce(nullif(f ->> 'sellerType', ''), 'all') <> 'all'
      and coalesce(to_jsonb(l) ->> 'seller_type', 'owner') is distinct from f ->> 'sellerType' then
     return false;
