@@ -1,0 +1,288 @@
+{
+ "city": "navoi",
+ "source": "named",
+ "areas": [
+  {
+   "name": "1-kichik nohiya",
+   "kind": "place",
+   "lat": 40.09952,
+   "lng": 65.37104
+  },
+  {
+   "name": "10-kichik nohiya",
+   "kind": "place",
+   "lat": 40.11885,
+   "lng": 65.36079
+  },
+  {
+   "name": "17-kichik nohiya",
+   "kind": "place",
+   "lat": 40.11311,
+   "lng": 65.3788
+  },
+  {
+   "name": "2-kichik nohiya",
+   "kind": "place",
+   "lat": 40.09491,
+   "lng": 65.37384
+  },
+  {
+   "name": "3-kichik nohiya",
+   "kind": "place",
+   "lat": 40.09095,
+   "lng": 65.37792
+  },
+  {
+   "name": "4-kichik nohiya",
+   "kind": "place",
+   "lat": 40.08645,
+   "lng": 65.38081
+  },
+  {
+   "name": "5-kichik nohiya",
+   "kind": "place",
+   "lat": 40.09467,
+   "lng": 65.38251
+  },
+  {
+   "name": "6-kichik nohiya",
+   "kind": "place",
+   "lat": 40.10159,
+   "lng": 65.37902
+  },
+  {
+   "name": "7-kichik nohiya",
+   "kind": "place",
+   "lat": 40.11122,
+   "lng": 65.37316
+  },
+  {
+   "name": "9-kichik nohiya",
+   "kind": "place",
+   "lat": 40.1209,
+   "lng": 65.36798
+  },
+  {
+   "name": "Bahor mahallasi",
+   "kind": "residential",
+   "lat": 40.09996,
+   "lng": 65.37948
+  },
+  {
+   "name": "Binokor mahallasi",
+   "kind": "residential",
+   "lat": 40.08005,
+   "lng": 65.38297
+  },
+  {
+   "name": "Bunyodkor maxallasi",
+   "kind": "residential",
+   "lat": 40.0851,
+   "lng": 65.36582
+  },
+  {
+   "name": "Chinor mahallasi",
+   "kind": "residential",
+   "lat": 40.11996,
+   "lng": 65.36279
+  },
+  {
+   "name": "Dustlik mahallasi",
+   "kind": "residential",
+   "lat": 40.10899,
+   "lng": 65.37289
+  },
+  {
+   "name": "Faravon mahallasi",
+   "kind": "residential",
+   "lat": 40.10988,
+   "lng": 65.38747
+  },
+  {
+   "name": "G'alaba mahallasi",
+   "kind": "residential",
+   "lat": 40.09583,
+   "lng": 65.37277
+  },
+  {
+   "name": "Guliston mahallasi",
+   "kind": "residential",
+   "lat": 40.08205,
+   "lng": 65.40009
+  },
+  {
+   "name": "Gulzor mahallasi",
+   "kind": "residential",
+   "lat": 40.12338,
+   "lng": 65.36683
+  },
+  {
+   "name": "Hayot mahallasi",
+   "kind": "residential",
+   "lat": 40.07564,
+   "lng": 65.40895
+  },
+  {
+   "name": "Humo mahallasi",
+   "kind": "residential",
+   "lat": 40.10622,
+   "lng": 65.37642
+  },
+  {
+   "name": "ISFAAN Residence",
+   "kind": "residential",
+   "lat": 40.10509,
+   "lng": 65.38791
+  },
+  {
+   "name": "Ishonch mahallasi",
+   "kind": "residential",
+   "lat": 40.11967,
+   "lng": 65.35795
+  },
+  {
+   "name": "Istiqlol mahallasi",
+   "kind": "residential",
+   "lat": 40.0848,
+   "lng": 65.39373
+  },
+  {
+   "name": "Janubiy mahallasi",
+   "kind": "residential",
+   "lat": 40.08432,
+   "lng": 65.37793
+  },
+  {
+   "name": "Kimyogar mahallasi",
+   "kind": "residential",
+   "lat": 40.10779,
+   "lng": 65.36008
+  },
+  {
+   "name": "Lochin mahallasi",
+   "kind": "residential",
+   "lat": 40.08739,
+   "lng": 65.38301
+  },
+  {
+   "name": "Marifat mahallasi",
+   "kind": "residential",
+   "lat": 40.10083,
+   "lng": 65.38925
+  },
+  {
+   "name": "Matonat mahallasi",
+   "kind": "residential",
+   "lat": 40.11288,
+   "lng": 65.37399
+  },
+  {
+   "name": "Me'mor mahallasi",
+   "kind": "residential",
+   "lat": 40.11574,
+   "lng": 65.3774
+  },
+  {
+   "name": "Muruvat mahallasi",
+   "kind": "residential",
+   "lat": 40.09623,
+   "lng": 65.38122
+  },
+  {
+   "name": "Mustaqillik mahallasi",
+   "kind": "residential",
+   "lat": 40.11989,
+   "lng": 65.36554
+  },
+  {
+   "name": "O'zbekiston mahallasi",
+   "kind": "residential",
+   "lat": 40.10007,
+   "lng": 65.37094
+  },
+  {
+   "name": "Oltin Vodiy mahallasi",
+   "kind": "residential",
+   "lat": 40.11314,
+   "lng": 65.3706
+  },
+  {
+   "name": "Orzu mahallasi",
+   "kind": "residential",
+   "lat": 40.09168,
+   "lng": 65.38386
+  },
+  {
+   "name": "Shifokorlar shaharchasi",
+   "kind": "place",
+   "lat": 40.08732,
+   "lng": 65.37457
+  },
+  {
+   "name": "Tinchlik mahallasi",
+   "kind": "place",
+   "lat": 40.0874,
+   "lng": 65.31964
+  },
+  {
+   "name": "Turon mahallasi",
+   "kind": "residential",
+   "lat": 40.11864,
+   "lng": 65.36978
+  },
+  {
+   "name": "Umid mahallasi",
+   "kind": "residential",
+   "lat": 40.10303,
+   "lng": 65.37811
+  },
+  {
+   "name": "Vatan mahallasi",
+   "kind": "residential",
+   "lat": 40.11376,
+   "lng": 65.36209
+  },
+  {
+   "name": "Xoncharbog' mahallasi",
+   "kind": "residential",
+   "lat": 40.12381,
+   "lng": 65.38022
+  },
+  {
+   "name": "Yangiariq mahallasi",
+   "kind": "residential",
+   "lat": 40.08154,
+   "lng": 65.39032
+  },
+  {
+   "name": "Yangihayot mahallasi",
+   "kind": "residential",
+   "lat": 40.11012,
+   "lng": 65.3802
+  },
+  {
+   "name": "Yangiobod mahallasi",
+   "kind": "residential",
+   "lat": 40.09026,
+   "lng": 65.37788
+  },
+  {
+   "name": "Yoshlik",
+   "kind": "place",
+   "lat": 40.11319,
+   "lng": 65.39901
+  },
+  {
+   "name": "Zarafshon mahallasi",
+   "kind": "residential",
+   "lat": 40.09299,
+   "lng": 65.37274
+  },
+  {
+   "name": "Ziyokor mahallasi",
+   "kind": "residential",
+   "lat": 40.10326,
+   "lng": 65.38396
+  }
+ ]
+}

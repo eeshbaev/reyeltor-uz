@@ -1,0 +1,198 @@
+{
+ "city": "bukhara",
+ "source": "named",
+ "areas": [
+  {
+   "name": "1-Mikrorayon",
+   "kind": "place",
+   "lat": 39.76555,
+   "lng": 64.42902
+  },
+  {
+   "name": "2 kichik nohiya",
+   "kind": "place",
+   "lat": 39.76342,
+   "lng": 64.43269
+  },
+  {
+   "name": "2-Шарқ",
+   "kind": "place",
+   "lat": 39.76628,
+   "lng": 64.44745
+  },
+  {
+   "name": "3-Микрорайон",
+   "kind": "place",
+   "lat": 39.7579,
+   "lng": 64.42913
+  },
+  {
+   "name": "4 kichik nohiya",
+   "kind": "place",
+   "lat": 39.75235,
+   "lng": 64.43031
+  },
+  {
+   "name": "5A kichik nohiyasi",
+   "kind": "place",
+   "lat": 39.74436,
+   "lng": 64.41945
+  },
+  {
+   "name": "5B kichik nohiyasi",
+   "kind": "place",
+   "lat": 39.74655,
+   "lng": 64.41289
+  },
+  {
+   "name": "5V kichik nohiyasi",
+   "kind": "place",
+   "lat": 39.74566,
+   "lng": 64.4061
+  },
+  {
+   "name": "60-sonli XO'JA MUSHKIN MFY",
+   "kind": "place",
+   "lat": 39.73965,
+   "lng": 64.43644
+  },
+  {
+   "name": "6А-Микрорайон",
+   "kind": "place",
+   "lat": 39.7376,
+   "lng": 64.43987
+  },
+  {
+   "name": "6Б-Микрорайон",
+   "kind": "place",
+   "lat": 39.7373,
+   "lng": 64.4309
+  },
+  {
+   "name": "7 kichik nohiya",
+   "kind": "place",
+   "lat": 39.74112,
+   "lng": 64.40414
+  },
+  {
+   "name": "Bobur mahallasi",
+   "kind": "place",
+   "lat": 39.74392,
+   "lng": 64.41631
+  },
+  {
+   "name": "Bog'i Bolo",
+   "kind": "residential",
+   "lat": 39.81663,
+   "lng": 64.5052
+  },
+  {
+   "name": "Burqut",
+   "kind": "place",
+   "lat": 39.73946,
+   "lng": 64.4131
+  },
+  {
+   "name": "Buxoro Shahrining Tarixiy Markazi",
+   "kind": "place",
+   "lat": 39.77458,
+   "lng": 64.41707
+  },
+  {
+   "name": "Chortoq",
+   "kind": "residential",
+   "lat": 39.7518,
+   "lng": 64.38149
+  },
+  {
+   "name": "Eski Shahar",
+   "kind": "place",
+   "lat": 39.77362,
+   "lng": 64.41737
+  },
+  {
+   "name": "Gulobiyon",
+   "kind": "place",
+   "lat": 39.74029,
+   "lng": 64.41045
+  },
+  {
+   "name": "Hojamushkin",
+   "kind": "residential",
+   "lat": 39.72848,
+   "lng": 64.44437
+  },
+  {
+   "name": "Hotel Ulug'bek",
+   "kind": "residential",
+   "lat": 39.77691,
+   "lng": 64.4313
+  },
+  {
+   "name": "Navbahor mahallasi",
+   "kind": "place",
+   "lat": 39.74708,
+   "lng": 64.41636
+  },
+  {
+   "name": "Olotxona",
+   "kind": "place",
+   "lat": 39.73841,
+   "lng": 64.41584
+  },
+  {
+   "name": "Qo'riq",
+   "kind": "residential",
+   "lat": 39.83177,
+   "lng": 64.39929
+  },
+  {
+   "name": "Rezidensiya",
+   "kind": "residential",
+   "lat": 39.80305,
+   "lng": 64.43734
+  },
+  {
+   "name": "Safedmun",
+   "kind": "place",
+   "lat": 39.73616,
+   "lng": 64.42126
+  },
+  {
+   "name": "Sharq 1 daxasi",
+   "kind": "place",
+   "lat": 39.76509,
+   "lng": 64.45478
+  },
+  {
+   "name": "Вокзал",
+   "kind": "place",
+   "lat": 39.77219,
+   "lng": 64.43133
+  },
+  {
+   "name": "От бозор",
+   "kind": "place",
+   "lat": 39.7875,
+   "lng": 64.41241
+  },
+  {
+   "name": "Самаркандский",
+   "kind": "place",
+   "lat": 39.78312,
+   "lng": 64.42102
+  },
+  {
+   "name": "Шергирон маҳалласи",
+   "kind": "place",
+   "lat": 39.76576,
+   "lng": 64.38867
+  },
+  {
+   "name": "Шимолий Микрорайон",
+   "kind": "place",
+   "lat": 39.7835,
+   "lng": 64.44425
+  }
+ ]
+}

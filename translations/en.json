@@ -375,7 +375,9 @@
       "districtMedianBasis": "District median {{price}} per m², based on {{count}} listings",
       "reportedHidden": "Hidden after several reports. We are reviewing it; if it is fine, it comes back for free.",
       "pricePerM2Monthly": "{{price}} per m² / month",
-      "cityMedianBasis": "City median {{price}} per m², based on {{count}} listings"
+      "cityMedianBasis": "City median {{price}} per m², based on {{count}} listings",
+      "areaMedianBasis": "Area median {{price}} per m², based on {{count}} listings",
+      "area": "Area"
     },
     "agent": {
       "trustNew": "New agent",

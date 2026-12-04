@@ -1,0 +1,714 @@
+{
+ "city": "namangan",
+ "source": "mahalla",
+ "areas": [
+  {
+   "name": "Abu Rayhon Beruniy mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00691,
+   "lng": 71.64666
+  },
+  {
+   "name": "Alpomish mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98269,
+   "lng": 71.65994
+  },
+  {
+   "name": "Amir Temur mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99335,
+   "lng": 71.6914
+  },
+  {
+   "name": "Atangan Guzar mahallasi",
+   "kind": "mahalla",
+   "lat": 41.04255,
+   "lng": 71.65928
+  },
+  {
+   "name": "Axsikent mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02412,
+   "lng": 71.61699
+  },
+  {
+   "name": "Bahor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98056,
+   "lng": 71.68701
+  },
+  {
+   "name": "Barkamol avlod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99734,
+   "lng": 71.72371
+  },
+  {
+   "name": "Baynalminal mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99901,
+   "lng": 71.66315
+  },
+  {
+   "name": "Binokor mahallasi",
+   "kind": "mahalla",
+   "lat": 41.0267,
+   "lng": 71.69458
+  },
+  {
+   "name": "Boborahim Mashrab mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01365,
+   "lng": 71.61759
+  },
+  {
+   "name": "Boburshoh mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99113,
+   "lng": 71.6809
+  },
+  {
+   "name": "Bogʻ mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97681,
+   "lng": 71.63276
+  },
+  {
+   "name": "Boʻston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99333,
+   "lng": 71.67905
+  },
+  {
+   "name": "Bunyodkor mahallasi",
+   "kind": "mahalla",
+   "lat": 41.08493,
+   "lng": 71.6288
+  },
+  {
+   "name": "Chaman mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00512,
+   "lng": 71.72014
+  },
+  {
+   "name": "Chamanzor mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02447,
+   "lng": 71.66519
+  },
+  {
+   "name": "Chinor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99407,
+   "lng": 71.68752
+  },
+  {
+   "name": "Chorsu mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00056,
+   "lng": 71.68413
+  },
+  {
+   "name": "Dambogʻ mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98367,
+   "lng": 71.67061
+  },
+  {
+   "name": "Dashtbogʻ mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99497,
+   "lng": 71.64383
+  },
+  {
+   "name": "Davlatobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99648,
+   "lng": 71.61822
+  },
+  {
+   "name": "Diyor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99672,
+   "lng": 71.65914
+  },
+  {
+   "name": "Elobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98453,
+   "lng": 71.61986
+  },
+  {
+   "name": "Farovon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97869,
+   "lng": 71.66244
+  },
+  {
+   "name": "Furqat mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00308,
+   "lng": 71.62741
+  },
+  {
+   "name": "Gʻishtkoʻprik mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00384,
+   "lng": 71.68703
+  },
+  {
+   "name": "Gʻuncha mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02337,
+   "lng": 71.70144
+  },
+  {
+   "name": "Goʻzal mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01491,
+   "lng": 71.65872
+  },
+  {
+   "name": "Gulbogʻ mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02187,
+   "lng": 71.71784
+  },
+  {
+   "name": "Guliston mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00266,
+   "lng": 71.6415
+  },
+  {
+   "name": "Gulobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98677,
+   "lng": 71.60975
+  },
+  {
+   "name": "Gulshan mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02163,
+   "lng": 71.58948
+  },
+  {
+   "name": "Guzar mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02509,
+   "lng": 71.73464
+  },
+  {
+   "name": "Haqiqat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98751,
+   "lng": 71.68446
+  },
+  {
+   "name": "Ibratli mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01868,
+   "lng": 71.69969
+  },
+  {
+   "name": "Iftixor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99605,
+   "lng": 71.69788
+  },
+  {
+   "name": "Ijodkor mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02653,
+   "lng": 71.56528
+  },
+  {
+   "name": "Ilgʻor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98631,
+   "lng": 71.69371
+  },
+  {
+   "name": "Irvadon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97872,
+   "lng": 71.61467
+  },
+  {
+   "name": "Ishonch mahallasi",
+   "kind": "mahalla",
+   "lat": 41.04238,
+   "lng": 71.68508
+  },
+  {
+   "name": "Istiqbol mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03437,
+   "lng": 71.69404
+  },
+  {
+   "name": "Istiqlol mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99902,
+   "lng": 71.60818
+  },
+  {
+   "name": "Kelajak Tongi mahallasi",
+   "kind": "mahalla",
+   "lat": 41.04719,
+   "lng": 71.70629
+  },
+  {
+   "name": "Kurashxona mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01396,
+   "lng": 71.67723
+  },
+  {
+   "name": "Lola mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97771,
+   "lng": 71.71546
+  },
+  {
+   "name": "Madaniy mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00522,
+   "lng": 71.69391
+  },
+  {
+   "name": "Madaniy Maʻorif mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01236,
+   "lng": 71.69817
+  },
+  {
+   "name": "Maʻnaviyat mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00975,
+   "lng": 71.61888
+  },
+  {
+   "name": "Maʻrifat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98828,
+   "lng": 71.66575
+  },
+  {
+   "name": "Majnuntol mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98203,
+   "lng": 71.64967
+  },
+  {
+   "name": "Margʻilon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99292,
+   "lng": 71.6737
+  },
+  {
+   "name": "Mehnatobod mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03027,
+   "lng": 71.65458
+  },
+  {
+   "name": "Mehribonlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98473,
+   "lng": 71.63884
+  },
+  {
+   "name": "Mingchinor mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01388,
+   "lng": 71.63728
+  },
+  {
+   "name": "Mingterak mahallasi",
+   "kind": "mahalla",
+   "lat": 41.04208,
+   "lng": 71.60917
+  },
+  {
+   "name": "Mustaqillik mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00414,
+   "lng": 71.5879
+  },
+  {
+   "name": "Mustaqillikning besh yilligi mahallasi",
+   "kind": "mahalla",
+   "lat": 41.0631,
+   "lng": 71.62363
+  },
+  {
+   "name": "Navbahor mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00712,
+   "lng": 71.58906
+  },
+  {
+   "name": "Navroʻz mahallasi",
+   "kind": "mahalla",
+   "lat": 41.0311,
+   "lng": 71.58211
+  },
+  {
+   "name": "Nurafshon mahallasi",
+   "kind": "mahalla",
+   "lat": 41.0122,
+   "lng": 71.67382
+  },
+  {
+   "name": "Nurli Kelajak mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03953,
+   "lng": 71.71913
+  },
+  {
+   "name": "Nurobod mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03278,
+   "lng": 71.59277
+  },
+  {
+   "name": "Obi Hayot mahallasi",
+   "kind": "mahalla",
+   "lat": 41.0045,
+   "lng": 71.66795
+  },
+  {
+   "name": "Objuvoz mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01908,
+   "lng": 71.73881
+  },
+  {
+   "name": "Obod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97079,
+   "lng": 71.65922
+  },
+  {
+   "name": "Oʻrta Gʻirvon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99134,
+   "lng": 71.63131
+  },
+  {
+   "name": "Oʻrta Rovuston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97448,
+   "lng": 71.59842
+  },
+  {
+   "name": "Oltitosh mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03137,
+   "lng": 71.74046
+  },
+  {
+   "name": "Olvalizor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98153,
+   "lng": 71.67605
+  },
+  {
+   "name": "Oromgoh mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02808,
+   "lng": 71.63752
+  },
+  {
+   "name": "Orzu mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01291,
+   "lng": 71.56817
+  },
+  {
+   "name": "Osuda mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01118,
+   "lng": 71.70448
+  },
+  {
+   "name": "Oydinkoʻl mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98955,
+   "lng": 71.71233
+  },
+  {
+   "name": "Ozod mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00733,
+   "lng": 71.68212
+  },
+  {
+   "name": "Porloq mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00601,
+   "lng": 71.6004
+  },
+  {
+   "name": "Qadamjo mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98543,
+   "lng": 71.70535
+  },
+  {
+   "name": "Quvonch mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00111,
+   "lng": 71.71427
+  },
+  {
+   "name": "Quyi Gʻirvon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98617,
+   "lng": 71.62679
+  },
+  {
+   "name": "Quyi Rovuston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97052,
+   "lng": 71.61153
+  },
+  {
+   "name": "Ravnaq mahallasi",
+   "kind": "mahalla",
+   "lat": 41.0002,
+   "lng": 71.64408
+  },
+  {
+   "name": "Sadoqat mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03091,
+   "lng": 71.67909
+  },
+  {
+   "name": "Sanoat mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03012,
+   "lng": 71.72686
+  },
+  {
+   "name": "Sardoba mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99256,
+   "lng": 71.65863
+  },
+  {
+   "name": "Saxovat mahallasi",
+   "kind": "mahalla",
+   "lat": 41.11667,
+   "lng": 71.64379
+  },
+  {
+   "name": "Sharq tongi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99741,
+   "lng": 71.67887
+  },
+  {
+   "name": "Sharshara mahallasi",
+   "kind": "mahalla",
+   "lat": 41,
+   "lng": 71.69758
+  },
+  {
+   "name": "Sherbuloq mahallasi",
+   "kind": "mahalla",
+   "lat": 41.06084,
+   "lng": 71.70086
+  },
+  {
+   "name": "Shishaki mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97383,
+   "lng": 71.63194
+  },
+  {
+   "name": "Shodlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99256,
+   "lng": 71.64703
+  },
+  {
+   "name": "Sihatgoh mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02017,
+   "lng": 71.65641
+  },
+  {
+   "name": "Sohibkor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98892,
+   "lng": 71.70602
+  },
+  {
+   "name": "Sohil mahallasi",
+   "kind": "mahalla",
+   "lat": 41.04415,
+   "lng": 71.73883
+  },
+  {
+   "name": "Sumalak mahallasi",
+   "kind": "mahalla",
+   "lat": 41.0091,
+   "lng": 71.69117
+  },
+  {
+   "name": "Tadbirkor mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03331,
+   "lng": 71.53553
+  },
+  {
+   "name": "Taraqqiyot mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97283,
+   "lng": 71.66829
+  },
+  {
+   "name": "Toʻquvchi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98961,
+   "lng": 71.56721
+  },
+  {
+   "name": "Uchqun mahallasi",
+   "kind": "mahalla",
+   "lat": 41.02016,
+   "lng": 71.70602
+  },
+  {
+   "name": "Umid mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99735,
+   "lng": 71.60093
+  },
+  {
+   "name": "Xalqlar Doʻstligi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99386,
+   "lng": 71.60421
+  },
+  {
+   "name": "Yakkasada mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01429,
+   "lng": 71.71676
+  },
+  {
+   "name": "Yakkatut mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00936,
+   "lng": 71.73432
+  },
+  {
+   "name": "Yangi asr mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97094,
+   "lng": 71.67943
+  },
+  {
+   "name": "Yangi Qurilish mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00175,
+   "lng": 71.70357
+  },
+  {
+   "name": "Yangi Zamin mahallasi",
+   "kind": "mahalla",
+   "lat": 41.03376,
+   "lng": 71.65393
+  },
+  {
+   "name": "Yangihayot mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01275,
+   "lng": 71.7248
+  },
+  {
+   "name": "Yangiobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97238,
+   "lng": 71.64986
+  },
+  {
+   "name": "Yangitong mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99589,
+   "lng": 71.60863
+  },
+  {
+   "name": "Yangiyoʻl mahallasi",
+   "kind": "mahalla",
+   "lat": 41.01447,
+   "lng": 71.68907
+  },
+  {
+   "name": "Yelxon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.99151,
+   "lng": 71.56563
+  },
+  {
+   "name": "Yoshlik mahallasi",
+   "kind": "mahalla",
+   "lat": 41.04481,
+   "lng": 71.63272
+  },
+  {
+   "name": "Yuksalish mahallasi",
+   "kind": "mahalla",
+   "lat": 41.04382,
+   "lng": 71.54843
+  },
+  {
+   "name": "Yuqori Gʻirvon mahallasi",
+   "kind": "mahalla",
+   "lat": 41.00617,
+   "lng": 71.6164
+  },
+  {
+   "name": "Yuqori Rovuston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97741,
+   "lng": 71.58442
+  },
+  {
+   "name": "Zarafshon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.98578,
+   "lng": 71.64578
+  },
+  {
+   "name": "Zarbdor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97396,
+   "lng": 71.7014
+  },
+  {
+   "name": "Zarkent mahallasi",
+   "kind": "mahalla",
+   "lat": 40.9898,
+   "lng": 71.65648
+  },
+  {
+   "name": "Ziyokor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.97448,
+   "lng": 71.69274
+  },
+  {
+   "name": "Тинчлик махалля",
+   "kind": "mahalla",
+   "lat": 41.02869,
+   "lng": 71.62827
+  }
+ ]
+}

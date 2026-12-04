@@ -1,0 +1,12 @@
+{
+ "city": "termez",
+ "source": "named",
+ "areas": [
+  {
+   "name": "Farovon massivi",
+   "kind": "place",
+   "lat": 37.24471,
+   "lng": 67.3096
+  }
+ ]
+}

@@ -40,3 +40,12 @@ const dense = computeComparisonWithFallback(mine, [...inCity(5, 'Registon'), ...
 assert.equal(dense?.scope, 'district');
 assert.equal(computeComparisonWithFallback(mine, inCity(3, 'Siyob')), null);
 console.log('district fallback: 3 checks passed');
+
+// Area first: a mahalla with enough listings is compared with itself.
+const withArea = (n, area, district) =>
+  Array.from({ length: n }, (_, i) => ({ id: `${area}${i}`, price: 40_000_000, area_m2: 50, type: 'buy', category: 'residential', district, city: 'samarkand', area }));
+const mineA = { ...mine, area: 'Bogʻi Mirzo' };
+const byArea = computeComparisonWithFallback(mineA, [...withArea(5, 'Bogʻi Mirzo', 'Registon'), ...inCity(5, 'Registon')]);
+assert.equal(byArea?.scope, 'area');
+assert.equal(computeComparisonWithFallback(mineA, [...withArea(2, 'Bogʻi Mirzo', 'Registon'), ...inCity(5, 'Registon')])?.scope, 'district');
+console.log('area median: 2 checks passed');

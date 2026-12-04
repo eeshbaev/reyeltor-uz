@@ -375,7 +375,9 @@
       "districtMedianBasis": "区域中位数每平方米 {{price}}，基于 {{count}} 套房源",
       "reportedHidden": "多次举报后已隐藏，正在审核；若无问题将免费恢复。",
       "pricePerM2Monthly": "每平方米 {{price}} / 月",
-      "cityMedianBasis": "全市中位数每平方米 {{price}}，基于 {{count}} 条房源"
+      "cityMedianBasis": "全市中位数每平方米 {{price}}，基于 {{count}} 条房源",
+      "areaMedianBasis": "街区中位数每平方米 {{price}}，基于 {{count}} 条房源",
+      "area": "街区"
     },
     "agent": {
       "trustNew": "新代理",

@@ -115,7 +115,7 @@ begin
   insert into public.listings (
     user_id, type, category, property_type, bathrooms, year_built, property_views, level,
     price, price_currency, price_original, rooms, area_m2, floor, total_floors,
-    district, lat, lng, description
+    district, lat, lng, description, area
   ) values (
     auth.uid(),
     (p_listing ->> 'type')::listing_type,
@@ -135,7 +135,8 @@ begin
     p_listing ->> 'district',
     (p_listing ->> 'lat')::float8,
     (p_listing ->> 'lng')::float8,
-    nullif(p_listing ->> 'description', '')
+    nullif(p_listing ->> 'description', ''),
+    nullif(left(p_listing ->> 'area', 80), '')
   )
   returning * into v_listing;
 
@@ -320,3 +321,15 @@ begin
   return new;
 end;
 $$;
+
+
+-- Fix plan, phase 3: the area (mahalla / named neighbourhood) of a listing's pin, filled in by the app
+-- from the city's OpenStreetMap areas. Kept next to the district so the city logic is untouched.
+alter table public.listings add column if not exists area text;
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'listings_area_length') then
+    alter table public.listings add constraint listings_area_length check (area is null or char_length(area) <= 80);
+  end if;
+end $$;
+create index if not exists listings_city_area_idx on public.listings (city, area) where area is not null;

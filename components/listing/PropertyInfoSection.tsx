@@ -74,6 +74,10 @@ export function PropertyInfoSection({ listing, locale, usdRate = 12_017 }: Prope
     rows.push({ label: t('filters.bathrooms'), value: String(enriched.bathrooms) });
   }
 
+  if (enriched.area) {
+    rows.push({ label: t('listing.area'), value: enriched.area });
+  }
+
   if (enriched.area_m2 > 0) {
     rows.push({ label: t('common.area'), value: `${enriched.area_m2} m²` });
   }

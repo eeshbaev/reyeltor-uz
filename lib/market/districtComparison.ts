@@ -13,6 +13,7 @@ export interface ComparableListing {
   type: string;
   category?: string | null;
   city?: string | null;
+  area?: string | null;
 }
 
 export interface DistrictComparison {
@@ -23,7 +24,7 @@ export interface DistrictComparison {
   /** Positive: above the median; negative: below. Rounded to a whole percent. */
   diffPercent: number;
   /** What the median covers: the listing's own district, or the whole city when the district is thin. */
-  scope: 'district' | 'city';
+  scope: 'area' | 'district' | 'city';
 }
 
 export function pricePerM2(listing: Pick<ComparableListing, 'price' | 'area_m2'>): number | null {
@@ -46,13 +47,14 @@ export function computeDistrictComparison(
   return compare(listing, candidates, minComparables, 'district');
 }
 
-/** District median when it has enough listings, otherwise the city median, and says which. */
+/** Area median when it has enough listings, then the district, then the city, and says which. */
 export function computeComparisonWithFallback(
   listing: ComparableListing,
   candidates: ComparableListing[],
   minComparables = MIN_COMPARABLES,
 ): DistrictComparison | null {
   return (
+    compare(listing, candidates, minComparables, 'area') ??
     compare(listing, candidates, minComparables, 'district') ??
     compare(listing, candidates, minComparables, 'city')
   );
@@ -62,7 +64,7 @@ function compare(
   listing: ComparableListing,
   candidates: ComparableListing[],
   minComparables: number,
-  scope: 'district' | 'city',
+  scope: 'area' | 'district' | 'city',
 ): DistrictComparison | null {
   const own = pricePerM2(listing);
   if (own == null) return null;
@@ -71,7 +73,11 @@ function compare(
     .filter(
       (c) =>
         c.id !== listing.id &&
-        (scope === 'city' ? (c.city ?? null) === (listing.city ?? null) : c.district === listing.district) &&
+        (scope === 'city'
+          ? (c.city ?? null) === (listing.city ?? null)
+          : scope === 'area'
+            ? !!listing.area && c.area === listing.area
+            : c.district === listing.district) &&
         c.type === listing.type &&
         (category == null || c.category == null || c.category === category),
     )

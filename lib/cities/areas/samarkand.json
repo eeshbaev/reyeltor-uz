@@ -1,0 +1,294 @@
+{
+ "city": "samarkand",
+ "source": "named",
+ "areas": [
+  {
+   "name": "Afrosiyob mahallasi",
+   "kind": "place",
+   "lat": 39.66812,
+   "lng": 66.97462
+  },
+  {
+   "name": "Alisher Navoiy mahallasi",
+   "kind": "place",
+   "lat": 39.64641,
+   "lng": 66.96017
+  },
+  {
+   "name": "Amir Temur mahallasi",
+   "kind": "place",
+   "lat": 39.64579,
+   "lng": 66.927
+  },
+  {
+   "name": "Bekxo mahallasi",
+   "kind": "place",
+   "lat": 39.62502,
+   "lng": 66.93881
+  },
+  {
+   "name": "Bo'ston mahallasi",
+   "kind": "place",
+   "lat": 39.63489,
+   "lng": 66.9338
+  },
+  {
+   "name": "Bog‘i Mirzo mahallasi",
+   "kind": "place",
+   "lat": 39.63418,
+   "lng": 66.97566
+  },
+  {
+   "name": "Bog‘imaydon mahallasi",
+   "kind": "place",
+   "lat": 39.68011,
+   "lng": 66.98649
+  },
+  {
+   "name": "Bunyodkor mahallasi",
+   "kind": "place",
+   "lat": 39.62862,
+   "lng": 66.9546
+  },
+  {
+   "name": "Chaqar mahallasi",
+   "kind": "place",
+   "lat": 39.64567,
+   "lng": 66.96589
+  },
+  {
+   "name": "Charmgari mahallasi",
+   "kind": "place",
+   "lat": 39.64001,
+   "lng": 66.99678
+  },
+  {
+   "name": "Chashma mahallasi",
+   "kind": "place",
+   "lat": 39.64437,
+   "lng": 66.97217
+  },
+  {
+   "name": "Chordara",
+   "kind": "residential",
+   "lat": 39.68608,
+   "lng": 66.88477
+  },
+  {
+   "name": "Devori Ko'ndalang",
+   "kind": "place",
+   "lat": 39.63668,
+   "lng": 66.95772
+  },
+  {
+   "name": "Furqat mahallasi",
+   "kind": "place",
+   "lat": 39.63721,
+   "lng": 66.96062
+  },
+  {
+   "name": "Geologs Mini City",
+   "kind": "residential",
+   "lat": 39.69925,
+   "lng": 67.01205
+  },
+  {
+   "name": "Gʻafur Gʻulom mahallasi",
+   "kind": "place",
+   "lat": 39.64242,
+   "lng": 66.98551
+  },
+  {
+   "name": "Go‘ri Amir mahallasi",
+   "kind": "place",
+   "lat": 39.64964,
+   "lng": 66.96809
+  },
+  {
+   "name": "Kaftarxona mahallasi",
+   "kind": "place",
+   "lat": 39.64526,
+   "lng": 67.00382
+  },
+  {
+   "name": "Kattaqo‘rg‘on mahallasi",
+   "kind": "place",
+   "lat": 39.64468,
+   "lng": 66.93316
+  },
+  {
+   "name": "Ko‘ksaroy mahallasi",
+   "kind": "place",
+   "lat": 39.6549,
+   "lng": 66.96601
+  },
+  {
+   "name": "Koʻl mahallasi",
+   "kind": "place",
+   "lat": 39.6298,
+   "lng": 66.93588
+  },
+  {
+   "name": "Maroqand mahallasi",
+   "kind": "place",
+   "lat": 39.62902,
+   "lng": 66.96028
+  },
+  {
+   "name": "Moʻliyon mahallasi",
+   "kind": "place",
+   "lat": 39.63067,
+   "lng": 66.98709
+  },
+  {
+   "name": "Muliyoni Poyon mahallasi",
+   "kind": "place",
+   "lat": 39.6268,
+   "lng": 66.98277
+  },
+  {
+   "name": "Namozgoh mahallasi",
+   "kind": "place",
+   "lat": 39.6339,
+   "lng": 66.96468
+  },
+  {
+   "name": "O'rikzor mahallasi",
+   "kind": "place",
+   "lat": 39.64531,
+   "lng": 66.92417
+  },
+  {
+   "name": "O'zbekiston mahallasi",
+   "kind": "place",
+   "lat": 39.64323,
+   "lng": 66.9464
+  },
+  {
+   "name": "Obi Rahmat mahallasi",
+   "kind": "place",
+   "lat": 39.67706,
+   "lng": 66.9936
+  },
+  {
+   "name": "Oqsaroy",
+   "kind": "place",
+   "lat": 39.67716,
+   "lng": 66.96583
+  },
+  {
+   "name": "Panjob mahallasi",
+   "kind": "place",
+   "lat": 39.64049,
+   "lng": 66.93165
+  },
+  {
+   "name": "Qavola mahallasi",
+   "kind": "place",
+   "lat": 39.62639,
+   "lng": 66.97336
+  },
+  {
+   "name": "Qo‘shchinor mahallasi",
+   "kind": "place",
+   "lat": 39.63825,
+   "lng": 66.97787
+  },
+  {
+   "name": "Safedi mahallasi",
+   "kind": "place",
+   "lat": 39.62678,
+   "lng": 66.96657
+  },
+  {
+   "name": "Sattepo maskani",
+   "kind": "place",
+   "lat": 39.63738,
+   "lng": 66.91821
+  },
+  {
+   "name": "Sayxun mahallasi",
+   "kind": "place",
+   "lat": 39.63998,
+   "lng": 67.00307
+  },
+  {
+   "name": "So‘g‘diyona-B mikrotumani",
+   "kind": "place",
+   "lat": 39.65138,
+   "lng": 66.9181
+  },
+  {
+   "name": "So‘g‘diyona-А mikrotumani",
+   "kind": "place",
+   "lat": 39.65932,
+   "lng": 66.91345
+  },
+  {
+   "name": "Toshkent mahallasi",
+   "kind": "place",
+   "lat": 39.65146,
+   "lng": 67.01016
+  },
+  {
+   "name": "Xo‘ja Ahror Valiy mahallasi",
+   "kind": "place",
+   "lat": 39.64114,
+   "lng": 66.9678
+  },
+  {
+   "name": "Xo'ja G'unjoish- 2 mahalla",
+   "kind": "place",
+   "lat": 39.69214,
+   "lng": 66.96013
+  },
+  {
+   "name": "Xo'ja Soat mahallasi",
+   "kind": "place",
+   "lat": 39.64396,
+   "lng": 66.91199
+  },
+  {
+   "name": "Yahudiylar mahallasi",
+   "kind": "place",
+   "lat": 39.65762,
+   "lng": 66.98497
+  },
+  {
+   "name": "Yoshlar mahallasi",
+   "kind": "residential",
+   "lat": 39.67757,
+   "lng": 66.95582
+  },
+  {
+   "name": "Yuqori Xo‘ja Soat mahallasi",
+   "kind": "place",
+   "lat": 39.64025,
+   "lng": 66.92615
+  },
+  {
+   "name": "Имам Аль Мотрудий",
+   "kind": "place",
+   "lat": 39.68594,
+   "lng": 66.96733
+  },
+  {
+   "name": "Махаля Садаф",
+   "kind": "residential",
+   "lat": 39.66454,
+   "lng": 66.93504
+  },
+  {
+   "name": "Резиденция Хокима",
+   "kind": "residential",
+   "lat": 39.67096,
+   "lng": 66.92866
+  },
+  {
+   "name": "Сайхун",
+   "kind": "residential",
+   "lat": 39.63954,
+   "lng": 67.00322
+  }
+ ]
+}

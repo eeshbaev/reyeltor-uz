@@ -91,7 +91,7 @@ export async function fetchDistrictComparison(listing: ListingWithPhotos): Promi
   try {
     const { data, error } = await supabase
       .from('listings')
-      .select('id, price, area_m2, district, type, category, city')
+      .select('id, price, area_m2, district, type, category, city, area')
       .eq('type', listing.type)
       .eq('city', listing.city ?? 'tashkent')
       .eq('status', 'active')

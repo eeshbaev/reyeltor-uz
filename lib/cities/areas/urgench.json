@@ -1,0 +1,366 @@
+{
+ "city": "urgench",
+ "source": "named",
+ "areas": [
+  {
+   "name": "''XAMJIMATLIK'\" Mahallasi № 15",
+   "kind": "residential",
+   "lat": 41.55943,
+   "lng": 60.64325
+  },
+  {
+   "name": "''YUQORI BOG'\" Mahallasi",
+   "kind": "residential",
+   "lat": 41.56158,
+   "lng": 60.65381
+  },
+  {
+   "name": "\" OLMA BOG' \" Maxalla №36",
+   "kind": "place",
+   "lat": 41.5575,
+   "lng": 60.63542
+  },
+  {
+   "name": "\"Avesto\" район №11",
+   "kind": "place",
+   "lat": 41.54816,
+   "lng": 60.61636
+  },
+  {
+   "name": "\"Binokor\" Mahalla №35",
+   "kind": "place",
+   "lat": 41.56096,
+   "lng": 60.66138
+  },
+  {
+   "name": "\"BOBUR\" Mahallasi №19",
+   "kind": "place",
+   "lat": 41.53635,
+   "lng": 60.66448
+  },
+  {
+   "name": "\"BUSTON\" Maxalla №32",
+   "kind": "place",
+   "lat": 41.53903,
+   "lng": 60.65377
+  },
+  {
+   "name": "\"GULCHILAR\" Maxalla №31",
+   "kind": "place",
+   "lat": 41.5542,
+   "lng": 60.63724
+  },
+  {
+   "name": "\"ISTIKLOL\" Mahalla №22",
+   "kind": "place",
+   "lat": 41.55697,
+   "lng": 60.62724
+  },
+  {
+   "name": "\"JALOLLADDIN MANGUBERDI\" Mahalla №37",
+   "kind": "place",
+   "lat": 41.56668,
+   "lng": 60.61263
+  },
+  {
+   "name": "\"JAMBUL\" Mahalla №19",
+   "kind": "place",
+   "lat": 41.55709,
+   "lng": 60.65853
+  },
+  {
+   "name": "\"JINGOVUZ\" Mahalla №26",
+   "kind": "place",
+   "lat": 41.54642,
+   "lng": 60.60387
+  },
+  {
+   "name": "\"KAMOLOT\" Mahalla №33",
+   "kind": "place",
+   "lat": 41.57542,
+   "lng": 60.63221
+  },
+  {
+   "name": "\"Kŷхна қалъа\" Mahalla №23",
+   "kind": "place",
+   "lat": 41.56078,
+   "lng": 60.62054
+  },
+  {
+   "name": "\"M'ashal\" район №12",
+   "kind": "place",
+   "lat": 41.5444,
+   "lng": 60.61488
+  },
+  {
+   "name": "\"Marifatchilar\" mahalla",
+   "kind": "residential",
+   "lat": 41.55664,
+   "lng": 60.60626
+  },
+  {
+   "name": "\"NURLI HAYOT\" Mahalla №39",
+   "kind": "place",
+   "lat": 41.56591,
+   "lng": 60.59619
+  },
+  {
+   "name": "\"Obi Hayot\" Mahalla №20",
+   "kind": "place",
+   "lat": 41.5484,
+   "lng": 60.6607
+  },
+  {
+   "name": "\"OLIMPIYA\" Mahalla №30",
+   "kind": "place",
+   "lat": 41.56877,
+   "lng": 60.60742
+  },
+  {
+   "name": "\"SAXOVAT\" Mahalla №17",
+   "kind": "place",
+   "lat": 41.55601,
+   "lng": 60.65226
+  },
+  {
+   "name": "\"TEMIR YOLCHI\" Mahalla № 28",
+   "kind": "place",
+   "lat": 41.54157,
+   "lng": 60.62777
+  },
+  {
+   "name": "\"Toza bog' \" Mahalla №24",
+   "kind": "place",
+   "lat": 41.56291,
+   "lng": 60.60658
+  },
+  {
+   "name": "\"UMUD\" Mahalla №25",
+   "kind": "place",
+   "lat": 41.56506,
+   "lng": 60.6119
+  },
+  {
+   "name": "\"VOKZAL\" Mahalla №40",
+   "kind": "place",
+   "lat": 41.53719,
+   "lng": 60.63398
+  },
+  {
+   "name": "\"Yangi xayot\" Mahalla №13",
+   "kind": "place",
+   "lat": 41.54503,
+   "lng": 60.66402
+  },
+  {
+   "name": "\"БАЙНАЛМИНАЛЧИ\" Mahalla № 29",
+   "kind": "place",
+   "lat": 41.57232,
+   "lng": 60.60902
+  },
+  {
+   "name": "\"ГУЛЗОР\" район № 9",
+   "kind": "place",
+   "lat": 41.54943,
+   "lng": 60.63828
+  },
+  {
+   "name": "\"НАВБАХОР\" район №10",
+   "kind": "place",
+   "lat": 41.55348,
+   "lng": 60.62166
+  },
+  {
+   "name": "\"ХАМЖИМАТЛИК\" район № 15",
+   "kind": "place",
+   "lat": 41.55999,
+   "lng": 60.6437
+  },
+  {
+   "name": "166 квартал",
+   "kind": "place",
+   "lat": 41.57424,
+   "lng": 60.62558
+  },
+  {
+   "name": "170 квартал",
+   "kind": "place",
+   "lat": 41.57219,
+   "lng": 60.63687
+  },
+  {
+   "name": "171 квартал",
+   "kind": "place",
+   "lat": 41.5703,
+   "lng": 60.59106
+  },
+  {
+   "name": "173 квартал",
+   "kind": "place",
+   "lat": 41.5682,
+   "lng": 60.6006
+  },
+  {
+   "name": "174 квартал",
+   "kind": "place",
+   "lat": 41.58154,
+   "lng": 60.61016
+  },
+  {
+   "name": "3 микрорайон",
+   "kind": "place",
+   "lat": 41.56282,
+   "lng": 60.6069
+  },
+  {
+   "name": "4 микрорайон",
+   "kind": "residential",
+   "lat": 41.57198,
+   "lng": 60.60759
+  },
+  {
+   "name": "6 daha",
+   "kind": "place",
+   "lat": 41.56274,
+   "lng": 60.62163
+  },
+  {
+   "name": "Mahalla № \"SHODLIK\"",
+   "kind": "residential",
+   "lat": 41.56962,
+   "lng": 60.6448
+  },
+  {
+   "name": "Mahalla № 1 \"MUSTAQILLIK'",
+   "kind": "place",
+   "lat": 41.56546,
+   "lng": 60.62349
+  },
+  {
+   "name": "Mahalla № 2 \"FERUZ\"",
+   "kind": "place",
+   "lat": 41.56079,
+   "lng": 60.61454
+  },
+  {
+   "name": "Mahalla № 3 \"MARIFATCHILAR\"",
+   "kind": "place",
+   "lat": 41.55689,
+   "lng": 60.60807
+  },
+  {
+   "name": "mahalla № 6 \"Beshmergan\"",
+   "kind": "place",
+   "lat": 41.54165,
+   "lng": 60.64717
+  },
+  {
+   "name": "Mahalla № 7 \"SHODLIK\"",
+   "kind": "place",
+   "lat": 41.56794,
+   "lng": 60.64085
+  },
+  {
+   "name": "Mahalla № 8 \"GULSHAN\"",
+   "kind": "place",
+   "lat": 41.55939,
+   "lng": 60.63424
+  },
+  {
+   "name": "Mahallasi № 5 \"Аl-Horazmiy'\"",
+   "kind": "place",
+   "lat": 41.56246,
+   "lng": 60.64071
+  },
+  {
+   "name": "Mahallasi №4 ''YUQORI BOG'\"",
+   "kind": "place",
+   "lat": 41.56184,
+   "lng": 60.65149
+  },
+  {
+   "name": "Maxalla №12 Mash'al",
+   "kind": "place",
+   "lat": 41.54191,
+   "lng": 60.61379
+  },
+  {
+   "name": "Maxalla №13 Yangi hayot",
+   "kind": "place",
+   "lat": 41.54361,
+   "lng": 60.66071
+  },
+  {
+   "name": "Maxalla №17 Saxovat",
+   "kind": "place",
+   "lat": 41.55539,
+   "lng": 60.65158
+  },
+  {
+   "name": "Maxalla №18 Jambul",
+   "kind": "place",
+   "lat": 41.55669,
+   "lng": 60.66014
+  },
+  {
+   "name": "Maxalla №19 Bobur",
+   "kind": "place",
+   "lat": 41.53736,
+   "lng": 60.66425
+  },
+  {
+   "name": "Maxalla №20 Obi hayot",
+   "kind": "place",
+   "lat": 41.54829,
+   "lng": 60.661
+  },
+  {
+   "name": "Maxalla №27 Dustlik",
+   "kind": "place",
+   "lat": 41.54453,
+   "lng": 60.63389
+  },
+  {
+   "name": "Maxalla №6 Besh mergan",
+   "kind": "place",
+   "lat": 41.54095,
+   "lng": 60.6448
+  },
+  {
+   "name": "Maxalla №8 Gushan",
+   "kind": "place",
+   "lat": 41.55655,
+   "lng": 60.63722
+  },
+  {
+   "name": "Maxalla №9 Gulzor",
+   "kind": "place",
+   "lat": 41.54893,
+   "lng": 60.64116
+  },
+  {
+   "name": "Mustaqillik mahallasi",
+   "kind": "place",
+   "lat": 41.56636,
+   "lng": 60.62183
+  },
+  {
+   "name": "MY HOUSE sotuv ofis",
+   "kind": "residential",
+   "lat": 41.5504,
+   "lng": 60.62029
+  },
+  {
+   "name": "Urganch",
+   "kind": "residential",
+   "lat": 41.55525,
+   "lng": 60.63032
+  },
+  {
+   "name": "Ургенч махсус санитар транс",
+   "kind": "residential",
+   "lat": 41.56629,
+   "lng": 60.64943
+  }
+ ]
+}

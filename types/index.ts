@@ -75,6 +75,8 @@ export interface Listing {
   district: string;
   /** Set by the database from the district (older rows: Tashkent). */
   city?: string | null;
+  /** Mahalla or named neighbourhood of the pin (regional cities), set when posting. */
+  area?: string | null;
   lat: number;
   lng: number;
   description: string | null;

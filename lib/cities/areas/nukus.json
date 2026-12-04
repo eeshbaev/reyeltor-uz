@@ -1,0 +1,702 @@
+{
+ "city": "nukus",
+ "source": "named",
+ "areas": [
+  {
+   "name": "108 povorot",
+   "kind": "place",
+   "lat": 42.45037,
+   "lng": 59.6145
+  },
+  {
+   "name": "20-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.45115,
+   "lng": 59.62935
+  },
+  {
+   "name": "21-shi kishi rayonı",
+   "kind": "place",
+   "lat": 42.44513,
+   "lng": 59.62504
+  },
+  {
+   "name": "22-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.4401,
+   "lng": 59.63347
+  },
+  {
+   "name": "23-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.44404,
+   "lng": 59.64027
+  },
+  {
+   "name": "24-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.45573,
+   "lng": 59.6345
+  },
+  {
+   "name": "25 «A»-kishi rayon",
+   "kind": "place",
+   "lat": 42.44507,
+   "lng": 59.64816
+  },
+  {
+   "name": "25-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.44987,
+   "lng": 59.64229
+  },
+  {
+   "name": "26-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.47209,
+   "lng": 59.58293
+  },
+  {
+   "name": "27-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.47133,
+   "lng": 59.59276
+  },
+  {
+   "name": "28-shi kishi rayon",
+   "kind": "place",
+   "lat": 42.46224,
+   "lng": 59.64727
+  },
+  {
+   "name": "60-shi kvartal",
+   "kind": "place",
+   "lat": 42.47289,
+   "lng": 59.61638
+  },
+  {
+   "name": "61-shi kvartal",
+   "kind": "place",
+   "lat": 42.47116,
+   "lng": 59.61615
+  },
+  {
+   "name": "Abat mákan MPJ",
+   "kind": "residential",
+   "lat": 42.49302,
+   "lng": 59.64622
+  },
+  {
+   "name": "Aday awıl",
+   "kind": "place",
+   "lat": 42.47789,
+   "lng": 59.58608
+  },
+  {
+   "name": "Altın jaǵıs MPJ",
+   "kind": "residential",
+   "lat": 42.41256,
+   "lng": 59.60393
+  },
+  {
+   "name": "Amanlıq gúzarı MPJ",
+   "kind": "residential",
+   "lat": 42.50922,
+   "lng": 59.61514
+  },
+  {
+   "name": "Ata makan MPJ",
+   "kind": "residential",
+   "lat": 42.51734,
+   "lng": 59.61294
+  },
+  {
+   "name": "Avtojolshılar qalashası",
+   "kind": "place",
+   "lat": 42.5093,
+   "lng": 59.62428
+  },
+  {
+   "name": "Boz awıl",
+   "kind": "place",
+   "lat": 42.42227,
+   "lng": 59.60153
+  },
+  {
+   "name": "Carskoe selo",
+   "kind": "place",
+   "lat": 42.46165,
+   "lng": 59.64425
+  },
+  {
+   "name": "Cheryomushki",
+   "kind": "place",
+   "lat": 42.46993,
+   "lng": 59.61694
+  },
+  {
+   "name": "Dachalar aymaǵı",
+   "kind": "residential",
+   "lat": 42.52752,
+   "lng": 59.59191
+  },
+  {
+   "name": "Góne qala",
+   "kind": "place",
+   "lat": 42.45787,
+   "lng": 59.5867
+  },
+  {
+   "name": "Isbilermenler aymaǵı MPJ",
+   "kind": "residential",
+   "lat": 42.40555,
+   "lng": 59.65305
+  },
+  {
+   "name": "Jańa zaman MPJ",
+   "kind": "residential",
+   "lat": 42.46808,
+   "lng": 59.66072
+  },
+  {
+   "name": "Jas áwlad MPJ",
+   "kind": "residential",
+   "lat": 42.4727,
+   "lng": 59.59355
+  },
+  {
+   "name": "Jasıl baǵ MPJ",
+   "kind": "residential",
+   "lat": 42.5452,
+   "lng": 59.61073
+  },
+  {
+   "name": "Jeketerek massivı",
+   "kind": "place",
+   "lat": 42.43689,
+   "lng": 59.6118
+  },
+  {
+   "name": "Jeketerek turaq jaylar kompleksi",
+   "kind": "place",
+   "lat": 42.44323,
+   "lng": 59.61799
+  },
+  {
+   "name": "Massiv Sarbinaz",
+   "kind": "place",
+   "lat": 42.44736,
+   "lng": 59.61436
+  },
+  {
+   "name": "Medqalasha",
+   "kind": "place",
+   "lat": 42.47068,
+   "lng": 59.62032
+  },
+  {
+   "name": "Nawqanbaǵ",
+   "kind": "place",
+   "lat": 42.40434,
+   "lng": 59.62508
+  },
+  {
+   "name": "№1 Botanika baǵı MPJ",
+   "kind": "residential",
+   "lat": 42.49056,
+   "lng": 59.60505
+  },
+  {
+   "name": "№10 Sarbinaz MPJ",
+   "kind": "residential",
+   "lat": 42.45032,
+   "lng": 59.60787
+  },
+  {
+   "name": "№11 Tunǵısh qonıs MPJ",
+   "kind": "residential",
+   "lat": 42.44427,
+   "lng": 59.62484
+  },
+  {
+   "name": "№12 Qurılısshı MPJ",
+   "kind": "residential",
+   "lat": 42.45363,
+   "lng": 59.63267
+  },
+  {
+   "name": "№13 Qoskól MPJ",
+   "kind": "residential",
+   "lat": 42.4532,
+   "lng": 59.64873
+  },
+  {
+   "name": "№14 Almazar MPJ",
+   "kind": "residential",
+   "lat": 42.44875,
+   "lng": 59.64509
+  },
+  {
+   "name": "№15 Eli abat MPJ",
+   "kind": "residential",
+   "lat": 42.44669,
+   "lng": 59.63662
+  },
+  {
+   "name": "№16 Dárbent MPJ",
+   "kind": "residential",
+   "lat": 42.43919,
+   "lng": 59.63041
+  },
+  {
+   "name": "№17 Bayterek MPJ",
+   "kind": "residential",
+   "lat": 42.46849,
+   "lng": 59.58387
+  },
+  {
+   "name": "№18 Naupir MPJ",
+   "kind": "residential",
+   "lat": 42.47381,
+   "lng": 59.56954
+  },
+  {
+   "name": "№19 kattagar MPJ",
+   "kind": "residential",
+   "lat": 42.45975,
+   "lng": 59.57662
+  },
+  {
+   "name": "№2 Hawa jolları MPJ",
+   "kind": "residential",
+   "lat": 42.48958,
+   "lng": 59.62114
+  },
+  {
+   "name": "№20 Góne qala MPJ",
+   "kind": "residential",
+   "lat": 42.45701,
+   "lng": 59.5833
+  },
+  {
+   "name": "№21 Taslaq MPJ",
+   "kind": "residential",
+   "lat": 42.52045,
+   "lng": 59.62285
+  },
+  {
+   "name": "№22 Jolshılar MPJ",
+   "kind": "residential",
+   "lat": 42.50874,
+   "lng": 59.63261
+  },
+  {
+   "name": "№23 Qum awıl MPJ",
+   "kind": "residential",
+   "lat": 42.47055,
+   "lng": 59.64174
+  },
+  {
+   "name": "№24 Jeke terek MPJ",
+   "kind": "residential",
+   "lat": 42.43571,
+   "lng": 59.61273
+  },
+  {
+   "name": "№25 Turan MPJ",
+   "kind": "residential",
+   "lat": 42.45881,
+   "lng": 59.59681
+  },
+  {
+   "name": "№26 Ko'k o'zak MPJ",
+   "kind": "residential",
+   "lat": 42.47122,
+   "lng": 59.58391
+  },
+  {
+   "name": "№27 Temir jol MPJ",
+   "kind": "residential",
+   "lat": 42.43645,
+   "lng": 59.63805
+  },
+  {
+   "name": "№28 Órnek MPJ",
+   "kind": "residential",
+   "lat": 42.44896,
+   "lng": 59.62066
+  },
+  {
+   "name": "№29 Nur MPJ",
+   "kind": "residential",
+   "lat": 42.44289,
+   "lng": 59.64271
+  },
+  {
+   "name": "№3 Aydın jol MPJ",
+   "kind": "residential",
+   "lat": 42.47848,
+   "lng": 59.60125
+  },
+  {
+   "name": "№30 Baqshılıq MPJ",
+   "kind": "residential",
+   "lat": 42.45898,
+   "lng": 59.6421
+  },
+  {
+   "name": "№31 Jańa bazar MPJ",
+   "kind": "residential",
+   "lat": 42.4378,
+   "lng": 59.65673
+  },
+  {
+   "name": "№32 Qos bulaq MPJ",
+   "kind": "residential",
+   "lat": 42.44992,
+   "lng": 59.58979
+  },
+  {
+   "name": "№33 Qızılqum MPJ",
+   "kind": "residential",
+   "lat": 42.39946,
+   "lng": 59.63152
+  },
+  {
+   "name": "№34 Jayxun MPJ",
+   "kind": "residential",
+   "lat": 42.3692,
+   "lng": 59.63526
+  },
+  {
+   "name": "№35 Nawrız MPJ",
+   "kind": "residential",
+   "lat": 42.37986,
+   "lng": 59.64283
+  },
+  {
+   "name": "№36 Nawqan baǵ MPJ",
+   "kind": "residential",
+   "lat": 42.41596,
+   "lng": 59.62695
+  },
+  {
+   "name": "№37 Juwazshı MPJ",
+   "kind": "residential",
+   "lat": 42.43395,
+   "lng": 59.62662
+  },
+  {
+   "name": "№39 Jiydeli baysın MPJ",
+   "kind": "residential",
+   "lat": 42.44508,
+   "lng": 59.57907
+  },
+  {
+   "name": "№4 Shımbay shayxana MPJ",
+   "kind": "residential",
+   "lat": 42.47068,
+   "lng": 59.60635
+  },
+  {
+   "name": "№40 Ámiwdárya MPJ",
+   "kind": "residential",
+   "lat": 42.44628,
+   "lng": 59.57107
+  },
+  {
+   "name": "№41 Aq jagis ko'chasi",
+   "kind": "residential",
+   "lat": 42.46008,
+   "lng": 59.5638
+  },
+  {
+   "name": "№42 Samanbay MPJ",
+   "kind": "residential",
+   "lat": 42.47395,
+   "lng": 59.5536
+  },
+  {
+   "name": "№43 Anasay MPJ",
+   "kind": "residential",
+   "lat": 42.47604,
+   "lng": 59.55776
+  },
+  {
+   "name": "№45 Boz awıl MPJ",
+   "kind": "residential",
+   "lat": 42.43331,
+   "lng": 59.59455
+  },
+  {
+   "name": "№46 Qutlı qonıs MPJ",
+   "kind": "residential",
+   "lat": 42.49945,
+   "lng": 59.59333
+  },
+  {
+   "name": "№48 Aq otaw MPJ",
+   "kind": "residential",
+   "lat": 42.44694,
+   "lng": 59.62725
+  },
+  {
+   "name": "№49 Gúzar MPJ",
+   "kind": "residential",
+   "lat": 42.44295,
+   "lng": 59.62951
+  },
+  {
+   "name": "№5 Xalıqlar doslıǵı MPJ",
+   "kind": "residential",
+   "lat": 42.46315,
+   "lng": 59.60987
+  },
+  {
+   "name": "№50 Bereket MPJ",
+   "kind": "residential",
+   "lat": 42.4408,
+   "lng": 59.63479
+  },
+  {
+   "name": "№51 Ǵarezsizlik MPJ",
+   "kind": "residential",
+   "lat": 42.45888,
+   "lng": 59.61367
+  },
+  {
+   "name": "№52 Náwbáhár MPJ",
+   "kind": "residential",
+   "lat": 42.39587,
+   "lng": 59.61677
+  },
+  {
+   "name": "№53 Allanıyaz Qahraman MPJ",
+   "kind": "residential",
+   "lat": 42.505,
+   "lng": 59.60434
+  },
+  {
+   "name": "№54 Qutlı mákan MPJ",
+   "kind": "residential",
+   "lat": 42.5281,
+   "lng": 59.60693
+  },
+  {
+   "name": "№55 Jipek jolı MPJ",
+   "kind": "residential",
+   "lat": 42.38295,
+   "lng": 59.62424
+  },
+  {
+   "name": "№56 Doslıq gúzarı MPJ",
+   "kind": "residential",
+   "lat": 42.47135,
+   "lng": 59.61615
+  },
+  {
+   "name": "№57 Gúlzar MPJ",
+   "kind": "residential",
+   "lat": 42.44628,
+   "lng": 59.61437
+  },
+  {
+   "name": "№58 Tele oray MPJ",
+   "kind": "residential",
+   "lat": 42.4151,
+   "lng": 59.61789
+  },
+  {
+   "name": "№59 Vatanparvar MPJ",
+   "kind": "residential",
+   "lat": 42.47505,
+   "lng": 59.65597
+  },
+  {
+   "name": "№6 Shıǵıs MPJ",
+   "kind": "residential",
+   "lat": 42.47126,
+   "lng": 59.62364
+  },
+  {
+   "name": "№7 Shayırlar awılı MPJ",
+   "kind": "residential",
+   "lat": 42.45843,
+   "lng": 59.62652
+  },
+  {
+   "name": "№8 Tınıshlıq MPJ",
+   "kind": "residential",
+   "lat": 42.46527,
+   "lng": 59.63003
+  },
+  {
+   "name": "№9 Doslıq MPJ",
+   "kind": "residential",
+   "lat": 42.45371,
+   "lng": 59.61638
+  },
+  {
+   "name": "Nurlı bostan MPJ",
+   "kind": "residential",
+   "lat": 42.46362,
+   "lng": 59.66722
+  },
+  {
+   "name": "Ózenkól-2 massivı",
+   "kind": "place",
+   "lat": 42.45581,
+   "lng": 59.6039
+  },
+  {
+   "name": "Pristn",
+   "kind": "place",
+   "lat": 42.45826,
+   "lng": 59.56284
+  },
+  {
+   "name": "Qızketken",
+   "kind": "place",
+   "lat": 42.38812,
+   "lng": 59.6275
+  },
+  {
+   "name": "Qoskól-1",
+   "kind": "place",
+   "lat": 42.45898,
+   "lng": 59.64078
+  },
+  {
+   "name": "Qoskól-2",
+   "kind": "place",
+   "lat": 42.45655,
+   "lng": 59.65193
+  },
+  {
+   "name": "Qoskól-3",
+   "kind": "place",
+   "lat": 42.44268,
+   "lng": 59.65336
+  },
+  {
+   "name": "Qoskól-4",
+   "kind": "place",
+   "lat": 42.46553,
+   "lng": 59.6683
+  },
+  {
+   "name": "Qubla-shıǵıs sanaat zonası",
+   "kind": "place",
+   "lat": 42.39513,
+   "lng": 59.64763
+  },
+  {
+   "name": "Qum awıl",
+   "kind": "place",
+   "lat": 42.47162,
+   "lng": 59.64314
+  },
+  {
+   "name": "Respo",
+   "kind": "place",
+   "lat": 42.46005,
+   "lng": 59.56441
+  },
+  {
+   "name": "Samanbay",
+   "kind": "place",
+   "lat": 42.47399,
+   "lng": 59.55401
+  },
+  {
+   "name": "Sarancha",
+   "kind": "place",
+   "lat": 42.44479,
+   "lng": 59.57446
+  },
+  {
+   "name": "Sarıkól",
+   "kind": "place",
+   "lat": 42.45404,
+   "lng": 59.56263
+  },
+  {
+   "name": "Shadlı",
+   "kind": "place",
+   "lat": 42.394,
+   "lng": 59.59725
+  },
+  {
+   "name": "Shadlı awıl MPJ",
+   "kind": "residential",
+   "lat": 42.411,
+   "lng": 59.59529
+  },
+  {
+   "name": "Shaǵal awıl",
+   "kind": "place",
+   "lat": 42.4169,
+   "lng": 59.61072
+  },
+  {
+   "name": "Shımbay gúzarı MPJ",
+   "kind": "residential",
+   "lat": 42.533,
+   "lng": 59.62985
+  },
+  {
+   "name": "Shımbay shayxana",
+   "kind": "place",
+   "lat": 42.48097,
+   "lng": 59.60011
+  },
+  {
+   "name": "Taslaq",
+   "kind": "place",
+   "lat": 42.5135,
+   "lng": 59.62041
+  },
+  {
+   "name": "Telecentr",
+   "kind": "place",
+   "lat": 42.41513,
+   "lng": 59.61787
+  },
+  {
+   "name": "Ural kazakları elatı",
+   "kind": "place",
+   "lat": 42.46115,
+   "lng": 59.55991
+  },
+  {
+   "name": "Uzın kól MPJ",
+   "kind": "residential",
+   "lat": 42.49749,
+   "lng": 59.60078
+  },
+  {
+   "name": "Uzınkól",
+   "kind": "place",
+   "lat": 42.50721,
+   "lng": 59.59988
+  },
+  {
+   "name": "Vodokanal",
+   "kind": "place",
+   "lat": 42.49297,
+   "lng": 59.59469
+  },
+  {
+   "name": "XATP-16",
+   "kind": "place",
+   "lat": 42.45655,
+   "lng": 59.57474
+  },
+  {
+   "name": "Xojan awıl",
+   "kind": "place",
+   "lat": 42.52725,
+   "lng": 59.60619
+  }
+ ]
+}

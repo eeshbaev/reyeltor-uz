@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/Button';
 import { ScrollView } from '@/components/ui/GestureScrollView';
 import { showToast } from '@/components/ui/Toast';
 import { CITIES, cityAtPoint, cityForDistrict, districtsForCity, type CityId } from '@/lib/cities';
+import { areaAtPoint } from '@/lib/cities/areas';
 import { getCoinCost } from '@/lib/coins';
 import {
   COMMERCIAL_PROPERTY_TYPES,
@@ -342,6 +343,8 @@ export function PostListingForm({ bottomPadding = spacing.xl }: PostListingFormP
     floor: form.floor ? parseAmountInput(form.floor) : null,
     total_floors: form.total_floors ? parseAmountInput(form.total_floors) : null,
     district: form.district,
+    // The pin fills in the area (mahalla / named neighbourhood) of regional cities.
+    area: areaAtPoint(cityForDistrict(form.district) ?? 'tashkent', form.lat, form.lng),
     lat: form.lat,
     lng: form.lng,
     description: form.description || null,

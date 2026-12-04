@@ -1,0 +1,510 @@
+{
+ "city": "andijan",
+ "source": "mahalla",
+ "areas": [
+  {
+   "name": "Ahmad Yassaviy mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76352,
+   "lng": 72.39031
+  },
+  {
+   "name": "Al-Buxoriy mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76342,
+   "lng": 72.37971
+  },
+  {
+   "name": "Andijon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78303,
+   "lng": 72.38884
+  },
+  {
+   "name": "Barkamol mahallasi",
+   "kind": "mahalla",
+   "lat": 40.75284,
+   "lng": 72.34202
+  },
+  {
+   "name": "Bekguzar mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80681,
+   "lng": 72.31813
+  },
+  {
+   "name": "Binokor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.81509,
+   "lng": 72.33851
+  },
+  {
+   "name": "Birlashgan mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78566,
+   "lng": 72.36117
+  },
+  {
+   "name": "Birlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78208,
+   "lng": 72.34299
+  },
+  {
+   "name": "Bobosaddin mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78187,
+   "lng": 72.36266
+  },
+  {
+   "name": "Bobur mahallasi",
+   "kind": "mahalla",
+   "lat": 40.7853,
+   "lng": 72.34138
+  },
+  {
+   "name": "Boʻston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76917,
+   "lng": 72.37451
+  },
+  {
+   "name": "Bunyodkor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.81227,
+   "lng": 72.34096
+  },
+  {
+   "name": "Buyuk Turon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.82082,
+   "lng": 72.33833
+  },
+  {
+   "name": "Choʻlponning 100 yilligi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77685,
+   "lng": 72.32145
+  },
+  {
+   "name": "Dexqonobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79146,
+   "lng": 72.31737
+  },
+  {
+   "name": "Doʻstlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74654,
+   "lng": 72.36864
+  },
+  {
+   "name": "Erkin mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79015,
+   "lng": 72.34266
+  },
+  {
+   "name": "Forobiy mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78004,
+   "lng": 72.3084
+  },
+  {
+   "name": "Gʻayrat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78909,
+   "lng": 72.34686
+  },
+  {
+   "name": "Guliston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78277,
+   "lng": 72.36748
+  },
+  {
+   "name": "Gumbaz mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80641,
+   "lng": 72.32362
+  },
+  {
+   "name": "Hamdoʻstlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78753,
+   "lng": 72.33103
+  },
+  {
+   "name": "Hamkorlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76184,
+   "lng": 72.37743
+  },
+  {
+   "name": "Hunarmand mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79026,
+   "lng": 72.33913
+  },
+  {
+   "name": "Ilgʻor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76037,
+   "lng": 72.33308
+  },
+  {
+   "name": "Iqbol mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74755,
+   "lng": 72.35822
+  },
+  {
+   "name": "Ishchilar mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77102,
+   "lng": 72.36509
+  },
+  {
+   "name": "Islomobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.75491,
+   "lng": 72.376
+  },
+  {
+   "name": "Jumabozor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80324,
+   "lng": 72.3572
+  },
+  {
+   "name": "Kengash mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78861,
+   "lng": 72.35463
+  },
+  {
+   "name": "Madaniyat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79117,
+   "lng": 72.32581
+  },
+  {
+   "name": "Maorif mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77675,
+   "lng": 72.36152
+  },
+  {
+   "name": "Mash’al mahallasi",
+   "kind": "mahalla",
+   "lat": 40.7678,
+   "lng": 72.38148
+  },
+  {
+   "name": "Maydonbozor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79725,
+   "lng": 72.34346
+  },
+  {
+   "name": "Mehnat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77294,
+   "lng": 72.33491
+  },
+  {
+   "name": "Mirpoʻstin mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74201,
+   "lng": 72.38526
+  },
+  {
+   "name": "Mustaqillik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76049,
+   "lng": 72.3585
+  },
+  {
+   "name": "Mustaqillikning 21 yilligi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78594,
+   "lng": 72.3112
+  },
+  {
+   "name": "Navbahor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.75215,
+   "lng": 72.36536
+  },
+  {
+   "name": "Navoi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78037,
+   "lng": 72.34726
+  },
+  {
+   "name": "Navroʻz mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77254,
+   "lng": 72.34635
+  },
+  {
+   "name": "Nayzaqayragʻoch mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76692,
+   "lng": 72.31795
+  },
+  {
+   "name": "Nodirabegim mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74752,
+   "lng": 72.34155
+  },
+  {
+   "name": "Obod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79776,
+   "lng": 72.31635
+  },
+  {
+   "name": "Oʻrikzor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74664,
+   "lng": 72.35121
+  },
+  {
+   "name": "Oʻzbegim mahallasi",
+   "kind": "mahalla",
+   "lat": 40.75611,
+   "lng": 72.34514
+  },
+  {
+   "name": "Oʻzbekiston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76899,
+   "lng": 72.3531
+  },
+  {
+   "name": "Oʻzbekistonning 20 yilligi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74245,
+   "lng": 72.33546
+  },
+  {
+   "name": "Oʻzgarish mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79504,
+   "lng": 72.33748
+  },
+  {
+   "name": "Ozodlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77946,
+   "lng": 72.33559
+  },
+  {
+   "name": "Pistamozor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74484,
+   "lng": 72.36185
+  },
+  {
+   "name": "Qalandarxona mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79492,
+   "lng": 72.35309
+  },
+  {
+   "name": "Qayragʻochtagi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.81457,
+   "lng": 72.36234
+  },
+  {
+   "name": "Qoratut mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74143,
+   "lng": 72.32884
+  },
+  {
+   "name": "Sadda mahallasi",
+   "kind": "mahalla",
+   "lat": 40.7945,
+   "lng": 72.30223
+  },
+  {
+   "name": "Sadoqat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77339,
+   "lng": 72.38842
+  },
+  {
+   "name": "Sanoat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76106,
+   "lng": 72.34197
+  },
+  {
+   "name": "Sarvontepa mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77962,
+   "lng": 72.32151
+  },
+  {
+   "name": "Saxovat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.81929,
+   "lng": 72.34566
+  },
+  {
+   "name": "Shaldirama mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77297,
+   "lng": 72.34053
+  },
+  {
+   "name": "Shifokor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80712,
+   "lng": 72.33737
+  },
+  {
+   "name": "Shodlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77045,
+   "lng": 72.32675
+  },
+  {
+   "name": "Shoʻrbuloq mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74941,
+   "lng": 72.3851
+  },
+  {
+   "name": "Sogʻlom avlod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74752,
+   "lng": 72.34438
+  },
+  {
+   "name": "Sogʻlom turmush mahallasi",
+   "kind": "mahalla",
+   "lat": 40.8242,
+   "lng": 72.34577
+  },
+  {
+   "name": "Soy mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80583,
+   "lng": 72.35003
+  },
+  {
+   "name": "Taraqqiyot mahallasi",
+   "kind": "mahalla",
+   "lat": 40.75856,
+   "lng": 72.37652
+  },
+  {
+   "name": "Taxtakoʻprik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79063,
+   "lng": 72.36874
+  },
+  {
+   "name": "Temur Malik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80576,
+   "lng": 72.32842
+  },
+  {
+   "name": "Tinchlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.75975,
+   "lng": 72.36565
+  },
+  {
+   "name": "Toʻqqizariq mahallasi",
+   "kind": "mahalla",
+   "lat": 40.79315,
+   "lng": 72.35932
+  },
+  {
+   "name": "Uygʻurobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77777,
+   "lng": 72.34579
+  },
+  {
+   "name": "Uzumzor mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77815,
+   "lng": 72.29225
+  },
+  {
+   "name": "Xoʻja mahallasi",
+   "kind": "mahalla",
+   "lat": 40.82498,
+   "lng": 72.34216
+  },
+  {
+   "name": "Xoʻtanariq mahallasi",
+   "kind": "mahalla",
+   "lat": 40.77882,
+   "lng": 72.35237
+  },
+  {
+   "name": "Xursandlik mahallasi",
+   "kind": "mahalla",
+   "lat": 40.76351,
+   "lng": 72.32901
+  },
+  {
+   "name": "Yangi Andijon mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78251,
+   "lng": 72.3783
+  },
+  {
+   "name": "Yangi Boʻston mahallasi",
+   "kind": "mahalla",
+   "lat": 40.74875,
+   "lng": 72.33608
+  },
+  {
+   "name": "Yangiturmush mahallasi",
+   "kind": "mahalla",
+   "lat": 40.78207,
+   "lng": 72.35471
+  },
+  {
+   "name": "Yashnobod mahallasi",
+   "kind": "mahalla",
+   "lat": 40.81262,
+   "lng": 72.33587
+  },
+  {
+   "name": "Yaxshi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80818,
+   "lng": 72.33534
+  },
+  {
+   "name": "Yorboshi mahallasi",
+   "kind": "mahalla",
+   "lat": 40.82015,
+   "lng": 72.35767
+  },
+  {
+   "name": "Yoyilma mahallasi",
+   "kind": "mahalla",
+   "lat": 40.7454,
+   "lng": 72.33393
+  },
+  {
+   "name": "Yuksalish mahallasi",
+   "kind": "mahalla",
+   "lat": 40.75665,
+   "lng": 72.35477
+  }
+ ]
+}

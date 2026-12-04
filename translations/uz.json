@@ -375,7 +375,9 @@
       "districtMedianBasis": "Tuman medianasi 1 m² uchun {{price}}, {{count}} ta eʼlon asosida",
       "reportedHidden": "Bir necha shikoyatdan keyin yashirildi. Biz tekshiryapmiz; muammo boʻlmasa, bepul qaytadi.",
       "pricePerM2Monthly": "m² uchun {{price}} / oy",
-      "cityMedianBasis": "Shahar medianasi m² uchun {{price}}, {{count}} ta eʼlondan"
+      "cityMedianBasis": "Shahar medianasi m² uchun {{price}}, {{count}} ta eʼlondan",
+      "areaMedianBasis": "Mahalla medianasi m² uchun {{price}}, {{count}} ta eʼlondan",
+      "area": "Mahalla"
     },
     "agent": {
       "trustNew": "Yangi agent",

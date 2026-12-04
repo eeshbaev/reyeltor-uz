@@ -1,0 +1,444 @@
+{
+ "city": "qarshi",
+ "source": "named",
+ "areas": [
+  {
+   "name": "1-mitti tuman",
+   "kind": "place",
+   "lat": 38.8493,
+   "lng": 65.79454
+  },
+  {
+   "name": "2-mitti tuman",
+   "kind": "place",
+   "lat": 38.84954,
+   "lng": 65.79022
+  },
+  {
+   "name": "3-mitti tuman",
+   "kind": "place",
+   "lat": 38.84135,
+   "lng": 65.8044
+  },
+  {
+   "name": "4-mitti tuman",
+   "kind": "place",
+   "lat": 38.8357,
+   "lng": 65.79124
+  },
+  {
+   "name": "5-mitti tuman",
+   "kind": "place",
+   "lat": 38.83643,
+   "lng": 65.78574
+  },
+  {
+   "name": "6-mitti tuman",
+   "kind": "place",
+   "lat": 38.83076,
+   "lng": 65.7892
+  },
+  {
+   "name": "7-mitti tuman",
+   "kind": "place",
+   "lat": 38.83411,
+   "lng": 65.78132
+  },
+  {
+   "name": "A. Temur mahallasi",
+   "kind": "residential",
+   "lat": 38.84907,
+   "lng": 65.79471
+  },
+  {
+   "name": "Beglar mahallasi",
+   "kind": "place",
+   "lat": 38.86276,
+   "lng": 65.81141
+  },
+  {
+   "name": "Bo'ston mahallasi",
+   "kind": "place",
+   "lat": 38.86275,
+   "lng": 65.76016
+  },
+  {
+   "name": "Bog'ishamol mahallasi",
+   "kind": "place",
+   "lat": 38.88523,
+   "lng": 65.79119
+  },
+  {
+   "name": "Chaqar mahallasi",
+   "kind": "place",
+   "lat": 38.87365,
+   "lng": 65.80234
+  },
+  {
+   "name": "Charmgar mahallasi",
+   "kind": "place",
+   "lat": 38.87394,
+   "lng": 65.79094
+  },
+  {
+   "name": "Chulquvar mahallasi",
+   "kind": "residential",
+   "lat": 38.83597,
+   "lng": 65.79111
+  },
+  {
+   "name": "Darvoza-tutak mahallasi",
+   "kind": "place",
+   "lat": 38.86823,
+   "lng": 65.80658
+  },
+  {
+   "name": "Dilkusho mahallasi",
+   "kind": "place",
+   "lat": 38.80308,
+   "lng": 65.78429
+  },
+  {
+   "name": "Eski shahar",
+   "kind": "place",
+   "lat": 38.87031,
+   "lng": 65.80049
+  },
+  {
+   "name": "Eskianhor mahallasi",
+   "kind": "place",
+   "lat": 38.87978,
+   "lng": 65.79889
+  },
+  {
+   "name": "G'ofur G'ulom mahallasi",
+   "kind": "place",
+   "lat": 38.81378,
+   "lng": 65.78936
+  },
+  {
+   "name": "Geolog mahallasi",
+   "kind": "residential",
+   "lat": 38.86411,
+   "lng": 65.78752
+  },
+  {
+   "name": "Geolog мahallasi",
+   "kind": "residential",
+   "lat": 38.842,
+   "lng": 65.7804
+  },
+  {
+   "name": "Gulshan mahallasi",
+   "kind": "place",
+   "lat": 38.86983,
+   "lng": 65.81793
+  },
+  {
+   "name": "Gungon mahallasi",
+   "kind": "place",
+   "lat": 38.82263,
+   "lng": 65.81048
+  },
+  {
+   "name": "Haramjuy mahallasi",
+   "kind": "place",
+   "lat": 38.86766,
+   "lng": 65.77937
+  },
+  {
+   "name": "Hudoyzod mahallasi",
+   "kind": "residential",
+   "lat": 38.86999,
+   "lng": 65.82338
+  },
+  {
+   "name": "imperator_111",
+   "kind": "residential",
+   "lat": 38.81687,
+   "lng": 65.80884
+  },
+  {
+   "name": "Istiqlol mahallasi",
+   "kind": "residential",
+   "lat": 38.83051,
+   "lng": 65.78878
+  },
+  {
+   "name": "Kamandi mahallasi",
+   "kind": "place",
+   "lat": 38.85463,
+   "lng": 65.76159
+  },
+  {
+   "name": "Kat mahallasi",
+   "kind": "place",
+   "lat": 38.82169,
+   "lng": 65.79821
+  },
+  {
+   "name": "Komilon mahallasi",
+   "kind": "place",
+   "lat": 38.8598,
+   "lng": 65.80086
+  },
+  {
+   "name": "Kunchiqar mahallasi",
+   "kind": "place",
+   "lat": 38.84902,
+   "lng": 65.80618
+  },
+  {
+   "name": "Magzon mahallasi",
+   "kind": "place",
+   "lat": 38.84979,
+   "lng": 65.77339
+  },
+  {
+   "name": "Mahallot mahallasi",
+   "kind": "place",
+   "lat": 38.85166,
+   "lng": 65.80036
+  },
+  {
+   "name": "Maxsumobod mahallasi",
+   "kind": "place",
+   "lat": 38.86968,
+   "lng": 65.78955
+  },
+  {
+   "name": "Mustaqillik",
+   "kind": "place",
+   "lat": 38.8661,
+   "lng": 65.84759
+  },
+  {
+   "name": "Nasaf mahallasi",
+   "kind": "place",
+   "lat": 38.8697,
+   "lng": 65.79543
+  },
+  {
+   "name": "Navo mahallasi",
+   "kind": "place",
+   "lat": 38.83312,
+   "lng": 65.77487
+  },
+  {
+   "name": "Navoiy mahallasi",
+   "kind": "place",
+   "lat": 38.85365,
+   "lng": 65.81502
+  },
+  {
+   "name": "Navro'z mahallasi",
+   "kind": "place",
+   "lat": 38.87443,
+   "lng": 65.77889
+  },
+  {
+   "name": "Naxshab mahallasi",
+   "kind": "place",
+   "lat": 38.82741,
+   "lng": 65.77886
+  },
+  {
+   "name": "Neftchi mahallasi",
+   "kind": "place",
+   "lat": 38.84397,
+   "lng": 65.81465
+  },
+  {
+   "name": "Nuriston mahallasi",
+   "kind": "residential",
+   "lat": 38.84091,
+   "lng": 65.80518
+  },
+  {
+   "name": "Oqtepa mahallasi",
+   "kind": "place",
+   "lat": 38.82727,
+   "lng": 65.7934
+  },
+  {
+   "name": "Otchopar mahallasi",
+   "kind": "place",
+   "lat": 38.85262,
+   "lng": 65.8396
+  },
+  {
+   "name": "Oydin mahallasi",
+   "kind": "residential",
+   "lat": 38.8337,
+   "lng": 65.80335
+  },
+  {
+   "name": "Paxtazor 1 mahallasi",
+   "kind": "residential",
+   "lat": 38.83429,
+   "lng": 65.79682
+  },
+  {
+   "name": "Paxtazor mahallasi",
+   "kind": "residential",
+   "lat": 38.83504,
+   "lng": 65.8016
+  },
+  {
+   "name": "Paxtazor mitti tumani",
+   "kind": "place",
+   "lat": 38.83392,
+   "lng": 65.80406
+  },
+  {
+   "name": "Qarliqxona mahallasi",
+   "kind": "place",
+   "lat": 38.8642,
+   "lng": 65.79511
+  },
+  {
+   "name": "Qarluqbog'ot mahallasi",
+   "kind": "place",
+   "lat": 38.8594,
+   "lng": 65.78947
+  },
+  {
+   "name": "Qarshi City",
+   "kind": "place",
+   "lat": 38.83738,
+   "lng": 65.77134
+  },
+  {
+   "name": "Qarshi mahallasi",
+   "kind": "place",
+   "lat": 38.8255,
+   "lng": 65.76998
+  },
+  {
+   "name": "Qavali mahallasi",
+   "kind": "place",
+   "lat": 38.81293,
+   "lng": 65.81987
+  },
+  {
+   "name": "Qilichbek qo'rg'oncha mahallasi",
+   "kind": "place",
+   "lat": 38.85734,
+   "lng": 65.77301
+  },
+  {
+   "name": "Ravoq mahallasi",
+   "kind": "residential",
+   "lat": 38.88991,
+   "lng": 65.81593
+  },
+  {
+   "name": "Rezidenciya",
+   "kind": "residential",
+   "lat": 38.88795,
+   "lng": 65.8229
+  },
+  {
+   "name": "Roguzar",
+   "kind": "place",
+   "lat": 38.87842,
+   "lng": 65.80953
+  },
+  {
+   "name": "Samarqand mahallasi",
+   "kind": "place",
+   "lat": 38.87523,
+   "lng": 65.81096
+  },
+  {
+   "name": "Shodlik mahallasi",
+   "kind": "place",
+   "lat": 38.83564,
+   "lng": 65.7855
+  },
+  {
+   "name": "Shohbekat mahallasi",
+   "kind": "place",
+   "lat": 38.82056,
+   "lng": 65.77849
+  },
+  {
+   "name": "Shurtan mahallasi",
+   "kind": "residential",
+   "lat": 38.83351,
+   "lng": 65.78124
+  },
+  {
+   "name": "Sputnik",
+   "kind": "place",
+   "lat": 38.82508,
+   "lng": 65.74219
+  },
+  {
+   "name": "Tabassum mahallasi",
+   "kind": "residential",
+   "lat": 38.84933,
+   "lng": 65.78977
+  },
+  {
+   "name": "Temuryo'lchi mahallasi",
+   "kind": "place",
+   "lat": 38.81259,
+   "lng": 65.77996
+  },
+  {
+   "name": "Tutoq",
+   "kind": "place",
+   "lat": 38.84912,
+   "lng": 65.84071
+  },
+  {
+   "name": "Xo'jahayol mahallasi",
+   "kind": "place",
+   "lat": 38.85369,
+   "lng": 65.78831
+  },
+  {
+   "name": "Xonobod",
+   "kind": "place",
+   "lat": 38.86631,
+   "lng": 65.83289
+  },
+  {
+   "name": "Xontepa mahallasi",
+   "kind": "place",
+   "lat": 38.84103,
+   "lng": 65.77069
+  },
+  {
+   "name": "Xudoyzod mahallasi",
+   "kind": "place",
+   "lat": 38.87145,
+   "lng": 65.8255
+  },
+  {
+   "name": "Yangi-turmush mahallasi",
+   "kind": "place",
+   "lat": 38.82863,
+   "lng": 65.80297
+  },
+  {
+   "name": "Zaxoki maron mahallasi",
+   "kind": "place",
+   "lat": 38.81916,
+   "lng": 65.78408
+  },
+  {
+   "name": "квартал Водстрой",
+   "kind": "place",
+   "lat": 38.88186,
+   "lng": 65.79938
+  },
+  {
+   "name": "Посёлок механизаторов",
+   "kind": "place",
+   "lat": 38.84345,
+   "lng": 65.76688
+  }
+ ]
+}

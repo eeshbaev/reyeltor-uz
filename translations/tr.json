@@ -375,7 +375,9 @@
       "districtMedianBasis": "İlçe medyanı m² başına {{price}}, {{count}} ilana göre",
       "reportedHidden": "Birkaç şikayet sonrası gizlendi. İnceliyoruz; sorun yoksa ücretsiz geri gelir.",
       "pricePerM2Monthly": "m² başına {{price}} / ay",
-      "cityMedianBasis": "Şehir medyanı m² başına {{price}}, {{count}} ilana göre"
+      "cityMedianBasis": "Şehir medyanı m² başına {{price}}, {{count}} ilana göre",
+      "areaMedianBasis": "Mahalle medyanı m² başına {{price}}, {{count}} ilana göre",
+      "area": "Mahalle"
     },
     "agent": {
       "trustNew": "Yeni Acenta",

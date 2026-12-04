@@ -49,7 +49,7 @@ export function PriceBadge({ comparison, monthly = false }: PriceBadgeProps) {
       <AppText variant="micro" color="secondary">
         {t(monthly ? 'listing.pricePerM2Monthly' : 'listing.pricePerM2', { price: formatPrice(Math.round(comparison.listingPerM2)) })}
         {' · '}
-        {t(comparison.scope === 'city' ? 'listing.cityMedianBasis' : 'listing.districtMedianBasis', { price: formatPrice(Math.round(comparison.medianPerM2)), count })}
+        {t(comparison.scope === 'city' ? 'listing.cityMedianBasis' : comparison.scope === 'area' ? 'listing.areaMedianBasis' : 'listing.districtMedianBasis', { price: formatPrice(Math.round(comparison.medianPerM2)), count })}
       </AppText>
     </View>
   );

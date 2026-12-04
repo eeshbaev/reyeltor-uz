@@ -375,7 +375,9 @@
       "districtMedianBasis": "Медиана района {{price}} за м², по {{count}} объявлениям",
       "reportedHidden": "Скрыто после нескольких жалоб. Мы проверяем; если всё в порядке, вернём бесплатно.",
       "pricePerM2Monthly": "{{price}} за м² / мес.",
-      "cityMedianBasis": "Медиана по городу {{price}} за м², по {{count}} объявлениям"
+      "cityMedianBasis": "Медиана по городу {{price}} за м², по {{count}} объявлениям",
+      "areaMedianBasis": "Медиана по району {{price}} за м², по {{count}} объявлениям",
+      "area": "Район"
     },
     "agent": {
       "trustNew": "Новый агент",
