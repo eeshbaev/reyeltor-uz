@@ -90,6 +90,7 @@ async function overpassFetch(query, label) {
 const CITY_WAY_OVERRIDES = { urgench: { Urganch: 110132970 } };
 /** Districts whose OSM name is spelled differently (Karakalpak); name -> relation id. */
 const RELATION_OVERRIDES = {
+  samarkand: { Samarqand: 15589846 }, // "Samarqand shahri", level 6, 78 km2 in OpenStreetMap
   nukus: { Nukus: 7284021, "Boʻzatov": 10041797, "Qanliqoʻl": 2094502 },
   termez: { Termiz: 15352026 },
 };
