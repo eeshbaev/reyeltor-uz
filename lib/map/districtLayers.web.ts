@@ -1,4 +1,5 @@
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl';
+import { allAreaPoints } from '@/lib/cities/areas';
 import type { MapCoverage } from '@/lib/constants';
 import { CITY_BOUNDARY_STYLE, REGION_BOUNDARY_STYLE } from '@/lib/map/boundaryConstants';
 import {
@@ -19,8 +20,11 @@ const COUNTRY_FILL_LAYER_ID = 'uzbekistan-country-fill';
 const COUNTRY_LINE_LAYER_ID = 'uzbekistan-country-line';
 const COVERED_CITY_SOURCE_ID = 'covered-city-outlines';
 const COVERED_CITY_LINE_LAYER_ID = 'covered-city-line';
+const AREA_SOURCE_ID = 'city-areas';
+const AREA_LABEL_LAYER_ID = 'city-area-labels';
 
 const ALL_LAYER_IDS = [
+  AREA_LABEL_LAYER_ID,
   COVERED_CITY_LINE_LAYER_ID,
   COUNTRY_LINE_LAYER_ID,
   COUNTRY_FILL_LAYER_ID,
@@ -29,7 +33,7 @@ const ALL_LAYER_IDS = [
   CITY_FILL_LAYER_ID,
   REGION_FILL_LAYER_ID,
 ];
-const ALL_SOURCE_IDS = [CITY_SOURCE_ID, REGION_SOURCE_ID, COUNTRY_SOURCE_ID, COVERED_CITY_SOURCE_ID];
+const ALL_SOURCE_IDS = [AREA_SOURCE_ID, CITY_SOURCE_ID, REGION_SOURCE_ID, COUNTRY_SOURCE_ID, COVERED_CITY_SOURCE_ID];
 
 function addBoundaryLayers(map: MapLibreMap, coverage: MapCoverage) {
   const cityData = getCityDistrictCollection();
@@ -115,6 +119,39 @@ function addBoundaryLayers(map: MapLibreMap, coverage: MapCoverage) {
       'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.45, 12, 0.65, 15, 0.8],
     },
   });
+
+  addAreaLabels(map);
+}
+
+/** Mahalla / neighbourhood names of the regional cities, shown from street level. */
+function addAreaLabels(map: MapLibreMap) {
+  try {
+    // Reuse a font the basemap already ships, so the labels never ask for a missing glyph file.
+    const withFont = map.getStyle().layers.find((l) => l.type === 'symbol' && (l.layout as Record<string, unknown> | undefined)?.['text-font']);
+    const font = (withFont?.layout as Record<string, unknown> | undefined)?.['text-font'] as string[] | undefined;
+    if (!font) return;
+    map.addSource(AREA_SOURCE_ID, { type: 'geojson', data: allAreaPoints() });
+    map.addLayer({
+      id: AREA_LABEL_LAYER_ID,
+      type: 'symbol',
+      source: AREA_SOURCE_ID,
+      minzoom: 13.5,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': font,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 13.5, 10, 16, 13],
+        'text-max-width': 7,
+        'text-allow-overlap': false,
+      },
+      paint: {
+        'text-color': '#1e3a8a',
+        'text-halo-color': 'rgba(255,255,255,0.9)',
+        'text-halo-width': 1.4,
+      },
+    });
+  } catch {
+    // Labels are a nicety: the map works without them.
+  }
 }
 
 export function syncDistrictLayers(map: MapLibreMap, coverage: MapCoverage) {

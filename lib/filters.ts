@@ -218,7 +218,7 @@ export function applyClientFilters(
       }
 
       if (filters.keywords.trim()) {
-        const haystack = `${item.description ?? ''} ${item.district} ${getListingPropertyType(item) ?? ''}`.toLowerCase();
+        const haystack = `${item.description ?? ''} ${item.district} ${item.area ?? ''} ${getListingPropertyType(item) ?? ''}`.toLowerCase();
         const needles = filters.keywords.toLowerCase().split(/\s+/).filter(Boolean);
         if (!needles.every((word) => haystack.includes(word))) return false;
       }

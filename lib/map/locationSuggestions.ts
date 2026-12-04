@@ -1,4 +1,5 @@
 import { DEFAULT_CITY, isInCityRegion, type CityId } from '@/lib/cities';
+import { areasForCity } from '@/lib/cities/areas';
 import { filterDistricts } from '@/lib/map/districtBoundaries';
 import { forwardGeocode } from '@/lib/map/forwardGeocode';
 import type { GeocodeSuggestionKind } from '@/lib/map/geocodeKind';
@@ -39,8 +40,27 @@ export async function searchLocationSuggestions(
     district: name,
   }));
 
+  // Mahallas and named neighbourhoods of the regional cities (OpenStreetMap): typing one moves the map there.
+  const fold = (v: string) => v.toLowerCase().replace(/[ʻʼ'‘’`´]/g, '').replace(/\s+/g, ' ').trim();
+  const needle = fold(trimmed);
+  const areaMatches: LocationSuggestion[] =
+    needle.length >= 2
+      ? areasForCity(city)
+          .filter((a) => fold(a.name).includes(needle))
+          .sort((a, b) => Number(fold(b.name).startsWith(needle)) - Number(fold(a.name).startsWith(needle)))
+          .slice(0, 4)
+          .map((a) => ({
+            id: `area-${city}-${a.name}`,
+            kind: 'landmark' as const,
+            label: a.name,
+            subtitle: 'area',
+            lat: a.lat,
+            lng: a.lng,
+          }))
+      : [];
+
   if (trimmed.length < 3) {
-    return districtMatches;
+    return [...districtMatches, ...areaMatches];
   }
 
   // Only Tashkent has a metro.
@@ -75,7 +95,7 @@ export async function searchLocationSuggestions(
   const seen = new Set<string>();
   const merged: LocationSuggestion[] = [];
 
-  for (const item of [...districtMatches, ...metroMatches, ...poiMatches, ...addressMatches]) {
+  for (const item of [...districtMatches, ...areaMatches, ...metroMatches, ...poiMatches, ...addressMatches]) {
     const key = `${item.kind}:${item.label.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);

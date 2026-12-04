@@ -21,3 +21,18 @@ export function areaAtPoint(city: CityId | string, lat: number, lng: number): st
   const entry = DATA[city];
   return entry ? nearestArea(entry.areas, entry.source, lat, lng) : null;
 }
+
+/** Every regional city's areas as GeoJSON points, for map labels. */
+export function allAreaPoints(): GeoJSON.FeatureCollection<GeoJSON.Point, { name: string }> {
+  const features: GeoJSON.Feature<GeoJSON.Point, { name: string }>[] = [];
+  for (const entry of Object.values(DATA)) {
+    for (const a of entry.areas) {
+      features.push({
+        type: 'Feature',
+        properties: { name: a.name },
+        geometry: { type: 'Point', coordinates: [a.lng, a.lat] },
+      });
+    }
+  }
+  return { type: 'FeatureCollection', features };
+}

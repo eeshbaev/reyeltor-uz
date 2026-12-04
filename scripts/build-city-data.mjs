@@ -555,10 +555,67 @@ async function runAreas(only) {
   for (const r of summary) console.log(`  ${r.id}: ${r.count} (${r.source})`);
 }
 
+// ---------- outline check ----------
+
+function polygonKm2(geometry) {
+  const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : [];
+  let total = 0;
+  for (const poly of polys) {
+    poly.forEach((ring, i) => {
+      let a = 0;
+      for (let k = 0, j = ring.length - 1; k < ring.length; j = k, k += 1) {
+        const [x1, y1] = ring[j];
+        const [x2, y2] = ring[k];
+        const lat = ((y1 + y2) / 2) * (Math.PI / 180);
+        a += (x1 * 111.32 * Math.cos(lat)) * (y2 * 110.57) - (x2 * 111.32 * Math.cos(lat)) * (y1 * 110.57);
+      }
+      total += (i === 0 ? 1 : -1) * Math.abs(a / 2);
+    });
+  }
+  return total;
+}
+
+/**
+ * Lists the OpenStreetMap city boundaries that could replace an outline that looks too small, with their
+ * area in km². Pick the right one and re-run the city build with it as an override:
+ *   node scripts/build-city-data.mjs outlines samarkand
+ */
+async function runOutlines(only) {
+  const hints = {
+    samarkand: 'Samarqand|Samarkand|Самарканд|Самарқанд',
+    nukus: 'Nukus|Нукус|Нүкис',
+  };
+  const ids = only ? [only] : Object.keys(hints);
+  for (const id of ids) {
+    if (!hints[id]) throw new Error(`No hint for "${id}". Use: ${Object.keys(hints).join(', ')}`);
+    const B = cityBbox(id);
+    console.log(`\n${id}: current outline`);
+    const geo = JSON.parse(readFileSync(join(ROOT, `lib/cities/boundaries/${id}.json`), 'utf8'));
+    for (const f of geo.features.filter((x) => x.properties.tier === 'city')) {
+      console.log(`  ${f.properties.name}: ${polygonKm2(f.geometry).toFixed(0)} km2`);
+    }
+    const rels = await overpass(
+      `[out:json][timeout:120];relation["boundary"="administrative"]["admin_level"~"^(4|5|6|7|8)$"]["name"~"${hints[id]}"](${B});out tags;`,
+      'candidate boundaries',
+      `outlines-${id}`,
+    );
+    const polygons = await nominatimPolygons(rels.map((r) => r.id), '0.0001');
+    console.log('  candidates in OpenStreetMap:');
+    for (const r of rels) {
+      const g = polygons.get(r.id);
+      console.log(`    relation ${r.id}  level ${r.tags.admin_level}  "${r.tags.name}"  ${g ? polygonKm2(g).toFixed(0) + ' km2' : 'no polygon'}`);
+    }
+  }
+}
+
 async function main() {
   const arg = process.argv[2];
   if (arg === 'survey') {
     await runSurvey(process.argv[3]);
+    return;
+  }
+  if (arg === 'outlines') {
+    await runOutlines(process.argv[3]);
     return;
   }
   if (arg === 'areas') {
