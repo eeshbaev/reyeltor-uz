@@ -32,7 +32,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret',
 };
 
-const FX_REFRESH_MS = 12 * 60 * 60 * 1000;
+const FX_REFRESH_MS = 3 * 60 * 60 * 1000;
 const CBU_USD_URL = 'https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/';
 
 function json(body: unknown, status = 200): Response {
@@ -49,6 +49,43 @@ function authorized(req: Request): boolean {
   return Boolean(serviceKey && req.headers.get('Authorization') === `Bearer ${serviceKey}`);
 }
 
+function isoFromCbuDate(value: string | undefined): string | null {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value ?? '');
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+}
+
+/** Keeps one rate per day (and a year of monthly points on first run) for the in-app rate history. */
+async function recordRateHistory(admin: Admin, latest: { Rate?: string; Date?: string } | undefined): Promise<void> {
+  try {
+    const rows: Array<{ rate_date: string; uzs_per_unit: number }> = [];
+    const today = isoFromCbuDate(latest?.Date);
+    const todayRate = Number(latest?.Rate);
+    if (today && todayRate > 0) rows.push({ rate_date: today, uzs_per_unit: todayRate });
+
+    const { count } = await admin.from('fx_rate_history').select('rate_date', { count: 'exact', head: true });
+    if ((count ?? 0) < 10) {
+      const now = new Date();
+      for (let back = 12; back >= 1; back -= 1) {
+        const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - back, 15));
+        const iso = d.toISOString().slice(0, 10);
+        try {
+          const res = await fetch(`${CBU_USD_URL}${iso}/`, { signal: AbortSignal.timeout(8000) });
+          if (!res.ok) continue;
+          const r = ((await res.json()) as Array<{ Rate?: string; Date?: string }>)?.[0];
+          const day = isoFromCbuDate(r?.Date);
+          const rate = Number(r?.Rate);
+          if (day && rate > 0) rows.push({ rate_date: day, uzs_per_unit: rate });
+        } catch {
+          // skip this month
+        }
+      }
+    }
+    if (rows.length) await admin.from('fx_rate_history').upsert(rows, { onConflict: 'rate_date' });
+  } catch (error) {
+    console.warn('Rate history update failed:', error);
+  }
+}
+
 async function refreshUsdRate(admin: Admin): Promise<void> {
   const { data } = await admin.from('fx_rates').select('updated_at, source').eq('currency', 'USD').maybeSingle();
   const updatedAt = data?.updated_at ? new Date(data.updated_at as string).getTime() : 0;
@@ -57,12 +94,13 @@ async function refreshUsdRate(admin: Admin): Promise<void> {
   try {
     const res = await fetch(CBU_USD_URL, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return;
-    const rows = (await res.json()) as Array<{ Rate?: string }>;
+    const rows = (await res.json()) as Array<{ Rate?: string; Date?: string }>;
     const rate = Number(rows?.[0]?.Rate);
     if (!Number.isFinite(rate) || rate <= 0) return;
     await admin
       .from('fx_rates')
       .upsert({ currency: 'USD', uzs_per_unit: rate, source: 'cbu', updated_at: new Date().toISOString() });
+    await recordRateHistory(admin, rows[0]);
     // Dollar listings follow the new rate (patch-fixes-v1.sql). Ignored if the patch is not applied.
     const { error: repriceError } = await admin.rpc('reprice_usd_listings');
     if (repriceError) console.warn('reprice_usd_listings failed:', repriceError.message);

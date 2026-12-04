@@ -141,6 +141,23 @@ async function fetchMonthlyPoints(): Promise<CbuRatePoint[]> {
   return dedupePoints(collected);
 }
 
+/** Rates kept by the server (works in browsers that block the Central Bank). */
+async function fetchServerHistory(): Promise<CbuRatePoint[]> {
+  try {
+    const { supabase, isSupabaseConfigured } = await import('@/lib/supabase');
+    if (!isSupabaseConfigured()) return [];
+    const { data } = await supabase
+      .from('fx_rate_history')
+      .select('rate_date, uzs_per_unit')
+      .order('rate_date', { ascending: true });
+    return (data ?? [])
+      .map((row) => ({ date: String(row.rate_date), rate: Number(row.uzs_per_unit) }))
+      .filter((p) => Number.isFinite(p.rate) && p.rate > 0);
+  } catch {
+    return [];
+  }
+}
+
 export async function loadCbuRateHistory(): Promise<CbuRatePoint[]> {
   const stored = await readStoredHistory();
   if (stored?.points.length) return stored.points;
@@ -206,6 +223,7 @@ export async function loadCurrencyData(
   try {
     const [spot, monthly] = await Promise.all([fetchLatestCbuPoint(), fetchMonthlyPoints()]);
     let points = dedupePoints([...(monthly ?? []), ...(spot ? [spot] : [])]);
+    if (points.length < 2) points = dedupePoints([...(await fetchServerHistory()), ...points]);
     points = trimToOneYear(points);
 
     if (spot) {

@@ -3301,4 +3301,15 @@ begin
 end;
 $$;;
 
+-- Daily dollar rate history, filled by the saved-search-alerts job so every device (including browsers
+-- that the Central Bank blocks) sees current rates.
+create table if not exists public.fx_rate_history (
+  rate_date date primary key,
+  uzs_per_unit numeric not null check (uzs_per_unit > 0)
+);
+alter table public.fx_rate_history enable row level security;
+drop policy if exists "FX history is publicly readable" on public.fx_rate_history;
+create policy "FX history is publicly readable" on public.fx_rate_history for select using (true);
+grant select on public.fx_rate_history to anon, authenticated;
+
 commit;
