@@ -47,7 +47,7 @@ export interface User {
   created_at: string;
 }
 
-export type UserPurpose = 'agency' | 'realtor' | 'rent' | 'buy';
+export type UserPurpose = 'investor' | 'realtor' | 'rent' | 'buy';
 
 /** Who posts: self-declared on the profile, not verified (patch-trust-v1.sql). */
 export type AccountType = 'owner' | 'realtor' | 'agency';
