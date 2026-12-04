@@ -57,9 +57,10 @@ export function PriceBadge({ comparison, monthly = false }: PriceBadgeProps) {
 
 function createStyles(theme: ReturnType<typeof useTheme>) {
   return StyleSheet.create({
-    wrap: { gap: spacing.xs, alignSelf: 'stretch' },
+    wrap: { gap: spacing.xs, alignSelf: 'stretch', flexShrink: 1, minWidth: 0 },
     badge: {
       alignSelf: 'flex-start',
+      maxWidth: '100%',
       paddingHorizontal: spacing.sm + 2,
       paddingVertical: spacing.xs + 2,
       borderRadius: radius.pill,

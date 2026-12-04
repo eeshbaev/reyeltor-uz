@@ -11,6 +11,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { AmbientMapMarkersLayer, type AmbientSelection } from './AmbientMapMarkersLayer';
+import { AreaLabelsOverlay } from './AreaLabelsOverlay';
 import { CityPoiLayer } from './CityPoiLayer';
 import { DistrictBoundariesOverlay } from './DistrictBoundariesOverlay';
 import { DistrictLabelsOverlay } from './DistrictLabelsOverlay';
@@ -700,6 +701,7 @@ export const InteractiveTileMap = forwardRef<MapViewRef, MapViewProps>((
           districtDetail={districtDetail}
           project={getScreenPosition}
         />
+        <AreaLabelsOverlay zoom={zoom} project={getScreenPosition} />
       </View>
       {focusedListing && !drawMode ? (
         <View style={styles.markers} pointerEvents="box-none">

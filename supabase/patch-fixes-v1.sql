@@ -527,7 +527,7 @@ begin
   -- listedSinceDays is irrelevant: only brand-new listings are matched.
   return true;
 end;
-$$;;
+$$;
 
 -- Daily dollar rate history, filled by the saved-search-alerts job so every device (including browsers
 -- that the Central Bank blocks) sees current rates.
