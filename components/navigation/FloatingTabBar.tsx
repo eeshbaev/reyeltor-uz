@@ -10,7 +10,6 @@ import { useMapChrome } from '@/lib/context/MapChromeContext';
 import { useOverlayChrome } from '@/lib/context/OverlayChromeContext';
 import { radius } from '@/lib/design/radius';
 import { spacing } from '@/lib/design/spacing';
-import { useWindowClass } from '@/lib/design/windowClass';
 import { hapticLight } from '@/lib/haptics';
 
 import { TAB_BAR_CLEARANCE } from '@/lib/navigation/tabBarMetrics';
@@ -55,7 +54,7 @@ export function FloatingTabBar({ state, descriptors, emitter, navigateToTab }: B
   const { isSuppressed } = useOverlayChrome();
   const { dismissMapOverlays } = useMapChrome();
   // Wide windows (tablet landscape, unfolded foldable): a navigation rail on the left (manual L-06).
-  const rail = useWindowClass() === 'expanded';
+  const rail = false;
 
   if (isSuppressed) return null;
 
