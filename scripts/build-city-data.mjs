@@ -261,6 +261,19 @@ async function buildBoundaries(cityId) {
       properties: { name: entry.name, tier: entry.tier },
       geometry: { type: 'Polygon', coordinates: [simplify(ring, entry.tier === 'city' ? 240 : 300, 0.00008)] },
     });
+    // A city may have separate pieces (exclaves) in OpenStreetMap: keep each piece of 0.3 km2 or more,
+    // as extra features with the same name, so the outline matches the official city area.
+    if (entry.tier === 'city' && geo.type === 'MultiPolygon') {
+      for (const poly of geo.coordinates) {
+        const outer = poly[0];
+        if (outer === ring || polygonKm2({ type: 'Polygon', coordinates: [outer] }) < 0.3) continue;
+        features.push({
+          type: 'Feature',
+          properties: { name: entry.name, tier: entry.tier, part: true },
+          geometry: { type: 'Polygon', coordinates: [simplify(outer, 80, 0.00008)] },
+        });
+      }
+    }
     console.log(`  ${entry.name} <- ${entry.osmName} (R${entry.id})`);
   }
   for (const [name, wayId] of Object.entries(CITY_WAY_OVERRIDES[cityId] ?? {})) {
@@ -277,7 +290,8 @@ async function buildBoundaries(cityId) {
     });
     console.log(`  ${name} <- way W${wayId} (override)`);
   }
-  features.sort((a, b) => a.properties.name.localeCompare(b.properties.name));
+  // Stable sort: each city's main outline stays before its extra pieces.
+  features.sort((a, b) => a.properties.name.localeCompare(b.properties.name) || Number(!!a.properties.part) - Number(!!b.properties.part));
   writeFileSync(join(ROOT, `lib/cities/boundaries/${cityId}.json`), JSON.stringify({ type: 'FeatureCollection', features }));
   console.log(`  wrote ${features.length}/${entries.length} boundaries`);
   return { unmatched, extraOsm };
