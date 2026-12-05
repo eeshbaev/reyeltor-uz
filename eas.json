@@ -21,7 +21,7 @@
     "production": {
       "environment": "production",
       "developmentClient": false,
-      "autoIncrement": false,
+      "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"
       },
@@ -32,9 +32,7 @@
   },
   "submit": {
     "production": {
-      "ios": {
-        "ascAppId": "REPLACE_WITH_APP_STORE_CONNECT_APP_ID"
-      }
+      "ios": {}
     }
   }
 }

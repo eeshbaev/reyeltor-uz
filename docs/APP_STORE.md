@@ -1,11 +1,11 @@
 # App Store submission
 
-Bundle ID `uz.reyeltor.app`. Version 1.5.0 (iOS build number 1; raise it for every upload).
+Bundle ID `uz.reyeltor.app`. Version 1.5.0 (EAS raises the iOS build number on every production build).
 
 ## One-time setup (your Mac)
 1. Apple Developer → Identifiers: App ID `uz.reyeltor.app` (Push Notifications on).
 2. App Store Connect → Apps → New App: iOS, name Reyeltor-uz, bundle ID above, SKU `reyeltor-uz`.
-   Copy the numeric Apple ID (App Information) into `eas.json` → `submit.production.ios.ascAppId`.
+   (Optional) EAS finds the app by bundle ID; or put its numeric Apple ID into `eas.json` → `submit.production.ios.ascAppId`.
 3. `npx eas-cli build -p ios --profile production` (sign in with the Apple account; let EAS manage credentials).
 4. `npx eas-cli submit -p ios --latest`, then test in TestFlight on a real iPhone (and an iPad).
 5. Fill the listing (below), pick the build, submit for review.
