@@ -111,6 +111,8 @@ function districtShapes(): Map<string, DistrictShape> {
     (collection) => (collection as unknown as GeoJSON.FeatureCollection<GeoJSON.Polygon, { name: string }>).features ?? [],
   );
   for (const feature of features) {
+    // A city's main outline comes first; its separate pieces (exclaves) share the name.
+    if (map.has(feature.properties.name)) continue;
     const ring = feature.geometry.coordinates[0];
     let minLng = Infinity;
     let minLat = Infinity;

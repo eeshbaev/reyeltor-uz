@@ -111,6 +111,18 @@
    "lng": 72.34138
   },
   {
+   "name": "Bogʻieram mahallasi",
+   "kind": "mahalla",
+   "lat": 40.70924,
+   "lng": 72.36437
+  },
+  {
+   "name": "Bogʻishamol mahallasi",
+   "kind": "mahalla",
+   "lat": 40.70905,
+   "lng": 72.42402
+  },
+  {
    "name": "Boʻston mahallasi",
    "kind": "mahalla",
    "lat": 40.76917,
@@ -121,6 +133,12 @@
    "kind": "mahalla",
    "lat": 40.81227,
    "lng": 72.34096
+  },
+  {
+   "name": "Buyuk ipak yoʻli mahallasi",
+   "kind": "mahalla",
+   "lat": 40.70939,
+   "lng": 72.39792
   },
   {
    "name": "Buyuk Turon mahallasi",
@@ -235,6 +253,12 @@
    "kind": "mahalla",
    "lat": 40.79117,
    "lng": 72.32581
+  },
+  {
+   "name": "Maʻrifat mahallasi",
+   "kind": "mahalla",
+   "lat": 40.80482,
+   "lng": 72.38038
   },
   {
    "name": "Maorif mahallasi",
@@ -565,6 +589,12 @@
    "kind": "mahalla",
    "lat": 40.75665,
    "lng": 72.35477
+  },
+  {
+   "name": "Бывший автомобильный рынок",
+   "kind": "residential",
+   "lat": 40.7144,
+   "lng": 72.3763
   }
  ]
 }
