@@ -74,6 +74,7 @@ export function DistrictLabelsOverlay({
               background: frame.background,
               boxShadow: '0 2px 10px rgba(15, 23, 42, 0.14)',
               textAlign: 'center',
+              fontFamily: 'Inter_600SemiBold, Inter, system-ui, -apple-system, sans-serif',
             }}
           >
             <div

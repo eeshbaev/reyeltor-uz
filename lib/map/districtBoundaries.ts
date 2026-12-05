@@ -78,6 +78,9 @@ const OTHER_CITY_COLLECTIONS = [
 ] as unknown as RawCollection[];
 const OTHER_CITY_FEATURES = OTHER_CITY_COLLECTIONS.flatMap((collection) => collection.features ?? []);
 
+/** Regional city outlines: the basemap already prints the city name, so no extra badge. */
+const CITY_OUTLINE_NAMES = new Set(OTHER_CITY_FEATURES.filter((f) => f.properties.tier === 'city').map((f) => f.properties.name));
+
 const CITY_FEATURES = [
   ...(rawCityDistricts as RawCollection).features.map((f) => withLabel(f, 'city')),
   ...OTHER_CITY_FEATURES.filter((f) => f.properties.tier === 'city').map((f) => withLabel(f, 'city')),
@@ -179,7 +182,7 @@ export function getDistrictLabelPoints(
   const collection = getDistrictCollection(coverage);
   return {
     type: 'FeatureCollection',
-    features: collection.features.map((f) => {
+    features: collection.features.filter((f) => !CITY_OUTLINE_NAMES.has(f.properties.name)).map((f) => {
       const name = f.properties.name;
       const detail = detailForDistrict(name);
       const showMarket = detail != null && f.properties.tier === 'city';

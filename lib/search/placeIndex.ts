@@ -1,9 +1,11 @@
 import { CITIES, CITY_IDS, cityAtPoint, type CityId } from '@/lib/cities';
 import { areasForCity } from '@/lib/cities/areas';
 import { findDistrictAtPoint, getDistrictCenter } from '@/lib/map/districtBoundaries';
+import { isInsidePolygon } from '@/lib/map/polygon';
 import { TASHKENT_MAP_LANDMARKS } from '@/lib/map/tashkentMapLandmarks';
 import { ALL_POIS } from '@/lib/neighborhood/pois';
 import { matchScore, prepareName, type PreparedName } from '@/lib/search/placeMatch';
+import type { MapAreaPolygon } from '@/types';
 
 /**
  * Every named place the app knows, in all covered cities: cities, districts, mahallas / kvartals /
@@ -188,4 +190,28 @@ export function zoomForPlace(kind: PlaceKind): number {
   if (kind === 'district') return 13.5;
   if (kind === 'area') return 15;
   return 16;
+}
+
+/** What a pen-drawn area covers: its districts, and the mahallas / kvartals / massivs and metro inside it. */
+export function placesInsideArea(area: MapAreaPolygon): { districts: string[]; areas: Place[]; metro: Place[] } {
+  const strip = ({ prepared: _prepared, ...rest }: IndexedPlace): Place => rest;
+  const inside = index().filter(
+    (p) => (p.kind === 'area' || p.kind === 'metro') && isInsidePolygon(area, p.lat, p.lng),
+  );
+  const districts = new Set<string>();
+  const probe = [...area.points, ...inside.map((p) => ({ lat: p.lat, lng: p.lng }))];
+  if (area.points.length) {
+    const lat = area.points.reduce((a, p) => a + p.lat, 0) / area.points.length;
+    const lng = area.points.reduce((a, p) => a + p.lng, 0) / area.points.length;
+    probe.push({ lat, lng });
+  }
+  for (const p of probe) {
+    const d = findDistrictAtPoint(p.lng, p.lat);
+    if (d) districts.add(d);
+  }
+  return {
+    districts: [...districts].sort((a, b) => a.localeCompare(b)),
+    areas: inside.filter((p) => p.kind === 'area').map(strip).sort((a, b) => a.name.localeCompare(b.name)),
+    metro: inside.filter((p) => p.kind === 'metro').map(strip),
+  };
 }

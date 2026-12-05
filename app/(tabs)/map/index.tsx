@@ -12,6 +12,7 @@ import { ListingDetailSheet, type ListingDetailSheetRef } from '@/components/lis
 import { CityButton } from '@/components/map/CityButton';
 import { CurrencyToggle } from '@/components/map/CurrencyToggle';
 import { DrawAreaButton } from '@/components/map/DrawAreaButton';
+import { DrawnAreaPlaces } from '@/components/map/DrawnAreaPlaces';
 import { FilterButton } from '@/components/map/FilterButton';
 import { FilterSheet } from '@/components/map/FilterSheet';
 import { FIRST_LISTER_THRESHOLD, FirstListerInvite } from '@/components/map/FirstListerInvite';
@@ -187,6 +188,9 @@ export default function MapScreen() {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs per focus request only
   }, [focusVersion, consumeFocus]);
+
+  // After drawing with the pen, list the districts / mahallas / kvartals / massivs the shape covers.
+  const [showDrawnPlaces, setShowDrawnPlaces] = useState(false);
 
   // A place picked in the search: go there (switching city if needed) and say where we are.
   const [placeFlash, setPlaceFlash] = useState<Place | AddressPlace | null>(null);
@@ -441,6 +445,7 @@ export default function MapScreen() {
     (area: MapAreaPolygon) => {
       setDrawMode(false);
       setDrawArea(area);
+      setShowDrawnPlaces(true);
       mapRef.current?.flyToArea(area);
 
       const nextFilters = buildFiltersForMapArea(filters, area);
@@ -582,6 +587,12 @@ export default function MapScreen() {
               </Pressable>
             ) : null}
           </FrostedView>
+        </View>
+      ) : null}
+
+      {showDrawnPlaces && filters.mapArea && !placeFlash && !mapChromeHidden && !drawMode ? (
+        <View style={[styles.postCard, { top: controlsTop + 100 }]} pointerEvents="box-none">
+          <DrawnAreaPlaces area={filters.mapArea} onPick={handlePlacePick} onClose={() => setShowDrawnPlaces(false)} />
         </View>
       ) : null}
 

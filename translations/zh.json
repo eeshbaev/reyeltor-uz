@@ -48,7 +48,8 @@
       "networkError": "网络错误",
       "ok": "好",
       "undo": "撤销",
-      "clear": "清除"
+      "clear": "清除",
+      "close": "关闭"
     },
     "map": {
       "filters": "筛选",
@@ -1363,7 +1364,10 @@
         "market": "市场 / 商店",
         "park": "公园",
         "address": "地址"
-      }
+      },
+      "insideDistricts": "位于{{names}}",
+      "insideTitle": "此区域内",
+      "insideAreas": "包含 {{count}} 个街区"
     }
   }
 }

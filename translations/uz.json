@@ -48,7 +48,8 @@
       "networkError": "Ulanish Yoʻq. Internetni Tekshiring va Qayta Urinib Koʻring.",
       "ok": "OK",
       "undo": "Bekor qilish",
-      "clear": "Tozalash"
+      "clear": "Tozalash",
+      "close": "Yopish"
     },
     "map": {
       "filters": "Filtrlar",
@@ -1365,7 +1366,10 @@
         "market": "Bozor / doʻkon",
         "park": "Bogʻ",
         "address": "Manzil"
-      }
+      },
+      "insideDistricts": "{{names}} hududida",
+      "insideTitle": "Shu hududda",
+      "insideAreas": "Ichida {{count}} ta mahalla va mavze"
     }
   }
 }

@@ -48,7 +48,8 @@
       "networkError": "Ağ Hatası",
       "ok": "Tamam",
       "undo": "Geri al",
-      "clear": "Temizle"
+      "clear": "Temizle",
+      "close": "Kapat"
     },
     "map": {
       "filters": "Filtreler",
@@ -1365,7 +1366,10 @@
         "market": "Pazar / mağaza",
         "park": "Park",
         "address": "Adres"
-      }
+      },
+      "insideDistricts": "{{names}} içinde",
+      "insideTitle": "Bu alanda",
+      "insideAreas": "İçinde {{count}} mahalle ve semt"
     }
   }
 }

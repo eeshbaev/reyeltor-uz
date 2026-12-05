@@ -22,9 +22,11 @@ const COVERED_CITY_SOURCE_ID = 'covered-city-outlines';
 const COVERED_CITY_LINE_LAYER_ID = 'covered-city-line';
 const AREA_SOURCE_ID = 'city-areas';
 const AREA_LABEL_LAYER_ID = 'city-area-labels';
+const AREA_DOT_LAYER_ID = 'city-area-dots';
 
 const ALL_LAYER_IDS = [
   AREA_LABEL_LAYER_ID,
+  AREA_DOT_LAYER_ID,
   COVERED_CITY_LINE_LAYER_ID,
   COUNTRY_LINE_LAYER_ID,
   COUNTRY_FILL_LAYER_ID,
@@ -131,22 +133,39 @@ function addAreaLabels(map: MapLibreMap) {
     const font = (withFont?.layout as Record<string, unknown> | undefined)?.['text-font'] as string[] | undefined;
     if (!font) return;
     map.addSource(AREA_SOURCE_ID, { type: 'geojson', data: allAreaPoints() });
+    // A small dot marks where each mahalla / kvartal / massiv is; the name sits just above it.
+    map.addLayer({
+      id: AREA_DOT_LAYER_ID,
+      type: 'circle',
+      source: AREA_SOURCE_ID,
+      minzoom: 12.5,
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 12.5, 2, 16, 4],
+        'circle-color': '#1d4ed8',
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 1,
+        'circle-opacity': 0.85,
+      },
+    });
     map.addLayer({
       id: AREA_LABEL_LAYER_ID,
       type: 'symbol',
       source: AREA_SOURCE_ID,
-      minzoom: 13.5,
+      minzoom: 12.5,
       layout: {
         'text-field': ['get', 'name'],
         'text-font': font,
-        'text-size': ['interpolate', ['linear'], ['zoom'], 13.5, 10, 16, 13],
-        'text-max-width': 7,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 12.5, 10, 16, 13],
+        'text-max-width': 8,
+        'text-anchor': 'bottom',
+        'text-offset': [0, -0.4],
         'text-allow-overlap': false,
+        'text-optional': true,
       },
       paint: {
         'text-color': '#1e3a8a',
-        'text-halo-color': 'rgba(255,255,255,0.9)',
-        'text-halo-width': 1.4,
+        'text-halo-color': 'rgba(255,255,255,0.95)',
+        'text-halo-width': 1.6,
       },
     });
   } catch {

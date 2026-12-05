@@ -48,7 +48,8 @@
       "networkError": "No connection. Check your internet and try again.",
       "ok": "OK",
       "undo": "Undo",
-      "clear": "Clear"
+      "clear": "Clear",
+      "close": "Close"
     },
     "map": {
       "filters": "Filters",
@@ -1365,7 +1366,10 @@
         "market": "Market / shop",
         "park": "Park",
         "address": "Address"
-      }
+      },
+      "insideDistricts": "In {{names}}",
+      "insideTitle": "In this area",
+      "insideAreas": "{{count}} mahallas and neighbourhoods inside"
     }
   }
 }
