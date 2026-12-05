@@ -93,6 +93,7 @@ const RELATION_OVERRIDES = {
   samarkand: { Samarqand: 15589846 }, // "Samarqand shahri", level 6, 78 km2 in OpenStreetMap
   nukus: { Nukus: 7284021, "Boʻzatov": 10041797, "Qanliqoʻl": 2094502 },
   termez: { Termiz: 15352026 },
+  andijan: { Andijon: 15534510 }, // "Andijon shahri", level 6, 47 km2 (the outline had a 39 km2 older shape)
 };
 
 async function nominatimWay(id) {
