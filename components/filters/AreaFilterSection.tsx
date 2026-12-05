@@ -6,11 +6,11 @@ import { FilterSection } from '@/components/filters/FilterSection';
 import { areasForCity } from '@/lib/cities/areas';
 import { radius } from '@/lib/design/radius';
 import { typeSize } from '@/lib/design/typography';
+import { matchScore, prepareName } from '@/lib/search/placeMatch';
 import { spacing, useTheme } from '@/lib/theme';
 import type { ListingFilters } from '@/types';
 
 const MAX_SUGGESTIONS = 8;
-const fold = (v: string) => v.toLowerCase().replace(/[ʻʼ'‘’`´]/g, '').replace(/\s+/g, ' ').trim();
 
 interface AreaFilterSectionProps {
   filters: ListingFilters;
@@ -28,11 +28,13 @@ export function AreaFilterSection({ filters, onChange, activeColor, activeTextCo
   const selected = filters.areas ?? [];
 
   const matches = useMemo(() => {
-    const needle = fold(query);
-    if (!needle) return all.slice(0, MAX_SUGGESTIONS);
+    const q = prepareName(query);
+    if (q.tokens.length === 0) return all.slice(0, MAX_SUGGESTIONS);
     return all
-      .filter((a) => fold(a.name).includes(needle))
-      .sort((a, b) => Number(fold(b.name).startsWith(needle)) - Number(fold(a.name).startsWith(needle)))
+      .map((a) => ({ a, score: matchScore(q, prepareName(a.name)) }))
+      .filter((x) => x.score > 0)
+      .sort((x, y) => y.score - x.score)
+      .map((x) => x.a)
       .slice(0, MAX_SUGGESTIONS);
   }, [all, query]);
 

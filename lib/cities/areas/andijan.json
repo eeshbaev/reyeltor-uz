@@ -3,6 +3,48 @@
  "source": "mahalla",
  "areas": [
   {
+   "name": "1-kichik daha",
+   "kind": "place",
+   "lat": 40.74643,
+   "lng": 72.33393
+  },
+  {
+   "name": "2-kichik daha",
+   "kind": "place",
+   "lat": 40.74752,
+   "lng": 72.34309
+  },
+  {
+   "name": "3-kichik daha",
+   "kind": "place",
+   "lat": 40.7469,
+   "lng": 72.35713
+  },
+  {
+   "name": "4-kichik daha",
+   "kind": "place",
+   "lat": 40.75284,
+   "lng": 72.34202
+  },
+  {
+   "name": "5-kichik daha",
+   "kind": "place",
+   "lat": 40.74143,
+   "lng": 72.32884
+  },
+  {
+   "name": "6-kichik daha",
+   "kind": "place",
+   "lat": 40.75255,
+   "lng": 72.34894
+  },
+  {
+   "name": "7-kichik daha",
+   "kind": "place",
+   "lat": 40.75474,
+   "lng": 72.34768
+  },
+  {
    "name": "Ahmad Yassaviy mahallasi",
    "kind": "mahalla",
    "lat": 40.76352,
@@ -49,6 +91,12 @@
    "kind": "mahalla",
    "lat": 40.78208,
    "lng": 72.34299
+  },
+  {
+   "name": "Bo'ston daxasi",
+   "kind": "place",
+   "lat": 40.77066,
+   "lng": 72.38012
   },
   {
    "name": "Bobosaddin mahallasi",
@@ -165,10 +213,10 @@
    "lng": 72.36509
   },
   {
-   "name": "Islomobod mahallasi",
-   "kind": "mahalla",
-   "lat": 40.75491,
-   "lng": 72.376
+   "name": "Islomobod",
+   "kind": "place",
+   "lat": 40.73376,
+   "lng": 72.3846
   },
   {
    "name": "Jumabozor mahallasi",
@@ -321,6 +369,12 @@
    "lng": 72.36234
   },
   {
+   "name": "Qoʻshariq daxasi",
+   "kind": "place",
+   "lat": 40.81368,
+   "lng": 72.33705
+  },
+  {
    "name": "Qoratut mahallasi",
    "kind": "mahalla",
    "lat": 40.74143,
@@ -367,6 +421,12 @@
    "kind": "mahalla",
    "lat": 40.80712,
    "lng": 72.33737
+  },
+  {
+   "name": "Shimoliy kichik nohiya",
+   "kind": "place",
+   "lat": 40.8054,
+   "lng": 72.33719
   },
   {
    "name": "Shodlik mahallasi",

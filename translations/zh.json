@@ -47,7 +47,8 @@
       "showMore": "显示更多",
       "networkError": "网络错误",
       "ok": "好",
-      "undo": "撤销"
+      "undo": "撤销",
+      "clear": "清除"
     },
     "map": {
       "filters": "筛选",
@@ -1341,6 +1342,28 @@
     },
     "brand": {
       "tagline": "乌兹别克斯坦房产"
+    },
+    "placeSearch": {
+      "open": "查找地点",
+      "placeholder": "街区、小区、地铁、地标或街道",
+      "hint": "输入{{city}}或其他城市的任意区、街区、小区、地铁站、学校、市场或街道。俄文和乌兹别克文拼写均可。",
+      "districts": "区",
+      "areas": "街区（{{count}}）",
+      "streets": "街道和地址",
+      "nothing": "未找到。请换一种拼写或输入附近的地标。",
+      "onlyHere": "只看这里的房源",
+      "kind": {
+        "city": "城市",
+        "district": "区",
+        "area": "街区",
+        "metro": "地铁",
+        "landmark": "地标",
+        "school": "学校 / 幼儿园",
+        "health": "医院 / 诊所",
+        "market": "市场 / 商店",
+        "park": "公园",
+        "address": "地址"
+      }
     }
   }
 }

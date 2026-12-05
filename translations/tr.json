@@ -47,7 +47,8 @@
       "showMore": "Daha Fazla Göster",
       "networkError": "Ağ Hatası",
       "ok": "Tamam",
-      "undo": "Geri al"
+      "undo": "Geri al",
+      "clear": "Temizle"
     },
     "map": {
       "filters": "Filtreler",
@@ -1343,6 +1344,28 @@
     },
     "brand": {
       "tagline": "Özbekistan'da gayrimenkul"
+    },
+    "placeSearch": {
+      "open": "Yer bul",
+      "placeholder": "Mahalle, blok, metro, simge yapı veya sokak",
+      "hint": "{{city}} veya başka bir şehirde herhangi bir ilçe, mahalle, blok, metro istasyonu, okul, pazar ya da sokak yazın. Rusça ve Özbekçe yazım da çalışır.",
+      "districts": "İlçeler",
+      "areas": "Mahalleler ve semtler ({{count}})",
+      "streets": "Sokaklar ve adresler",
+      "nothing": "Sonuç yok. Başka bir yazım ya da yakındaki bir simge yapı deneyin.",
+      "onlyHere": "Yalnızca buradaki ilanları göster",
+      "kind": {
+        "city": "Şehir",
+        "district": "İlçe",
+        "area": "Mahalle / semt",
+        "metro": "Metro",
+        "landmark": "Simge yapı",
+        "school": "Okul / anaokulu",
+        "health": "Hastane / klinik",
+        "market": "Pazar / mağaza",
+        "park": "Park",
+        "address": "Adres"
+      }
     }
   }
 }

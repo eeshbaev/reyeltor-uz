@@ -14,6 +14,7 @@ import rawUrgench from '@/lib/cities/boundaries/urgench.json';
 import rawUzbekistan from '@/lib/cities/boundaries/uzbekistan.json';
 import type { MapCoverage } from '@/lib/constants';
 import { isInsidePolygon } from '@/lib/map/polygon';
+import { matchScore, prepareName } from '@/lib/search/placeMatch';
 import type { MapAreaPolygon } from '@/types';
 
 export type BoundaryTier = 'city' | 'region';
@@ -118,7 +119,17 @@ export function filterDistricts(query: string, city?: CityId): string[] {
   const normalized = foldApostrophes(query.trim());
   if (!normalized) return [];
   const pool = city ? districtsForCity(city) : ALL_DISTRICTS;
-  return pool.filter((district) => foldApostrophes(district).includes(normalized)).slice(0, 8);
+  // Russian and other spellings too ("Юнусабад", "Chilanzar").
+  const q = prepareName(query);
+  return pool
+    .map((district) => ({
+      district,
+      score: foldApostrophes(district).includes(normalized) ? 100 : matchScore(q, prepareName(district)),
+    }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.district)
+    .slice(0, 8);
 }
 
 const CITY_TIER_NAMES = new Set<string>(CITY_IDS.flatMap((id) => [...CITIES[id].cityDistricts]));

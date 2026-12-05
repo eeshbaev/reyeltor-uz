@@ -1,10 +1,10 @@
-import { DEFAULT_CITY, isInCityRegion, type CityId } from '@/lib/cities';
+import { DEFAULT_CITY, type CityId } from '@/lib/cities';
 import { areasForCity } from '@/lib/cities/areas';
 import { filterDistricts } from '@/lib/map/districtBoundaries';
 import { forwardGeocode } from '@/lib/map/forwardGeocode';
 import type { GeocodeSuggestionKind } from '@/lib/map/geocodeKind';
-import { searchPoiSuggestions } from '@/lib/map/poiSearch';
-import { filterMetroStations } from '@/lib/map/tashkentMetroStations';
+import { searchPlaces } from '@/lib/search/placeIndex';
+import { matchScore, prepareName } from '@/lib/search/placeMatch';
 
 export type LocationSuggestionKind = 'district' | GeocodeSuggestionKind;
 
@@ -41,13 +41,13 @@ export async function searchLocationSuggestions(
   }));
 
   // Mahallas and named neighbourhoods of the regional cities (OpenStreetMap): typing one moves the map there.
-  const fold = (v: string) => v.toLowerCase().replace(/[ʻʼ'‘’`´]/g, '').replace(/\s+/g, ' ').trim();
-  const needle = fold(trimmed);
+  const q = prepareName(trimmed);
   const areaMatches: LocationSuggestion[] =
-    needle.length >= 2
+    trimmed.length >= 2 && q.tokens.length > 0
       ? areasForCity(city)
-          .filter((a) => fold(a.name).includes(needle))
-          .sort((a, b) => Number(fold(b.name).startsWith(needle)) - Number(fold(a.name).startsWith(needle)))
+          .map((a) => ({ ...a, score: matchScore(q, prepareName(a.name)) }))
+          .filter((a) => a.score > 0)
+          .sort((a, b) => b.score - a.score)
           .slice(0, 4)
           .map((a) => ({
             id: `area-${city}-${a.name}`,
@@ -63,24 +63,18 @@ export async function searchLocationSuggestions(
     return [...districtMatches, ...areaMatches];
   }
 
-  // Only Tashkent has a metro.
-  const metroMatches = (city === 'tashkent' ? filterMetroStations(trimmed, language, 2) : []).map((station) => ({
-    id: station.id,
-    kind: 'metro' as const,
-    label: language.startsWith('uz') ? station.nameUz : station.name,
-    subtitle: 'metro',
-    lat: station.lat,
-    lng: station.lng,
-  }));
-
-  const poiMatches = searchPoiSuggestions(trimmed, language, 2, (lat, lng) => isInCityRegion(city, lat, lng)).map((poi) => ({
-    id: poi.id,
-    kind: poi.kind,
-    label: poi.label,
-    subtitle: poi.kind,
-    lat: poi.lat,
-    lng: poi.lng,
-  }));
+  // Metro, schools, clinics, markets, parks and sights, any spelling (Russian or Uzbek).
+  const placeMatches: LocationSuggestion[] = searchPlaces(trimmed, city, 40)
+    .filter((p) => p.city === city && p.kind !== 'city' && p.kind !== 'district' && p.kind !== 'area')
+    .slice(0, 4)
+    .map((p) => ({
+      id: p.id,
+      kind: p.kind === 'metro' ? ('metro' as const) : p.kind === 'market' ? ('mall' as const) : ('landmark' as const),
+      label: p.name,
+      subtitle: p.kind,
+      lat: p.lat,
+      lng: p.lng,
+    }));
 
   const addresses = await forwardGeocode(trimmed, language, city);
   const addressMatches: LocationSuggestion[] = addresses.map((item) => ({
@@ -95,7 +89,7 @@ export async function searchLocationSuggestions(
   const seen = new Set<string>();
   const merged: LocationSuggestion[] = [];
 
-  for (const item of [...districtMatches, ...areaMatches, ...metroMatches, ...poiMatches, ...addressMatches]) {
+  for (const item of [...districtMatches, ...areaMatches, ...placeMatches, ...addressMatches]) {
     const key = `${item.kind}:${item.label.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);

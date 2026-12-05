@@ -31,5 +31,7 @@ export function nearestArea(
       bestDistance = d;
     }
   }
-  return best && bestDistance <= MAX_DISTANCE_M[source] ? best.name : null;
+  // Official mahallas are small; kvartals, massivs and named neighbourhoods reach further.
+  const limit = best?.kind === 'mahalla' ? MAX_DISTANCE_M.mahalla : MAX_DISTANCE_M[source === 'mahalla' ? 'named' : source];
+  return best && bestDistance <= limit ? best.name : null;
 }

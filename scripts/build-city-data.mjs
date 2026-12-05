@@ -471,7 +471,15 @@ function pointInRing(lng, lat, ring) {
   return inside;
 }
 
+/** Tashkent has no outline file of its own: its district polygons are the city. */
+function tashkentRings() {
+  const geo = JSON.parse(readFileSync(join(ROOT, 'lib/map/tashkent-districts.geojson'), 'utf8'));
+  return geo.features.map((f) => (f.geometry.type === 'Polygon' ? f.geometry.coordinates[0] : f.geometry.coordinates[0][0]));
+}
+const TASHKENT_BBOX = '41.13,69.08,41.45,69.48';
+
 function cityRings(cityId) {
+  if (cityId === 'tashkent') return tashkentRings();
   const geo = JSON.parse(readFileSync(join(ROOT, `lib/cities/boundaries/${cityId}.json`), 'utf8'));
   const rings = [];
   for (const f of geo.features.filter((x) => x.properties.tier === 'city')) {
@@ -493,7 +501,7 @@ const normName = (n) => n.toLowerCase().normalize('NFC').replace(/[ʻʼ'‘’`�
  * Written to lib/cities/areas/<city>.json as name + centre point.
  */
 async function buildAreas(cityId) {
-  const B = cityBbox(cityId);
+  const B = cityId === 'tashkent' ? TASHKENT_BBOX : cityBbox(cityId);
   console.log(`\n${cityId}: areas (bbox ${B})`);
   const rings = cityRings(cityId);
   const inside = (c) => !!c && rings.some((r) => pointInRing(c.lng, c.lat, r));
@@ -517,15 +525,10 @@ async function buildAreas(cityId) {
       .map((e) => ({ name: areaName(e.tags ?? {}), kind, c: centerOf(e) }))
       .filter((a) => a.name && inside(a.c));
   const mahallas = toAreas(admin, 'mahalla');
-  let source;
-  let areas;
-  if (mahallas.length >= 20) {
-    source = 'mahalla';
-    areas = mahallas;
-  } else {
-    source = 'named';
-    areas = [...toAreas(places, 'place'), ...toAreas(residential, 'residential')];
-  }
+  // Official mahallas where OpenStreetMap has them, plus the kvartals, massivs and named
+  // neighbourhoods people actually say ("Chilonzor 9-kvartal", "Qoraqamish"), which are not mahallas.
+  const source = mahallas.length >= 20 ? 'mahalla' : 'named';
+  const areas = [...mahallas, ...toAreas(places, 'place'), ...toAreas(residential, 'residential')];
   const seen = new Set();
   const out = [];
   for (const a of areas.sort((x, y) => x.name.localeCompare(y.name))) {
@@ -542,10 +545,10 @@ async function buildAreas(cityId) {
 }
 
 async function runAreas(only) {
-  const ids = only ? [only] : Object.keys(CITIES);
+  const ids = only ? [only] : ['tashkent', ...Object.keys(CITIES)];
   const summary = [];
   for (const id of ids) {
-    if (!CITIES[id]) throw new Error(`Unknown city "${id}"`);
+    if (!CITIES[id] && id !== 'tashkent') throw new Error(`Unknown city "${id}"`);
     try {
       summary.push(await buildAreas(id));
     } catch (error) {
@@ -585,6 +588,14 @@ async function runOutlines(only) {
   const hints = {
     samarkand: 'Samarqand|Samarkand|Самарканд|Самарқанд',
     nukus: 'Nukus|Нукус|Нүкис',
+    bukhara: 'Buxoro|Bukhara|Бухара|Бухоро',
+    namangan: 'Namangan|Наманган',
+    andijan: 'Andijon|Andijan|Андижан|Андижон',
+    fergana: 'Fargʻona|Farg.ona|Fergana|Фергана|Фарғона',
+    qarshi: 'Qarshi|Karshi|Карши|Қарши',
+    navoi: 'Navoiy|Navoi|Навои|Навоий',
+    termez: 'Termiz|Termez|Термез|Термиз',
+    urgench: 'Urganch|Urgench|Ургенч|Урганч',
   };
   const ids = only ? [only] : Object.keys(hints);
   for (const id of ids) {

@@ -93,16 +93,28 @@
    "lng": 71.72821
   },
   {
-   "name": "Doʻstlik mahallasi",
-   "kind": "mahalla",
-   "lat": 40.36934,
-   "lng": 71.7861
+   "name": "DAEWOO Textile Ferghana(корейское общежитие)",
+   "kind": "residential",
+   "lat": 40.4365,
+   "lng": 71.75171
+  },
+  {
+   "name": "Do'stlik",
+   "kind": "place",
+   "lat": 40.43913,
+   "lng": 71.76724
   },
   {
    "name": "Fargʻona mahallasi",
    "kind": "mahalla",
    "lat": 40.37332,
    "lng": 71.79586
+  },
+  {
+   "name": "Fargona Eko Shahar",
+   "kind": "place",
+   "lat": 40.37202,
+   "lng": 71.72779
   },
   {
    "name": "Furqat mahallasi",
@@ -285,6 +297,12 @@
    "lng": 71.79413
   },
   {
+   "name": "Oxunboboyev massivi",
+   "kind": "place",
+   "lat": 40.36028,
+   "lng": 71.84618
+  },
+  {
    "name": "Oybek mahallasi",
    "kind": "mahalla",
    "lat": 40.38946,
@@ -301,6 +319,18 @@
    "kind": "mahalla",
    "lat": 40.43826,
    "lng": 71.79324
+  },
+  {
+   "name": "Qodiriy massivi",
+   "kind": "place",
+   "lat": 40.35954,
+   "lng": 71.84521
+  },
+  {
+   "name": "Sadvinsavxoʻz kvartali",
+   "kind": "place",
+   "lat": 40.35089,
+   "lng": 71.77916
   },
   {
    "name": "Shakarkishlak mahallasi",
@@ -375,6 +405,12 @@
    "lng": 71.7563
   },
   {
+   "name": "Tarona kochasi",
+   "kind": "residential",
+   "lat": 40.37026,
+   "lng": 71.80738
+  },
+  {
    "name": "Tinchlik mahallasi",
    "kind": "mahalla",
    "lat": 40.36203,
@@ -427,6 +463,42 @@
    "kind": "mahalla",
    "lat": 40.38092,
    "lng": 71.81649
+  },
+  {
+   "name": "Ватный",
+   "kind": "place",
+   "lat": 40.3806,
+   "lng": 71.80923
+  },
+  {
+   "name": "Конечка",
+   "kind": "place",
+   "lat": 40.44743,
+   "lng": 71.76157
+  },
+  {
+   "name": "Пеликаны",
+   "kind": "place",
+   "lat": 40.43048,
+   "lng": 71.75487
+  },
+  {
+   "name": "Фрунзенский массив",
+   "kind": "residential",
+   "lat": 40.36364,
+   "lng": 71.77846
+  },
+  {
+   "name": "Широтка",
+   "kind": "place",
+   "lat": 40.43204,
+   "lng": 71.76589
+  },
+  {
+   "name": "Шодлик",
+   "kind": "place",
+   "lat": 40.43923,
+   "lng": 71.75438
   }
  ]
 }

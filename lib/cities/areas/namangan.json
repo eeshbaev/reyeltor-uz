@@ -3,6 +3,66 @@
  "source": "mahalla",
  "areas": [
   {
+   "name": "1- городская многопрофильная больница",
+   "kind": "place",
+   "lat": 41.00023,
+   "lng": 71.58893
+  },
+  {
+   "name": "1-kichik nohiya",
+   "kind": "place",
+   "lat": 41.00477,
+   "lng": 71.58837
+  },
+  {
+   "name": "1-городской родильный комплекс",
+   "kind": "place",
+   "lat": 40.99866,
+   "lng": 71.59142
+  },
+  {
+   "name": "2-kichik nohiya",
+   "kind": "place",
+   "lat": 40.99877,
+   "lng": 71.58907
+  },
+  {
+   "name": "3-kichik nohiya",
+   "kind": "place",
+   "lat": 41.00376,
+   "lng": 71.60365
+  },
+  {
+   "name": "4-kichik nohiya",
+   "kind": "place",
+   "lat": 40.99386,
+   "lng": 71.60421
+  },
+  {
+   "name": "5-kichik nohiya",
+   "kind": "place",
+   "lat": 40.99735,
+   "lng": 71.60093
+  },
+  {
+   "name": "5A kichik nohiya",
+   "kind": "place",
+   "lat": 40.99745,
+   "lng": 71.60835
+  },
+  {
+   "name": "6-kichik nohiya",
+   "kind": "place",
+   "lat": 40.99712,
+   "lng": 71.61644
+  },
+  {
+   "name": "7-kichik nohiya",
+   "kind": "place",
+   "lat": 41.00965,
+   "lng": 71.61769
+  },
+  {
    "name": "Abu Rayhon Beruniy mahallasi",
    "kind": "mahalla",
    "lat": 41.00691,
@@ -127,6 +187,12 @@
    "kind": "mahalla",
    "lat": 40.99648,
    "lng": 71.61822
+  },
+  {
+   "name": "Davlatobod tumani",
+   "kind": "place",
+   "lat": 41.00223,
+   "lng": 71.60902
   },
   {
    "name": "Diyor mahallasi",
@@ -345,6 +411,12 @@
    "lng": 71.62363
   },
   {
+   "name": "Namangan Square",
+   "kind": "residential",
+   "lat": 40.99575,
+   "lng": 71.578
+  },
+  {
    "name": "Navbahor mahallasi",
    "kind": "mahalla",
    "lat": 41.00712,
@@ -355,6 +427,12 @@
    "kind": "mahalla",
    "lat": 41.0311,
    "lng": 71.58211
+  },
+  {
+   "name": "№34 bolalar bog'chasi",
+   "kind": "place",
+   "lat": 40.99281,
+   "lng": 71.60813
   },
   {
    "name": "Nurafshon mahallasi",
@@ -591,6 +669,12 @@
    "lng": 71.60093
   },
   {
+   "name": "UY",
+   "kind": "residential",
+   "lat": 41.03207,
+   "lng": 71.73082
+  },
+  {
    "name": "Xalqlar Doʻstligi mahallasi",
    "kind": "mahalla",
    "lat": 40.99386,
@@ -613,6 +697,12 @@
    "kind": "mahalla",
    "lat": 40.97094,
    "lng": 71.67943
+  },
+  {
+   "name": "Yangi Namangan tumani",
+   "kind": "place",
+   "lat": 41.03415,
+   "lng": 71.63436
   },
   {
    "name": "Yangi Qurilish mahallasi",

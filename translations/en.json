@@ -47,7 +47,8 @@
       "showMore": "Show more",
       "networkError": "No connection. Check your internet and try again.",
       "ok": "OK",
-      "undo": "Undo"
+      "undo": "Undo",
+      "clear": "Clear"
     },
     "map": {
       "filters": "Filters",
@@ -1343,6 +1344,28 @@
     },
     "brand": {
       "tagline": "Real estate in Uzbekistan"
+    },
+    "placeSearch": {
+      "open": "Find a place",
+      "placeholder": "Mahalla, kvartal, metro, landmark or street",
+      "hint": "Type any district, mahalla, kvartal, massiv, metro station, school, market or street in {{city}} or another city. Russian and Uzbek spellings both work.",
+      "districts": "Districts",
+      "areas": "Mahallas and neighbourhoods ({{count}})",
+      "streets": "Streets and addresses",
+      "nothing": "Nothing found. Try another spelling or a nearby landmark.",
+      "onlyHere": "Show only listings here",
+      "kind": {
+        "city": "City",
+        "district": "District",
+        "area": "Mahalla / neighbourhood",
+        "metro": "Metro",
+        "landmark": "Landmark",
+        "school": "School / kindergarten",
+        "health": "Clinic / hospital",
+        "market": "Market / shop",
+        "park": "Park",
+        "address": "Address"
+      }
     }
   }
 }

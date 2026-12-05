@@ -47,7 +47,8 @@
       "showMore": "Koʻproq Koʻrsatish",
       "networkError": "Ulanish Yoʻq. Internetni Tekshiring va Qayta Urinib Koʻring.",
       "ok": "OK",
-      "undo": "Bekor qilish"
+      "undo": "Bekor qilish",
+      "clear": "Tozalash"
     },
     "map": {
       "filters": "Filtrlar",
@@ -1343,6 +1344,28 @@
     },
     "brand": {
       "tagline": "Oʻzbekiston koʻchmas mulki"
+    },
+    "placeSearch": {
+      "open": "Joy qidirish",
+      "placeholder": "Mahalla, kvartal, metro, moʻljal yoki koʻcha",
+      "hint": "{{city}} yoki boshqa shahardagi istalgan tuman, mahalla, kvartal, massiv, metro bekati, maktab, bozor yoki koʻchani yozing. Rus va oʻzbek yozuvi ham ishlaydi.",
+      "districts": "Tumanlar",
+      "areas": "Mahallalar va mavzelar ({{count}})",
+      "streets": "Koʻchalar va manzillar",
+      "nothing": "Hech narsa topilmadi. Boshqacha yozib koʻring yoki yaqin moʻljalni kiriting.",
+      "onlyHere": "Faqat shu yerdagi eʼlonlar",
+      "kind": {
+        "city": "Shahar",
+        "district": "Tuman",
+        "area": "Mahalla / mavze",
+        "metro": "Metro",
+        "landmark": "Moʻljal",
+        "school": "Maktab / bogʻcha",
+        "health": "Shifoxona / poliklinika",
+        "market": "Bozor / doʻkon",
+        "park": "Bogʻ",
+        "address": "Manzil"
+      }
     }
   }
 }

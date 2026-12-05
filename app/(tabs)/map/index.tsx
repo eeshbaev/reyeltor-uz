@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import BottomSheet from '@gorhom/bottom-sheet';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -19,6 +20,7 @@ import { MapNoResultsOverlay } from '@/components/map/MapNoResultsOverlay';
 import { MapView, type MapViewRef } from '@/components/map/MapView';
 import { MapZoomControls } from '@/components/map/MapZoomControls';
 import { PenDrawOverlay } from '@/components/map/PenDrawOverlay';
+import { PlaceSearchButton, type AddressPlace } from '@/components/map/PlaceSearch';
 import { SaveSearchControl } from '@/components/savedSearches/SaveSearchControl';
 import { AppText } from '@/components/ui/AppText';
 import { FrostedView } from '@/components/ui/FrostedView';
@@ -40,6 +42,7 @@ import { useSheetOverlay } from '@/lib/hooks/useSheetOverlay';
 import { buildFiltersForMapArea } from '@/lib/map/areaFilter';
 import { mapOverlayTop } from '@/lib/mapChrome';
 import { buildDistrictMarketLabelForCategory } from '@/lib/market/tashkentDistrictMarket';
+import { zoomForPlace, type Place } from '@/lib/search/placeIndex';
 import { DEFAULT_FILTERS, type ListingCategory, type ListingFilters, type ListingType, type MapAreaPolygon } from '@/types';
 
 const INVITE_DISMISSED_KEY = 'reyeltor.firstListerInviteDismissedAt';
@@ -184,6 +187,37 @@ export default function MapScreen() {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs per focus request only
   }, [focusVersion, consumeFocus]);
+
+  // A place picked in the search: go there (switching city if needed) and say where we are.
+  const [placeFlash, setPlaceFlash] = useState<Place | AddressPlace | null>(null);
+  const handlePlacePick = useCallback(
+    (place: Place | AddressPlace) => {
+      detailRef.current?.close();
+      if (place.city !== city) {
+        skipCityFlyRef.current = true;
+        setCity(place.city);
+      }
+      setFocusedListingId(null);
+      mapRef.current?.flyToCoverage({
+        latitude: place.lat,
+        longitude: place.lng,
+        zoom: place.kind === 'address' ? 17 : zoomForPlace(place.kind),
+      });
+      setPlaceFlash(place);
+    },
+    [city, setCity],
+  );
+  useEffect(() => {
+    if (!placeFlash) return;
+    const timer = setTimeout(() => setPlaceFlash(null), 9000);
+    return () => clearTimeout(timer);
+  }, [placeFlash]);
+  const showOnlyHere = useCallback(() => {
+    if (!placeFlash) return;
+    if (placeFlash.kind === 'district') setFilters({ ...filters, districts: [placeFlash.name] });
+    else if (placeFlash.kind === 'area') setFilters({ ...filters, areas: [placeFlash.name] });
+    setPlaceFlash(null);
+  }, [placeFlash, filters, setFilters]);
 
   // Switching city moves the map there (unless a listing in that city is being shown).
   useEffect(() => {
@@ -465,7 +499,10 @@ export default function MapScreen() {
 
       {!mapChromeHidden && !drawMode ? (
         <View style={[styles.cityTop, { top: controlsTop + 4 }]} pointerEvents="box-none">
-          <CityButton city={city} onChange={setCity} />
+          <View style={styles.cityRow}>
+            <CityButton city={city} onChange={setCity} />
+            <PlaceSearchButton city={city} onPick={handlePlacePick} />
+          </View>
         </View>
       ) : null}
 
@@ -525,7 +562,30 @@ export default function MapScreen() {
         </View>
       ) : null}
 
-      {countFlash !== null && !welcomeGoal && !postSuccessVisible && !mapChromeHidden && !drawMode ? (
+      {placeFlash && !mapChromeHidden && !drawMode ? (
+        <View style={styles.placePin} pointerEvents="none">
+          <Ionicons name="location" size={40} color={fixedColors.red} />
+        </View>
+      ) : null}
+
+      {placeFlash && !mapChromeHidden && !drawMode ? (
+        <View style={[styles.postSuccess, { top: controlsTop + 52 }]} pointerEvents="box-none">
+          <FrostedView style={[styles.postSuccessInner, styles.placeFlash]}>
+            <AppText variant="label" numberOfLines={2} style={styles.postSuccessText}>
+              {placeFlash.name}
+            </AppText>
+            {placeFlash.kind === 'district' || placeFlash.kind === 'area' ? (
+              <Pressable accessibilityRole="button" onPress={showOnlyHere} hitSlop={8}>
+                <AppText variant="caption" color="accent" style={styles.postSuccessText}>
+                  {t('placeSearch.onlyHere')}
+                </AppText>
+              </Pressable>
+            ) : null}
+          </FrostedView>
+        </View>
+      ) : null}
+
+      {countFlash !== null && !placeFlash && !welcomeGoal && !postSuccessVisible && !mapChromeHidden && !drawMode ? (
         <View style={[styles.postSuccess, { top: controlsTop + 52 }]} pointerEvents="none">
           <Animated.View key={countFlash} entering={FadeInDown.duration(220)} exiting={FadeOut.duration(150)}>
             <FrostedView style={styles.postSuccessInner}>
@@ -678,6 +738,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   cityTop: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 10 },
+  cityRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  placePin: { position: 'absolute', top: '50%', left: '50%', marginLeft: -20, marginTop: -40, zIndex: 9 },
+  placeFlash: { alignItems: 'center', gap: 4 },
   topRight: {
     position: 'absolute',
     right: spacing.md,
