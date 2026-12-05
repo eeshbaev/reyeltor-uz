@@ -600,6 +600,7 @@ async function runOutlines(only) {
   const ids = only ? [only] : Object.keys(hints);
   for (const id of ids) {
     if (!hints[id]) throw new Error(`No hint for "${id}". Use: ${Object.keys(hints).join(', ')}`);
+    try {
     const B = cityBbox(id);
     console.log(`\n${id}: current outline`);
     const geo = JSON.parse(readFileSync(join(ROOT, `lib/cities/boundaries/${id}.json`), 'utf8'));
@@ -616,6 +617,9 @@ async function runOutlines(only) {
     for (const r of rels) {
       const g = polygons.get(r.id);
       console.log(`    relation ${r.id}  level ${r.tags.admin_level}  "${r.tags.name}"  ${g ? polygonKm2(g).toFixed(0) + ' km2' : 'no polygon'}`);
+    }
+    } catch (error) {
+      console.error(`  ${id}: stopped (${error.message ?? error}). Finished cities are saved; run again later for the rest.`);
     }
   }
 }
