@@ -10,7 +10,7 @@
 
 const CYRILLIC: Record<string, string> = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k',
-  л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 's',
+  л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'c',
   ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g',
   ҳ: 'h', ә: 'a', ө: 'o', ү: 'u', ң: 'n', і: 'i', ı: 'i',
 };
@@ -19,7 +19,7 @@ const CYRILLIC: Record<string, string> = {
 const GENERIC = new Set([
   'mahalla', 'mahallasi', 'maxalla', 'maxallasi', 'mahallya', 'mahalya', 'mfy', 'mfi', 'ssg',
   'massiv', 'massivi', 'masiv', 'kvartal', 'kvartali', 'kv', 'mavze', 'mavzesi', 'mavzei',
-  'mikrorayon', 'mkr', 'mikr', 'kishi', 'rayon', 'rayoni', 'raion', 'tuman', 'tumani', 'district',
+  'mikrorayon', 'mkr', 'daha', 'dahasi', 'daxa', 'daxasi', 'tjm', 'mikr', 'kishi', 'rayon', 'rayoni', 'raion', 'tuman', 'tumani', 'district',
   'kochasi', 'kocha', 'kuchasi', 'kucha', 'ulitsa', 'ul', 'street', 'st', 'prospekt', 'prospekti',
   'shoh', 'shohkochasi', 'tor', 'berk', 'proezd', 'pereulok', 'per', 'tupik',
   'gorod', 'metro', 'bekat', 'bekati', 'stansiya', 'station', 'turar', 'joy', 'majmuasi',
@@ -102,7 +102,7 @@ export function matchScore(query: PreparedName, name: PreparedName): number {
       const n = name.tokens[ni];
       let s = 0;
       if (n === q) s = 4;
-      else if (isNumber) s = 0;
+      else if (isNumber || q.length === 1) s = 0;
       else if (n.startsWith(q)) s = 3;
       else if (q.length >= 3 && n.includes(q)) s = 2;
       else if (qs.length >= 3 && name.skeletons[ni].startsWith(qs)) s = 1.5;

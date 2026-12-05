@@ -36,11 +36,11 @@ function cleanName(raw) {
   let s = translit(String(raw)).normalize('NFC');
   s = s.replace(/["'“”«»‘’`´]{2,}/g, '').replace(/^["'“”«»]+|["'“”«»]+$/g, '').replace(/["“”«»]/g, '');
   s = s.replace(/([oOgG])[ʻʼ‘’`´']/g, '$1ʻ').replace(/[ʻʼ‘’`´']/g, 'ʼ');
-  s = s.replace(/№\s*\d+/g, '').replace(/\b(mahallasi|mahalla|maxalla|maxallasi|mfy|massivi|massiv|kvartali|kvartal|mavzesi|mavze|rayon|rayoni|kishi rayon|kishi rayonı)\b/gi, '').replace(/\bkishi\s*$/i, '');
-  s = s.replace(/\s+/g, ' ').replace(/^[\s\-–,.]+|[\s\-–,.]+$/g, '').trim();
+  s = s.replace(/№\s*\d+/g, '').replace(/\b(mahallasi|mahalla|maxalla|maxallasi|mfy|massivi|massiv|kvartali|kvartal|mavzesi|mavze|dahasi|daxasi|rayon|rayoni|kishi rayon|kishi rayonı)\b/gi, '').replace(/\bkishi\s*$/i, '');
+  s = s.replace(/\s*-\s*-+\s*/g, '-').replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').replace(/^[\s\-–,.]+|[\s\-–,.]+$/g, '').trim();
   return s;
 }
-const key = (s) => s.toLowerCase().replace(/[ʼ]/g, '').replace(/\s+/g, ' ');
+const key = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
 const out = {};
 const report = [];
